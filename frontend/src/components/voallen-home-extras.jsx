@@ -4,7 +4,7 @@ import { ArrowUpRight, Check, Phone, Mail, Camera, Clock, MessageCircle, Footpri
 import { CONTACT_PHONE, CONTACT_PHONE_HREF, CONTACT_EMAIL } from "@/components/voallen-sections";
 import { VoallenLogo } from "@/components/voallen-logo";
 
-const BLUE = "#1f4fff";
+const BLUE = "var(--olive)";
 
 // Extra home page sections: a numbered "How it works" list, a two column row,
 // a closing call to action and the footer. Editorial style: oversized type,
@@ -150,7 +150,7 @@ export const TwoPathsSection = () => (
         {...reveal}
         className="rounded-[20px] p-8 sm:p-10 flex flex-col bg-ink"
       >
-        <p className="eyebrow mb-4" style={{ color: "#8fa8ff" }}>For families</p>
+        <p className="eyebrow mb-4" style={{ color: "#c5dc84" }}>For families</p>
         <h3 className="font-display text-4xl sm:text-5xl leading-[1] mb-5">
           Company for the people you love, on their schedule.
         </h3>
@@ -178,7 +178,7 @@ export const TwoPathsSection = () => (
         <div className="mt-auto op-card p-4 sm:p-5 text-stone-900">
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm font-semibold">Visit update</span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#e9eeff] px-2.5 py-1 text-xs font-semibold" style={{ color: "#1f4fff" }}>
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#eef3df] px-2.5 py-1 text-xs font-semibold" style={{ color: "var(--olive)" }}>
               <Check className="w-3.5 h-3.5" strokeWidth={3} /> Visit complete
             </span>
           </div>
@@ -285,6 +285,7 @@ export const HomeFooter = () => (
           <ul className="space-y-3">
             <li><Link to="/visits" className={footerLink}>Visits</Link></li>
             <li><Link to="/how-it-works" className={footerLink}>How it works</Link></li>
+            <li><Link to="/stories" className={footerLink}>Stories</Link></li>
             <li><Link to="/agencies" className={footerLink}>Find care</Link></li>
             <li><Link to="/caregivers" className={footerLink}>Caregiver jobs</Link></li>
           </ul>

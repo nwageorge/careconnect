@@ -17,12 +17,14 @@ module.exports = {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
-  			// OnePermit tokens (see index.css for the buttons, cards and header)
-  			// Editorial tokens (see index.css for the buttons, cards and header)
-  			ink: { DEFAULT: '#0b0b0c', muted: '#666666' },
-  			mist: '#f4f4f2',
-  			coral: '#ff6b4a',
-  			op: { blue: '#1f4fff', link: '#1f4fff' },
+  			// Cream and olive tokens (see index.css for the buttons, cards and header).
+  			// bg-mist, bg-ink and bg-lime are defined in index.css so they can flip in dark mode.
+  			ink: { DEFAULT: '#14170f', muted: '#62605a' },
+  			cream: '#f5f2ec',
+  			sand: '#ebe6dc',
+  			forest: '#1f2b19',
+  			coral: '#5e7d1f',
+  			op: { blue: '#5e7d1f', link: '#5e7d1f' },
   			// Stone is driven by CSS variables so dark mode can flip the whole scale (see index.css)
   			stone: {
   				'50': 'rgb(var(--stone-50) / <alpha-value>)',

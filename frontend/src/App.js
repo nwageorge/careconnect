@@ -17,6 +17,8 @@ import { CONTACT_PHONE, CONTACT_PHONE_HREF, CONTACT_EMAIL, OurServicesSection, T
 import { SiteHeader, ScrollToTop, usePageTitle, PageIntro } from "@/components/site-chrome";
 import { AboutPage, HowItWorksPage, PrivacyPage, TermsPage, NotFoundPage } from "@/components/site-pages";
 import { VisitMomentsBand, HowVoallenWorks, TwoPathsSection, HomeFooter, SiteFooter } from "@/components/voallen-home-extras";
+import { TrustStrip, AboutSplit, ApproachBento, BehindTheVisits, TrustRecognition, PackagesSection, ValuesSection } from "@/components/voallen-showcase";
+import { StoriesPage } from "@/components/stories-page";
 import { CaregiverHero, CaregiverWaysToHelp, CaregiverReasons, CaregiverSteps, CaregiverSafety, CaregiverFAQ, CaregiverCTA } from "@/components/caregiver-page";
 
 // Empty means the API is served from the same site as the app (production build)
@@ -405,23 +407,30 @@ const HomePage = () => {
   usePageTitle();
   return (
     <PageBackground tone="cream">
-      {/* New Hero Section with integrated header */}
+      {/* Rounded, green-tinted hero with the header over it */}
       <NewHeroSection />
-      
-      
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Companionship sections, in the same order as the Voallen companionship website */}
+      <TrustStrip />
+
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8">
+        <AboutSplit />
         <OurServicesSection />
-        <ThoughtfulVisitsSection />
-        <StayConnectedSection />
+        <ApproachBento />
+        <BehindTheVisits />
+        <HowVoallenWorks />
       </div>
 
-      {/* For caregivers looking for work: full-width cream band */}
+      {/* For caregivers looking for work: full-width band */}
       <CaregiverJobsSection />
 
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8">
+        <TrustRecognition />
+        <PackagesSection />
+      </div>
+
+      <ValuesSection />
+
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8">
         <VisitMomentsBand />
-        <HowVoallenWorks />
         <TwoPathsSection />
         <QuestionsAnsweredSection />
       </div>
@@ -1491,9 +1500,9 @@ const ContactPage = () => {
             </div>
           )}
           <div className="grid md:grid-cols-3 gap-6 mt-12">
-            <a href={CONTACT_PHONE_HREF} className="op-card rounded-[20px] p-6 text-center transition"><div className="w-12 h-12 bg-mist rounded-2xl flex items-center justify-center mx-auto mb-4"><Phone className="w-6 h-6 text-[#1f4fff]" /></div><h3 className="font-semibold text-stone-800 mb-1">Phone</h3><p className="text-stone-500">{CONTACT_PHONE}</p></a>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="op-card rounded-[20px] p-6 text-center transition"><div className="w-12 h-12 bg-mist rounded-2xl flex items-center justify-center mx-auto mb-4"><Mail className="w-6 h-6 text-[#1f4fff]" /></div><h3 className="font-semibold text-stone-800 mb-1">Email</h3><p className="text-stone-500 text-sm [overflow-wrap:anywhere]">{CONTACT_EMAIL}</p></a>
-            <div className="op-card rounded-[20px] p-6 text-center"><div className="w-12 h-12 bg-mist rounded-2xl flex items-center justify-center mx-auto mb-4"><MapPin className="w-6 h-6 text-[#1f4fff]" /></div><h3 className="font-semibold text-stone-800 mb-1">Service area</h3><p className="text-stone-500">Philadelphia, PA</p></div>
+            <a href={CONTACT_PHONE_HREF} className="op-card rounded-[20px] p-6 text-center transition"><div className="w-12 h-12 bg-mist rounded-2xl flex items-center justify-center mx-auto mb-4"><Phone className="w-6 h-6 text-[var(--olive)]" /></div><h3 className="font-semibold text-stone-800 mb-1">Phone</h3><p className="text-stone-500">{CONTACT_PHONE}</p></a>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="op-card rounded-[20px] p-6 text-center transition"><div className="w-12 h-12 bg-mist rounded-2xl flex items-center justify-center mx-auto mb-4"><Mail className="w-6 h-6 text-[var(--olive)]" /></div><h3 className="font-semibold text-stone-800 mb-1">Email</h3><p className="text-stone-500 text-sm [overflow-wrap:anywhere]">{CONTACT_EMAIL}</p></a>
+            <div className="op-card rounded-[20px] p-6 text-center"><div className="w-12 h-12 bg-mist rounded-2xl flex items-center justify-center mx-auto mb-4"><MapPin className="w-6 h-6 text-[var(--olive)]" /></div><h3 className="font-semibold text-stone-800 mb-1">Service area</h3><p className="text-stone-500">Philadelphia, PA</p></div>
           </div>
         </div>
       </div>
@@ -1573,6 +1582,7 @@ function App() {
             <Route path="/faq" element={<FAQPage />} />
             <Route path="/visits" element={<VisitPage />} />
             <Route path="/caregivers" element={<CaregiverPage />} />
+            <Route path="/stories" element={<StoriesPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/how-it-works" element={<HowItWorksPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />

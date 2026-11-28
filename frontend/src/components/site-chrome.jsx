@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { ChevronRight, Search, Menu, X } from "lucide-react";
+import { ChevronRight, Search, Menu, X, ArrowRight } from "lucide-react";
 import { useAuth } from "@/App";
 import { VoallenLogo } from "@/components/voallen-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -16,6 +16,7 @@ export const SITE_NAV = [
   { href: "/visits", label: "Visits" },
   { href: "/how-it-works", label: "How It Works" },
   { href: "/agencies", label: "Find Care" },
+  { href: "/stories", label: "Stories" },
   { href: "/caregivers", label: "Caregivers" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -25,8 +26,8 @@ export const SITE_NAV = [
 export const HEADER_OFFSET = "pt-[64px] sm:pt-[76px]";
 
 const navClass = (onPhoto) => ({ isActive }) =>
-  `relative text-[14px] xl:text-[15px] font-medium tracking-[-0.01em] transition-colors after:absolute after:left-0 after:-bottom-1.5 after:h-[2px] after:transition-all ${
-    onPhoto ? "after:bg-white" : "after:bg-[#1f4fff]"
+  `relative text-[15px] whitespace-nowrap font-medium tracking-[-0.01em] transition-colors after:absolute after:left-0 after:-bottom-1.5 after:h-[2px] after:transition-all ${
+    onPhoto ? "after:bg-white" : "after:bg-[var(--olive)]"
   } ${
     onPhoto
       ? isActive ? "text-white after:w-full" : "text-white/85 hover:text-white after:w-0 hover:after:w-full"
@@ -65,9 +66,13 @@ export const SiteHeader = ({ overlay = false }) => {
       ? "border-white/80 text-white hover:bg-white/15"
       : "border-stone-300 text-stone-900 hover:border-stone-900"
   }`;
-  const solidPill = onPhoto
-    ? "inline-flex items-center gap-1 rounded-full px-5 py-2.5 text-[14px] leading-4 font-medium bg-[#ffffff] !text-[#0b0b0c] hover:bg-[#ececec] transition-colors"
-    : "btn-primary inline-flex items-center gap-1 rounded-full px-5 py-2.5 text-[14px] leading-4";
+  // Green "Create account" pill with a round arrow badge, as on the hero
+  const solidPill = "group btn-green inline-flex items-center gap-2 rounded-full pl-4 pr-1 py-1 text-[14px] leading-4";
+  const pillArrow = (
+    <span className="pill-arrow !w-7 !h-7">
+      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+    </span>
+  );
 
   return (
     <header
@@ -83,7 +88,7 @@ export const SiteHeader = ({ overlay = false }) => {
         </Link>
 
         {/* Desktop nav: plain text links */}
-        <nav className="hidden lg:flex items-center gap-6 xl:gap-8" aria-label="Main">
+        <nav className="hidden xl:flex items-center gap-7" aria-label="Main">
           {SITE_NAV.map((link) => (
             <NavLink key={link.href} to={link.href} className={navClass(onPhoto)}>
               {link.label}
@@ -103,7 +108,7 @@ export const SiteHeader = ({ overlay = false }) => {
                 Dashboard <ChevronRight className="w-4 h-4" />
               </Link>
               <button onClick={handleLogout} className={solidPill} data-testid="logout-btn">
-                Logout
+                Logout {pillArrow}
               </button>
             </>
           ) : (
@@ -112,13 +117,13 @@ export const SiteHeader = ({ overlay = false }) => {
                 Log in
               </Link>
               <Link to="/signup" className={solidPill} data-testid="nav-signup">
-                Create account
+                Create account {pillArrow}
               </Link>
             </>
           )}
           {/* Menu button for tablets, where the text links don't fit */}
           <button
-            className={`lg:hidden p-2 rounded-full ${iconBtn}`}
+            className={`xl:hidden p-2 rounded-full ${iconBtn}`}
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
             aria-expanded={open}
@@ -143,7 +148,7 @@ export const SiteHeader = ({ overlay = false }) => {
 
       {/* Mobile and tablet menu */}
       {open && (
-        <div className="lg:hidden op-card mx-3 sm:mx-6 mt-2 sm:ml-auto sm:w-80 p-4 shadow-xl animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="xl:hidden op-card mx-3 sm:mx-6 mt-2 sm:ml-auto sm:w-80 p-4 shadow-xl animate-in fade-in slide-in-from-top-2 duration-200">
           <nav className="flex flex-col space-y-1 mb-4" aria-label="Mobile">
             {SITE_NAV.map((link) => (
               <NavLink
@@ -216,7 +221,7 @@ export const usePageTitle = (title) => {
 export const PageIntro = ({ eyebrow, title, lead, center = false, children }) => (
   <div className={`pt-12 sm:pt-20 pb-10 sm:pb-16 ${center ? "text-center mx-auto max-w-4xl" : "max-w-5xl"}`}>
     {eyebrow && (
-      <p className="eyebrow mb-5">{eyebrow}</p>
+      <p className="eyebrow mb-4">{eyebrow}</p>
     )}
     <h1 className="font-display text-[3rem] sm:text-7xl lg:text-[6.5rem] text-stone-900 leading-[0.95] mb-8">
       {title}

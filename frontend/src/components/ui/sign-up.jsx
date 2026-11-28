@@ -146,7 +146,7 @@ const UserTypeSelection = ({ selectedType, onSelect, invalid }) => (
         >
           <span className={cn(
             'w-10 h-10 rounded-full flex items-center justify-center transition-colors',
-            selected ? 'bg-[#1f4fff] text-white' : 'bg-stone-100 text-stone-700'
+            selected ? 'bg-[var(--olive)] text-white dark:text-[#14170f]' : 'bg-stone-100 text-stone-700'
           )}>
             <Icon className="w-5 h-5" />
           </span>
@@ -171,7 +171,7 @@ const Field = forwardRef(({ id, label, icon: Icon, error, hint, trailing, ...pro
     <label htmlFor={id} className="block text-sm font-medium text-stone-800 mb-2">{label}</label>
     <div className={cn(
       'flex items-center gap-3 h-14 px-4 rounded-2xl border bg-transparent transition-colors',
-      'focus-within:border-[#1f4fff] focus-within:ring-2 focus-within:ring-[#1f4fff]/20',
+      'focus-within:border-[var(--olive)] focus-within:ring-2 focus-within:ring-[var(--olive)]/20',
       error ? 'border-[#ff6b4a]' : 'border-stone-300'
     )}>
       <Icon className="w-5 h-5 text-stone-400 flex-shrink-0" aria-hidden="true" />

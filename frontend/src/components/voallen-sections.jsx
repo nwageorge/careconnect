@@ -126,7 +126,7 @@ export const OurServicesSection = () => {
               />
               <span
                 className={`text-sm leading-snug pb-1.5 border-b-2 transition-colors ${
-                  selected ? "font-semibold text-stone-900 border-[#1f4fff]" : "font-normal text-stone-700 border-transparent group-hover:text-stone-900"
+                  selected ? "font-semibold text-stone-900 border-[var(--olive)]" : "font-normal text-stone-700 border-transparent group-hover:text-stone-900"
                 }`}
               >
                 {s.label}
