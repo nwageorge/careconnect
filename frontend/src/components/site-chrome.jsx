@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { ChevronRight, ArrowUpRight, Search, Menu, X } from "lucide-react";
+import { ChevronRight, Search, Menu, X } from "lucide-react";
 import { useAuth } from "@/App";
 import { VoallenLogo } from "@/components/voallen-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 
-// The site header and the things every page shares. Editorial style: a clean
-// white bar with the wordmark on the left, plain links in the middle, and a
-// "Log In" text link plus a black Join pill on the right. A hairline appears
-// once the page scrolls. Used on every page so the whole site matches.
+// The site header and the things every page shares. The wordmark sits on the
+// left, plain links in the middle, and an outlined "Log in" pill plus a solid
+// "Create account" pill on the right. It stays fixed at the top of every page.
+// With `overlay` (the home page) it starts transparent with white text over
+// the full-bleed hero photo and turns into the solid frosted bar once the page
+// scrolls, so it is always readable.
 
 export const SITE_NAV = [
   { href: "/visits", label: "Visits" },
@@ -22,12 +24,16 @@ export const SITE_NAV = [
 // Height of the fixed header, for pages that need to clear it.
 export const HEADER_OFFSET = "pt-[64px] sm:pt-[76px]";
 
-const navClass = ({ isActive }) =>
-  `relative text-[14px] xl:text-[15px] font-medium tracking-[-0.01em] transition-colors after:absolute after:left-0 after:-bottom-1.5 after:h-[2px] after:bg-[#1f4fff] after:transition-all ${
-    isActive ? "text-stone-900 after:w-full" : "text-stone-600 hover:text-stone-900 after:w-0 hover:after:w-full"
+const navClass = (onPhoto) => ({ isActive }) =>
+  `relative text-[14px] xl:text-[15px] font-medium tracking-[-0.01em] transition-colors after:absolute after:left-0 after:-bottom-1.5 after:h-[2px] after:transition-all ${
+    onPhoto ? "after:bg-white" : "after:bg-[#1f4fff]"
+  } ${
+    onPhoto
+      ? isActive ? "text-white after:w-full" : "text-white/85 hover:text-white after:w-0 hover:after:w-full"
+      : isActive ? "text-stone-900 after:w-full" : "text-stone-600 hover:text-stone-900 after:w-0 hover:after:w-full"
   }`;
 
-export const SiteHeader = () => {
+export const SiteHeader = ({ overlay = false }) => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -35,11 +41,11 @@ export const SiteHeader = () => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > (overlay ? 40 : 8));
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [overlay]);
 
   // Close the mobile menu when the page changes
   useEffect(() => setOpen(false), [pathname]);
@@ -50,25 +56,36 @@ export const SiteHeader = () => {
     navigate("/");
   };
 
-  const outlinePill =
-    "inline-flex items-center gap-1 text-[14px] font-medium text-stone-900 px-3 py-1.5 hover:underline underline-offset-4";
-  const darkPill =
-    "btn-primary inline-flex items-center gap-1 rounded-full px-5 py-2.5 text-[14px] leading-4";
+  // Transparent over the hero photo until the page scrolls (or the menu opens)
+  const onPhoto = overlay && !scrolled && !open;
+  const iconBtn = onPhoto ? "text-white hover:bg-white/15" : "text-stone-800 hover:bg-stone-100";
+
+  const outlinePill = `inline-flex items-center gap-1 rounded-full border px-4 py-2 text-[14px] leading-4 font-medium transition-colors ${
+    onPhoto
+      ? "border-white/80 text-white hover:bg-white/15"
+      : "border-stone-300 text-stone-900 hover:border-stone-900"
+  }`;
+  const solidPill = onPhoto
+    ? "inline-flex items-center gap-1 rounded-full px-5 py-2.5 text-[14px] leading-4 font-medium bg-[#ffffff] !text-[#0b0b0c] hover:bg-[#ececec] transition-colors"
+    : "btn-primary inline-flex items-center gap-1 rounded-full px-5 py-2.5 text-[14px] leading-4";
 
   return (
     <header
-      className={`op-header fixed inset-x-0 top-0 z-40 h-[64px] sm:h-[76px] ${scrolled ? "is-scrolled" : ""}`}
+      className={`fixed inset-x-0 top-0 z-40 h-[64px] sm:h-[76px] ${
+        onPhoto ? "op-header-clear" : "op-header"
+      } ${scrolled ? "is-scrolled" : ""}`}
       data-testid="site-header"
+      data-overlay={onPhoto ? "true" : "false"}
     >
       <div className="h-full max-w-[1360px] mx-auto px-5 sm:px-8 flex justify-between items-center gap-5">
         <Link to="/" aria-label="Voallen home" className="shrink-0 flex items-center">
-          <VoallenLogo size="md" />
+          <VoallenLogo size="md" tone={onPhoto ? "light" : "default"} />
         </Link>
 
         {/* Desktop nav: plain text links */}
         <nav className="hidden lg:flex items-center gap-6 xl:gap-8" aria-label="Main">
           {SITE_NAV.map((link) => (
-            <NavLink key={link.href} to={link.href} className={navClass}>
+            <NavLink key={link.href} to={link.href} className={navClass(onPhoto)}>
               {link.label}
             </NavLink>
           ))}
@@ -76,32 +93,32 @@ export const SiteHeader = () => {
 
         {/* Desktop actions */}
         <div className="hidden sm:flex items-center gap-2 xl:gap-3 shrink-0">
-          <Link to="/agencies" aria-label="Search caregivers" className="p-2 text-stone-800 hover:bg-stone-100 rounded-full transition-colors">
+          <Link to="/agencies" aria-label="Search caregivers" className={`p-2 rounded-full transition-colors ${iconBtn}`}>
             <Search className="w-[18px] h-[18px]" />
           </Link>
-          <ThemeToggle className="text-stone-800 hover:bg-stone-100" />
+          <ThemeToggle className={iconBtn} />
           {user ? (
             <>
               <Link to="/dashboard" className={outlinePill} data-testid="nav-dashboard">
                 Dashboard <ChevronRight className="w-4 h-4" />
               </Link>
-              <button onClick={handleLogout} className={darkPill} data-testid="logout-btn">
+              <button onClick={handleLogout} className={solidPill} data-testid="logout-btn">
                 Logout
               </button>
             </>
           ) : (
             <>
               <Link to="/login" className={outlinePill} data-testid="nav-login">
-                Log In <ChevronRight className="w-4 h-4" />
+                Log in
               </Link>
-              <Link to="/signup" className={darkPill} data-testid="nav-signup">
-                Join <ArrowUpRight className="w-4 h-4" />
+              <Link to="/signup" className={solidPill} data-testid="nav-signup">
+                Create account
               </Link>
             </>
           )}
           {/* Menu button for tablets, where the text links don't fit */}
           <button
-            className="lg:hidden p-2 text-stone-900 rounded-full hover:bg-stone-100"
+            className={`lg:hidden p-2 rounded-full ${iconBtn}`}
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
             aria-expanded={open}
@@ -112,9 +129,9 @@ export const SiteHeader = () => {
 
         {/* Mobile menu button */}
         <div className="sm:hidden flex items-center gap-1">
-          <ThemeToggle className="text-stone-800 hover:bg-stone-100" />
+          <ThemeToggle className={iconBtn} />
           <button
-            className="p-2 text-stone-900 rounded-full hover:bg-stone-100"
+            className={`p-2 rounded-full ${iconBtn}`}
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
             aria-expanded={open}
@@ -153,13 +170,13 @@ export const SiteHeader = () => {
             ) : (
               <>
                 <Link to="/login" className="btn-outline block px-4 py-3 rounded-full text-base text-center">
-                  Log In
+                  Log in
                 </Link>
                 <Link
                   to="/signup"
                   className="btn-primary block w-full rounded-full px-4 py-3 text-base text-center"
                 >
-                  Join Voallen
+                  Create account
                 </Link>
               </>
             )}
