@@ -13,6 +13,7 @@ import {
   TrendingUp,
   BadgeCheck,
   Headphones,
+  ArrowRight,
 } from "lucide-react";
 import { CONTACT_PHONE, CONTACT_PHONE_HREF, CONTACT_EMAIL } from "@/components/voallen-sections";
 
@@ -105,13 +106,17 @@ export const CaregiverHero = () => (
 /* ------------------------------------------------------- Ways to help */
 
 const waysToHelp = [
-  { label: "Birthday & Special Occasion Visits", icon: "/voallen/service-icon-4.png" },
-  { label: "Friendly Companionship Visits", icon: "/voallen/service-icon-0.png" },
-  { label: "Hospice Companionship Visits", icon: "/voallen/service-icon-1.png" },
-  { label: "Reading, Games & Social Engagement", icon: "/voallen/service-icon-2.png" },
-  { label: "Family Video Call Assistance", icon: "/voallen/service-icon-3.png" },
-  { label: "Visit Updates for Families", icon: "/voallen/service-icon-5.png" },
+  "Birthday & Special Occasion Visits",
+  "Friendly Companionship Visits",
+  "Hospice Companionship Visits",
+  "Reading, Games & Social Engagement",
+  "Family Video Call Assistance",
+  "Visit Updates for Families",
 ];
+
+// Each visit type opens an application email that names it.
+const applyFor = (label) =>
+  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Caregiver application: ${label}`)}`;
 
 export const CaregiverWaysToHelp = () => (
   <section className="py-16 sm:py-24" data-testid="caregiver-ways">
@@ -119,18 +124,27 @@ export const CaregiverWaysToHelp = () => (
       title="So many ways to make a difference"
       intro="Pick the kinds of visits you enjoy most. Many caregivers mix a few of them each week."
     />
-    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-      {waysToHelp.map((w) => (
-        <motion.div
-          {...reveal}
-          key={w.label}
-          className="flex flex-col items-center text-center gap-3 px-2 pt-2 pb-3"
-        >
-          <img src={w.icon} alt="" className="w-20 h-20 object-contain" loading="lazy" />
-          <span className="text-sm font-medium leading-snug text-stone-700">{w.label}</span>
-        </motion.div>
+    {/* Words only: a numbered, ruled list in two columns. Each row starts an application. */}
+    <ul className="grid md:grid-cols-2 md:gap-x-12 border-b border-stone-200">
+      {waysToHelp.map((label, i) => (
+        <li key={label} className="border-t border-stone-200">
+          <a
+            href={applyFor(label)}
+            className="group grid grid-cols-[2.25rem_1fr_auto] sm:grid-cols-[3rem_1fr_auto] items-center gap-3 py-4 sm:py-5"
+          >
+            <span className="font-serif-accent text-[17px] sm:text-[19px] text-stone-400 group-hover:text-olive transition-colors">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className="font-display !font-semibold text-[1.3rem] sm:text-[1.6rem] leading-[1.1] !tracking-[-0.025em] text-stone-900 group-hover:text-olive transition-colors">
+              {label}
+            </span>
+            <span className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-stone-300 text-stone-500 group-hover:border-[var(--olive)] group-hover:text-olive transition-colors" aria-hidden="true">
+              <ArrowRight className="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform duration-300" />
+            </span>
+          </a>
+        </li>
       ))}
-    </div>
+    </ul>
   </section>
 );
 

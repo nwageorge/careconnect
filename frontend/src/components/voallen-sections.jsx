@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, Phone, Mail, Plus, Minus } from "lucide-react";
+import { ChevronDown, Phone, Mail, Plus, Minus, ArrowRight } from "lucide-react";
 
 // Home page sections adapted from the Voallen companionship website:
 // Our Services, Thoughtful visits, Simple ways to stay connected, and Your questions answered.
@@ -26,7 +26,6 @@ const reveal = {
 
 const services = [
   {
-    icon: "/voallen/service-icon-4.png",
     label: "Birthday & Special Occasion Visits",
     title: "Make room for special moments.",
     description: "Companionship visits for birthdays and special occasions, so there is someone to share the moment.",
@@ -35,7 +34,6 @@ const services = [
     note: "Birthday & special occasion visits",
   },
   {
-    icon: "/voallen/service-icon-0.png",
     label: "Friendly Companionship Visits",
     title: "A friendly face. Meaningful company.",
     description: "Personalized companionship visits for your loved ones in nursing homes, assisted living communities, and private residences.",
@@ -45,7 +43,6 @@ const services = [
     note: "Friendly companionship",
   },
   {
-    icon: "/voallen/service-icon-1.png",
     label: "Hospice Companionship Visits",
     title: "A calm, caring presence.",
     description: "Nonmedical companionship visits for loved ones receiving hospice care, with time for gentle conversation and a reassuring presence.",
@@ -55,7 +52,6 @@ const services = [
     note: "Hospice companionship",
   },
   {
-    icon: "/voallen/service-icon-2.png",
     label: "Reading, Games & Social Engagement",
     title: "Time for shared interests.",
     description: "Reading, games, and social engagement offer simple, personal ways to spend meaningful time together.",
@@ -64,7 +60,6 @@ const services = [
     note: "Reading, games & social time",
   },
   {
-    icon: "/voallen/service-icon-3.png",
     label: "Family Video Call Assistance",
     title: "Familiar faces, a little closer.",
     description: "Assistance with family video calls helps your loved one stay connected with family and friends.",
@@ -73,7 +68,6 @@ const services = [
     note: "Family video call assistance",
   },
   {
-    icon: "/voallen/service-icon-5.png",
     label: "Visit Updates to Authorized Family Members",
     title: "Connection for them. Reassurance for you.",
     description: "Visit updates to authorized family members help you stay connected with your loved one’s companionship visits.",
@@ -98,89 +92,98 @@ export const OurServicesSection = () => {
         </p>
       </motion.div>
 
-      {/* Service picker: swipes sideways on phones, six across on desktop */}
-      <div
-        role="tablist"
-        aria-label="Our services"
-        className="flex lg:grid lg:grid-cols-6 gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-6 lg:scroll-px-0 pb-2 -mx-6 px-6 lg:mx-0 lg:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {services.map((s, i) => {
-          const selected = i === active;
-          return (
-            <button
-              key={s.label}
-              role="tab"
-              id={`service-tab-${i}`}
-              aria-selected={selected}
-              aria-controls="service-panel"
-              onClick={() => setActive(i)}
-              className="group snap-start shrink-0 w-36 lg:w-auto flex flex-col items-center text-center gap-3 px-2 pt-2 pb-3 bg-transparent"
-              data-testid={`service-tab-${i}`}
-            >
-              {/* No box: just the icon with its name underneath. The chosen one gets a blue underline. */}
-              <img
-                src={s.icon}
-                alt=""
-                className={`w-20 h-20 object-contain transition-transform duration-300 ${selected ? "scale-105" : "group-hover:scale-105"}`}
-                loading="lazy"
-              />
-              <span
-                className={`text-sm leading-snug pb-1.5 border-b-2 transition-colors ${
-                  selected ? "font-semibold text-stone-900 border-[var(--olive)]" : "font-normal text-stone-700 border-transparent group-hover:text-stone-900"
-                }`}
+      <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-8 lg:gap-14 items-start">
+        {/* Service names as words only: a numbered, ruled list. Each one is a
+            button that shows that service beside it. On phones the list sits
+            above the picture. */}
+        <div role="tablist" aria-label="Our services" aria-orientation="vertical" className="border-b border-stone-200">
+          {services.map((s, i) => {
+            const selected = i === active;
+            return (
+              <button
+                key={s.label}
+                role="tab"
+                id={`service-tab-${i}`}
+                aria-selected={selected}
+                aria-controls="service-panel"
+                onClick={() => setActive(i)}
+                className="group w-full grid grid-cols-[2.25rem_1fr_auto] sm:grid-cols-[3rem_1fr_auto] items-center gap-3 py-4 sm:py-5 border-t border-stone-200 text-left bg-transparent"
+                data-testid={`service-tab-${i}`}
               >
-                {s.label}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Selected service */}
-      <div
-        id="service-panel"
-        role="tabpanel"
-        aria-labelledby={`service-tab-${active}`}
-        className="mt-8 sm:mt-10 grid md:grid-cols-2 gap-8 md:gap-12 items-center"
-      >
-        <div className="relative rounded-[20px] overflow-hidden bg-stone-100 aspect-[4/3] shadow-lg">
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={service.image}
-              src={service.image}
-              alt={service.alt}
-              initial={{ opacity: 0, scale: 1.03 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.35 }}
-              className="absolute inset-0 w-full h-full object-cover"
-              style={{ objectPosition: service.position || "center" }}
-            />
-          </AnimatePresence>
-          <span className="absolute left-4 bottom-4 px-4 py-2 rounded-full bg-white/95 text-sm font-medium text-stone-800 shadow-sm">
-            {service.note}
-          </span>
+                <span className={`font-serif-accent text-[17px] sm:text-[19px] transition-colors ${selected ? "text-olive" : "text-stone-400 group-hover:text-olive"}`}>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span
+                  className={`font-display !font-semibold text-[1.35rem] sm:text-[1.75rem] lg:text-[1.9rem] leading-[1.1] !tracking-[-0.025em] transition-colors ${
+                    selected ? "text-olive" : "text-stone-900 group-hover:text-olive"
+                  }`}
+                >
+                  {s.label}
+                </span>
+                <span
+                  className={`inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full transition-all duration-300 ${
+                    selected
+                      ? "btn-green"
+                      : "border border-stone-300 text-stone-500 group-hover:border-[var(--olive)] group-hover:text-olive"
+                  }`}
+                  aria-hidden="true"
+                >
+                  <ArrowRight className={`w-4 h-4 transition-transform duration-300 ${selected ? "" : "-rotate-45 group-hover:rotate-0"}`} />
+                </span>
+              </button>
+            );
+          })}
         </div>
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={service.title}
-            initial={{ opacity: 0, x: 16 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -16 }}
-            transition={{ duration: 0.3 }}
-          >
-            <Eyebrow>{service.label}</Eyebrow>
-            <h3 className="font-display text-4xl sm:text-5xl lg:text-6xl text-stone-900 leading-[0.98] mb-4">{service.title}</h3>
-            <p className="text-lg text-stone-600 leading-relaxed mb-8">{service.description}</p>
-            <Link
-              to="/visits"
-              data-testid="ask-about-visit"
-              className="btn-primary rounded-full inline-block px-8 py-4"
+
+        {/* Selected service */}
+        <div
+          id="service-panel"
+          role="tabpanel"
+          aria-labelledby={`service-tab-${active}`}
+          className="lg:sticky lg:top-28"
+        >
+          <div className="relative rounded-[24px] overflow-hidden bg-stone-100 aspect-[4/3]">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={service.image}
+                src={service.image}
+                alt={service.alt}
+                initial={{ opacity: 0, scale: 1.03 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.35 }}
+                className="absolute inset-0 w-full h-full object-cover"
+                style={{ objectPosition: service.position || "center" }}
+              />
+            </AnimatePresence>
+            <span className="absolute left-4 bottom-4 px-4 py-2 rounded-full bg-[#f5f2ec]/95 text-sm font-medium text-[#14170f]">
+              {service.note}
+            </span>
+          </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={service.title}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.25 }}
+              className="pt-6 sm:pt-7 grid sm:grid-cols-[1fr_auto] gap-5 sm:gap-8 sm:items-end"
             >
-              Ask about a visit
-            </Link>
-          </motion.div>
-        </AnimatePresence>
+              <div>
+                <h3 className="font-display text-3xl sm:text-4xl text-stone-900 leading-[1] mb-3">{service.title}</h3>
+                <p className="text-[17px] text-stone-600 leading-relaxed">{service.description}</p>
+              </div>
+              <Link
+                to="/visits"
+                data-testid="ask-about-visit"
+                className="group btn-green self-start sm:self-end inline-flex items-center gap-3 rounded-full pl-5 pr-1.5 py-1.5 text-[15px] whitespace-nowrap"
+              >
+                Ask about a visit
+                <span className="pill-arrow"><ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" /></span>
+              </Link>
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </div>
     </section>
   );
