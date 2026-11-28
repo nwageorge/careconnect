@@ -296,19 +296,6 @@ html.dark, html.dark body { background-color: #0b0b0c; }
     transition: background-color 200ms;
 }
 
-/* Frosted glass cards that float over the home hero photo */
-.hero-glass {
-    background-color: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.32);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    backdrop-filter: blur(18px) saturate(140%);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
-    color: #ffffff;
-}
-.dark .hero-glass {
-    background-color: rgba(11, 11, 12, 0.32);
-    border-color: rgba(255, 255, 255, 0.18);
-}
 
 /* Black blocks behind highlighted words in the hero headline */
 .hero-mark {
