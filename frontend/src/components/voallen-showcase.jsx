@@ -5,7 +5,7 @@ import { CONTACT_PHONE_HREF } from "@/components/voallen-sections";
 
 // Home page sections in the cream-and-olive "portfolio" style: a trust strip
 // under the hero, an About split with a tall portrait, an approach bento grid,
-// a three photo "Behind the visits" row, a trust and recognition list, visit
+// a three photo "Behind the visits" row, visit
 // plans, and a full-bleed values band with glass cards. The Stories page
 // (StoriesPage in stories-page.jsx) reuses PillLink and SectionHead.
 
@@ -213,52 +213,6 @@ export const BehindTheVisits = () => (
           <figcaption className="mt-3 text-[15px] text-stone-600">{m.caption}</figcaption>
         </motion.figure>
       ))}
-    </div>
-  </section>
-);
-
-/* ------------------------------------------------------ Trust & recognition */
-
-// PLACEHOLDER: the reference lists awards here. Voallen has none to show yet,
-// so these are our own standards. George: when Voallen earns real awards,
-// press or certifications, add them to this list with their year as the tag.
-const recognition = [
-  { tag: "Every companion", label: "Background checked", title: "Screened before the first visit", body: "Identity and background checks, plus a personal interview before anyone is matched with a family." },
-  { tag: "Every visit", label: "Proof of care", title: "Notes and photos you can see", body: "The time, a short note and a few photos after each visit, sent straight to the family." },
-  { tag: "Always", label: "Non-medical", title: "Company, not clinical care", body: "Our companions don't give medical care, so visits stay focused on conversation, activities and presence." },
-  { tag: "Local", label: "Philadelphia", title: "Rooted in our city", body: "We only serve Philadelphia, so companions know the neighborhoods and can be there when it counts." },
-];
-
-export const TrustRecognition = () => (
-  <section className="py-16 sm:py-24" data-testid="trust-recognition">
-    <SectionHead
-      eyebrow="Trust & recognition"
-      title={<>Proud standards, shared trust</>}
-      aside="A few of the promises we make to every family. As Voallen grows, this is where our awards and recognition will live."
-    />
-    <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-8 lg:gap-16 items-stretch">
-      <motion.div {...reveal} className="relative rounded-[28px] overflow-hidden min-h-[380px] sm:min-h-[520px] bg-stone-200">
-        <img
-          src="/voallen/service-calls.jpg"
-          alt="A smiling older woman holding a phone during a video call in her garden."
-          className="absolute inset-0 w-full h-full object-cover object-[45%_center]"
-          loading="lazy"
-        />
-      </motion.div>
-      <motion.ul {...reveal} className="flex flex-col">
-        {recognition.map((r) => (
-          <li key={r.title} className="grid grid-cols-[1fr_auto] gap-x-6 gap-y-1 py-6 sm:py-7 border-t border-stone-200 last:border-b">
-            <p className="eyebrow !text-[16px]">{r.label}</p>
-            <span className="row-span-2 self-start rounded-full border border-stone-300 px-3 py-1 text-[12px] font-semibold text-stone-600 whitespace-nowrap">
-              {r.tag}
-            </span>
-            <div>
-              <h3 className="text-xl sm:text-2xl font-semibold text-stone-900 mb-1">{r.title}</h3>
-              <p className="text-[15px] text-stone-500 max-w-lg">{r.body}</p>
-            </div>
-          </li>
-        ))}
-      </motion.ul>
     </div>
   </section>
 );
