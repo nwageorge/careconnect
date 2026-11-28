@@ -86,10 +86,7 @@ export const OurServicesSection = () => {
     <section id="our-services" className="pt-10 sm:pt-14 pb-16 sm:pb-24 scroll-mt-24" data-testid="our-services-section">
       {/* Intro sits top left, right under the hero */}
       <motion.div {...reveal} className="max-w-3xl mb-8 sm:mb-10">
-        <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-stone-900 leading-[0.98] mb-3">Get to know our services</h2>
-        <p className="text-lg sm:text-xl text-stone-500">
-          Warm, personal company for the people you love, at home or wherever they live.
-        </p>
+        <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-stone-900 leading-[0.98]">Get to know our services</h2>
       </motion.div>
 
       <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-8 lg:gap-14 items-start">
