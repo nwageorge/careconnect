@@ -323,7 +323,7 @@ export const CaregiverCTA = () => (
       </p>
       <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-10 text-stone-800">
         {["Flexible hours", "Visits near home", "Your own profile"].map((t) => (
-          <li key={t} className="flex items-center gap-2 text-base"><Check className="w-5 h-5 text-[#1f4fff]" strokeWidth={2.5} /> {t}</li>
+          <li key={t} className="flex items-center gap-2 text-base"><Check className="w-5 h-5 text-[var(--olive)]" strokeWidth={2.5} /> {t}</li>
         ))}
       </ul>
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3">

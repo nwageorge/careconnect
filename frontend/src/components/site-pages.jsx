@@ -128,7 +128,7 @@ export const AboutPage = () => {
             const t = toneStyle[tone];
             return (
               <motion.div key={title} {...reveal} className={`rounded-[20px] p-7 flex flex-col ${t.className}`}>
-                <Icon className="w-7 h-7 mb-10" strokeWidth={1.5} style={{ color: "#1f4fff" }} />
+                <Icon className="w-7 h-7 mb-10" strokeWidth={1.5} style={{ color: "var(--olive)" }} />
                 <h3 className="text-xl font-semibold mb-2 text-stone-900">
                   {title}
                 </h3>
@@ -331,7 +331,7 @@ export const NotFoundPage = () => {
           </a>
         </div>
         <p className="mt-8 text-sm text-stone-500 inline-flex items-center gap-2">
-          <Mail className="w-4 h-4" style={{ color: "#1f4fff" }} /> {CONTACT_EMAIL}
+          <Mail className="w-4 h-4" style={{ color: "var(--olive)" }} /> {CONTACT_EMAIL}
         </p>
       </div>
     </SitePage>

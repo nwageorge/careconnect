@@ -2,13 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Voallen look, in the editorial style: oversized, confident Inter Tight
-   headlines, restrained black and white surfaces, blue accents, an occasional
-   coral call to action, large photography and few boxes. Body copy stays on
-   the system font stack (SF on Apple devices). */
+/* Voallen look: warm cream pages, oversized Inter Tight headlines, olive and
+   lime green accents, small serif-italic eyebrows (Instrument Serif), green
+   pill buttons with a round arrow, large rounded photography and a deep
+   forest green for dark bands. Body copy stays on the system font stack.
+
+   Palette
+     cream  #f5f2ec  page          sand   #ebe6dc  alternate band
+     olive  #5e7d1f  buttons, eyebrows, links (AA on cream)
+     lime   #a3c255  bento card, accents on dark
+     forest #1c2617  footer, featured card, hero tint */
 
 html {
-    background-color: #ffffff;
+    background-color: #f5f2ec;
 }
 
 body {
@@ -19,9 +25,9 @@ body {
     -moz-osx-font-smoothing: grayscale;
     font-size: 17px;
     line-height: 1.5;
-    color: #0b0b0c;
+    color: #14170f;
     letter-spacing: -0.011em;
-    background-color: #ffffff;
+    background-color: #f5f2ec;
 }
 
 /* Typography: oversized, tight Inter Tight headings */
@@ -89,58 +95,58 @@ code {
 
 @layer base {
     :root {
-        --background: 0 0% 100%;
+        --background: 40 33% 94%;
         --foreground: 240 3% 12%;
-        --card: 0 0% 100%;
+        --card: 45 40% 97%;
         --card-foreground: 240 3% 12%;
-        --popover: 0 0% 100%;
+        --popover: 45 40% 97%;
         --popover-foreground: 240 3% 12%;
-        --primary: 225 100% 55%;
+        --primary: 81 60% 31%;
         --primary-foreground: 0 0% 100%;
-        --secondary: 240 11% 96%;
+        --secondary: 40 25% 90%;
         --secondary-foreground: 240 3% 12%;
-        --muted: 240 11% 96%;
+        --muted: 40 25% 90%;
         --muted-foreground: 0 0% 44%;
-        --accent: 240 11% 96%;
+        --accent: 40 25% 90%;
         --accent-foreground: 240 3% 12%;
         --destructive: 0 84.2% 60.2%;
         --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 84%;
+        --border: 40 20% 84%;
         --input: 240 3% 68%;
-        --ring: 225 100% 55%;
+        --ring: 81 60% 31%;
         --chart-1: 30 76% 50%;
         --chart-2: 35 58% 45%;
         --chart-3: 25 50% 35%;
         --chart-4: 40 70% 55%;
         --chart-5: 20 80% 60%;
         --radius: 1rem;
-        --stone-50: 250 250 252;
-        --stone-100: 245 245 247;
-        --stone-200: 230 230 232;
-        --stone-300: 214 214 214;
-        --stone-400: 134 134 139;
-        --stone-500: 102 102 102;
-        --stone-600: 82 82 82;
-        --stone-700: 52 52 52;
-        --stone-800: 11 11 12;
-        --stone-900: 11 11 12;
+        --stone-50: 250 248 243;
+        --stone-100: 238 234 225;
+        --stone-200: 226 220 207;
+        --stone-300: 208 201 186;
+        --stone-400: 138 134 122;
+        --stone-500: 98 96 88;
+        --stone-600: 78 77 70;
+        --stone-700: 50 52 44;
+        --stone-800: 20 23 15;
+        --stone-900: 20 23 15;
         --stone-950: 0 0 0;
     }
     .dark {
-        --stone-50: 18 18 18;
-        --stone-100: 29 29 31;
-        --stone-200: 44 44 46;
-        --stone-300: 58 58 60;
-        --stone-400: 110 110 115;
-        --stone-500: 161 161 166;
-        --stone-600: 174 174 178;
-        --stone-700: 210 210 215;
-        --stone-800: 245 245 247;
-        --stone-900: 245 245 247;
+        --stone-50: 20 22 17;
+        --stone-100: 31 34 27;
+        --stone-200: 45 49 40;
+        --stone-300: 60 65 53;
+        --stone-400: 112 116 104;
+        --stone-500: 166 168 156;
+        --stone-600: 180 182 170;
+        --stone-700: 214 214 204;
+        --stone-800: 243 241 234;
+        --stone-900: 243 241 234;
         --stone-950: 255 255 255;
-        --background: 0 0% 0%;
+        --background: 80 13% 6%;
         --foreground: 240 11% 96%;
-        --card: 240 3% 12%;
+        --card: 85 12% 10%;
         --card-foreground: 240 11% 96%;
         --popover: 240 3% 12%;
         --popover-foreground: 0 0% 98%;
@@ -156,7 +162,7 @@ code {
         --destructive-foreground: 0 0% 98%;
         --border: 0 0% 14.9%;
         --input: 0 0% 14.9%;
-        --ring: 0 0% 83.1%;
+        --ring: 78 52% 59%;
         --chart-1: 220 70% 50%;
         --chart-2: 160 60% 45%;
         --chart-3: 30 80% 55%;
@@ -211,13 +217,13 @@ code {
    text, borders and buttons adapt on their own. These rules cover the few
    hard-coded white surfaces and keep text readable on the flipped dark buttons. */
 .dark { color-scheme: dark; }
-html.dark, html.dark body { background-color: #0b0b0c; }
-.dark .bg-white { background-color: #1d1d1f; }
-.dark .bg-white\/95 { background-color: rgb(29 29 31 / 0.95); }
-.dark .bg-white\/90 { background-color: rgb(29 29 31 / 0.9); }
-.dark .bg-gray-50 { background-color: #111111; }
+html.dark, html.dark body { background-color: #10120e; }
+.dark .bg-white { background-color: #1b1e17; }
+.dark .bg-white\/95 { background-color: rgb(27 30 23 / 0.95); }
+.dark .bg-white\/90 { background-color: rgb(27 30 23 / 0.9); }
+.dark .bg-gray-50 { background-color: #141611; }
 .dark .border-gray-100 { border-color: rgb(var(--stone-100)); }
-.dark .hover\:bg-white:hover { background-color: #2c2c2e; }
+.dark .hover\:bg-white:hover { background-color: #2a2e24; }
 .dark .text-gray-500 { color: rgb(var(--stone-500)); }
 .dark :is(.bg-stone-700, .bg-stone-800, .bg-stone-900).text-white,
 .dark :is(.bg-stone-700, .bg-stone-800, .bg-stone-900) > .text-white,
@@ -262,33 +268,41 @@ html.dark, html.dark body { background-color: #0b0b0c; }
     font-size: clamp(3rem, 8.4vw, 8.25rem);
 }
 
-/* ===== Editorial building blocks =====
-   Class names are kept from the earlier design so every page picks up the new
-   look: op-card, btn-primary, btn-outline, op-link, eyebrow, bg-mist. */
+/* ===== Building blocks =====
+   Class names are kept from the earlier designs so every page picks up the new
+   look: op-card, btn-primary, btn-outline, btn-coral, op-link, eyebrow, bg-mist. */
 
-/* Page background: white, with a quiet off-white band for alternating sections */
-.bg-page { background-color: #ffffff; }
-.dark .bg-page { background-color: #0b0b0c; }
-.bg-mist { background-color: #f4f4f2; }
-.dark .bg-mist { background-color: #161617; }
+/* Page background: warm cream, with a sand band for alternating sections */
+.bg-page { background-color: #f5f2ec; }
+.dark .bg-page { background-color: #10120e; }
+.bg-mist { background-color: #ebe6dc; }
+.dark .bg-mist { background-color: #181b14; }
+.bg-sand { background-color: #ebe6dc; }
+.dark .bg-sand { background-color: #181b14; }
 
-/* Dark editorial band (footer CTA, feature bands) */
-.bg-ink { background-color: #0b0b0c; color: #ffffff; }
+/* Deep forest band (footer CTA, featured cards) */
+.bg-ink { background-color: #1f2b19; color: #ffffff; }
 .bg-ink :is(h1, h2, h3, h4) { color: #ffffff; }
-.bg-ink p { color: rgba(255, 255, 255, 0.66); }
-.dark .bg-ink { background-color: #000000; border-top: 1px solid #1f1f21; }
+.bg-ink p { color: rgba(255, 255, 255, 0.7); }
+.dark .bg-ink { background-color: #161d12; border-top: 1px solid #252a1f; }
 
-/* Site header: solid white with a hairline once scrolled */
+/* Solid lime card in bento grids */
+.bg-lime { background-color: #a3c255; color: #14170f; }
+.bg-lime :is(h1, h2, h3, h4) { color: #14170f; }
+.bg-lime p { color: rgba(20, 23, 15, 0.75); }
+.dark .bg-lime { background-color: #8aa83f; }
+
+/* Site header: frosted cream with a hairline once scrolled */
 .op-header {
-    background-color: rgba(255, 255, 255, 0.92);
+    background-color: rgba(245, 242, 236, 0.92);
     -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
     border-bottom: 1px solid transparent;
     transition: border-color 200ms, background-color 200ms;
 }
-.op-header.is-scrolled { border-bottom-color: #e7e7e4; }
-.dark .op-header { background-color: rgba(11, 11, 12, 0.9); }
-.dark .op-header.is-scrolled { border-bottom-color: #232325; }
+.op-header.is-scrolled { border-bottom-color: #e2dccf; }
+.dark .op-header { background-color: rgba(16, 18, 14, 0.9); }
+.dark .op-header.is-scrolled { border-bottom-color: #262a20; }
 /* Home page: header sits clear over the hero photo until the page scrolls */
 .op-header-clear {
     background-color: transparent;
@@ -296,86 +310,123 @@ html.dark, html.dark body { background-color: #0b0b0c; }
     transition: background-color 200ms;
 }
 
-
-/* Black blocks behind highlighted words in the hero headline */
-.hero-mark {
-    background-color: #0b0b0c;
-    color: #ffffff;
-    padding: 0 0.12em 0.04em;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
+/* Serif italic accent, for eyebrows and a highlighted word in headlines */
+.font-serif-accent {
+    font-family: "Instrument Serif", Georgia, "Times New Roman", serif !important;
+    font-style: italic;
+    font-weight: 400 !important;
+    letter-spacing: -0.01em !important;
 }
 
-/* Card: flat, hairline, modest corners. Used sparingly. */
+/* Highlighted words in the hero headline: lime serif italic */
+.hero-mark {
+    font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: #c5dc84;
+}
+
+/* Card: soft cream, hairline, rounded */
 .op-card {
-    background-color: #ffffff;
-    border: 1px solid #e7e7e4;
-    border-radius: 20px;
+    background-color: #fbfaf6;
+    border: 1px solid #e5dfd2;
+    border-radius: 24px;
     box-shadow: none;
 }
 .bg-mist .op-card { border-color: transparent; }
-.dark .op-card { background-color: #161617; border-color: #2a2a2c; }
-.dark .bg-mist .op-card { background-color: #1f1f21; }
+.dark .op-card { background-color: #181b14; border-color: #2a2e24; }
+.dark .bg-mist .op-card { background-color: #20241b; }
 
-/* Primary button: solid ink pill that turns blue on hover */
+/* Primary button: solid ink pill that turns olive on hover */
 .btn-primary {
-    background-color: #0b0b0c;
+    background-color: #14170f;
     color: #ffffff !important;
     font-weight: 500;
     letter-spacing: -0.01em;
     transition: background-color 200ms, transform 200ms;
 }
-.btn-primary:hover { background-color: #1f4fff; text-decoration: none; }
-.dark .btn-primary { background-color: #ffffff; color: #0b0b0c !important; }
-.dark .btn-primary:hover { background-color: #1f4fff; color: #ffffff !important; }
+.btn-primary:hover { background-color: #5e7d1f; text-decoration: none; }
+.dark .btn-primary { background-color: #f3f1ea; color: #14170f !important; }
+.dark .btn-primary:hover { background-color: #b5d36a; color: #14170f !important; }
 
-/* Blue button for secondary emphasis */
-.btn-blue {
-    background-color: #1f4fff;
+/* Olive button (kept under the old names so every page follows) */
+.btn-blue, .btn-coral, .btn-green {
+    background-color: #5e7d1f;
     color: #ffffff !important;
     font-weight: 500;
-    transition: background-color 200ms;
-}
-.btn-blue:hover { background-color: #1640d9; }
-
-/* Coral call to action: the one warm button on a page */
-.btn-coral {
-    background-color: #ff6b4a;
-    color: #0b0b0c !important;
-    font-weight: 600;
     letter-spacing: -0.01em;
     transition: background-color 200ms;
 }
-.btn-coral:hover { background-color: #ff8466; }
+.btn-blue:hover, .btn-coral:hover, .btn-green:hover { background-color: #4c6716; }
+.dark :is(.btn-blue, .btn-coral, .btn-green) { background-color: #a3c255; color: #14170f !important; }
+.dark :is(.btn-blue, .btn-coral, .btn-green):hover { background-color: #b5d36a; }
+
+/* Round arrow badge at the end of a green pill, like a "Get in touch" button */
+.pill-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9999px;
+    background-color: #ffffff;
+    color: #5e7d1f;
+    flex-shrink: 0;
+}
+.dark :is(.btn-blue, .btn-coral, .btn-green) .pill-arrow { background-color: #14170f; color: #b5d36a; }
+.btn-primary .pill-arrow { background-color: #a3c255; color: #14170f; }
 
 /* Secondary button: ink outline pill */
 .btn-outline {
     background-color: transparent;
-    border: 1px solid #0b0b0c;
-    color: #0b0b0c;
+    border: 1px solid #14170f;
+    color: #14170f;
     font-weight: 500;
     transition: background-color 200ms, color 200ms;
 }
-.btn-outline:hover { background-color: #0b0b0c; color: #ffffff; }
-.dark .btn-outline { border-color: #f4f4f2; color: #f4f4f2; }
-.dark .btn-outline:hover { background-color: #f4f4f2; color: #0b0b0c; }
+.btn-outline:hover { background-color: #14170f; color: #ffffff; }
+.dark .btn-outline { border-color: #f3f1ea; color: #f3f1ea; }
+.dark .btn-outline:hover { background-color: #f3f1ea; color: #14170f; }
 
-/* Text link in the blue accent */
-.op-link { color: #1f4fff; }
+/* Text link in olive */
+.op-link { color: #5e7d1f; }
 .op-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.dark .op-link { color: #7d9bff; }
+.dark .op-link { color: #b5d36a; }
 
-/* Small label above headings: uppercase, spaced, blue */
+/* Accent colour helpers */
+.text-olive { color: #5e7d1f; }
+.dark .text-olive { color: #b5d36a; }
+.border-olive { border-color: #5e7d1f; }
+.dark .border-olive { border-color: #b5d36a; }
+
+/* Small label above headings: serif italic, olive */
 .eyebrow {
-    font-size: 12px;
-    line-height: 1.4;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #1f4fff;
+    font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.3;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #5e7d1f;
 }
-.dark .eyebrow { color: #7d9bff; }
+.dark .eyebrow { color: #b5d36a; }
+.bg-ink .eyebrow, .on-photo .eyebrow { color: #c5dc84; }
 
-/* Thin rule between editorial rows */
-.rule { border-top: 1px solid #e7e7e4; }
-.dark .rule { border-top-color: #2a2a2c; }
+/* Thin rule between rows */
+.rule { border-top: 1px solid #e2dccf; }
+.dark .rule { border-top-color: #2a2e24; }
+
+/* Frosted glass card on photos (values section) */
+.glass-card {
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    color: #ffffff;
+}
+.glass-card p { color: rgba(255, 255, 255, 0.78); }
+.glass-card :is(h3, h4) { color: #ffffff; }
+
+:root { --olive: #5e7d1f; --lime: #a3c255; }
+.dark { --olive: #b5d36a; --lime: #8aa83f; }
