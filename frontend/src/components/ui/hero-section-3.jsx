@@ -1,20 +1,25 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { MapPin, ArrowRight } from "lucide-react";
+import { ArrowUp, ArrowRight, Camera } from "lucide-react";
 import { SiteHeader } from "@/components/site-chrome";
 
-// The home page hero in the editorial style: an oversized left-aligned
-// headline with the short intro beside it, then a large wide photo with the
-// search capsule (coral Search button) sitting on its bottom edge.
+// The home page hero: one full-bleed photo under a transparent header, with
+// small frosted-glass cards floating over it (a visit update, a search pill
+// and a visit note) and a big bold headline in the bottom-left whose key
+// words sit on black blocks. The two main actions are pills in the
+// bottom-right. The header turns solid once the page scrolls.
 const hero = {
   image: "/voallen/hero-walk.jpg",
   alt: "An older woman walking arm in arm with a smiling companion in an autumn park.",
-  title: "Proof of care, not promises.",
-  subtitle: "Transparent care for your loved ones",
 };
 
-const ease = { duration: 0.6, ease: [0.25, 0.1, 0.25, 1] };
+const ease = { duration: 0.7, ease: [0.25, 0.1, 0.25, 1] };
+const rise = (delay = 0) => ({
+  initial: { opacity: 0, y: 18 },
+  animate: { opacity: 1, y: 0 },
+  transition: { ...ease, delay },
+});
 
 export default function HeroSection3() {
   const [query, setQuery] = useState("");
@@ -27,81 +32,121 @@ export default function HeroSection3() {
   };
 
   return (
-    <div className="w-full antialiased relative pt-[64px] sm:pt-[76px]">
-      <SiteHeader />
+    <div className="w-full antialiased relative">
+      <SiteHeader overlay />
 
-      <section className="pt-10 sm:pt-16 lg:pt-20 overflow-hidden">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 grid lg:grid-cols-[1fr_minmax(0,340px)] gap-6 lg:gap-16 lg:items-end">
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={ease}
-            className="display-xl text-stone-900"
-          >
-            {hero.title}
-          </motion.h1>
+      <section
+        className="relative isolate overflow-hidden bg-[#2b2a24] h-[100svh] min-h-[620px] max-h-[1080px] text-white"
+        data-testid="home-hero"
+      >
+        {/* Full-bleed photo */}
+        <img
+          src={hero.image}
+          alt={hero.alt}
+          className="absolute inset-0 -z-10 w-full h-full object-cover object-[58%_center] md:object-[60%_35%]"
+          fetchpriority="high"
+        />
+        {/* Shade the top for the header and the bottom for the headline */}
+        <div className="absolute inset-x-0 top-0 h-40 -z-10 bg-gradient-to-b from-black/40 to-transparent" aria-hidden="true" />
+        <div className="absolute inset-x-0 bottom-0 h-[62%] -z-10 bg-gradient-to-t from-black/70 via-black/25 to-transparent" aria-hidden="true" />
+
+        <div className="relative h-full max-w-[1360px] mx-auto px-5 sm:px-8">
+          {/* Visit update, floating beside the faces */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...ease, delay: 0.1 }}
-            className="lg:pb-3"
+            {...rise(0.35)}
+            className="absolute right-5 left-5 bottom-[51%] sm:left-auto sm:right-8 sm:bottom-[52%] lg:bottom-[47%] sm:w-[330px]"
           >
-            <p className="text-[18px] sm:text-[21px] leading-[1.4] text-stone-900">
-              {hero.subtitle}. Companionship visits across Philadelphia, with a note and photos after every one.
-            </p>
-            <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px] font-medium">
-              <Link to="/faq" className="op-link inline-flex items-center gap-1">How it works <ArrowRight className="w-4 h-4" /></Link>
-              <Link to="/caregivers" className="op-link inline-flex items-center gap-1">Are you a caregiver? <ArrowRight className="w-4 h-4" /></Link>
-            </p>
-          </motion.div>
-        </div>
-
-        {/* Photo with the search capsule on its bottom edge */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...ease, delay: 0.2 }}
-          className="relative mt-10 sm:mt-14 mx-auto w-full max-w-[1360px] px-4 sm:px-8"
-        >
-          <div className="relative rounded-[20px] overflow-hidden bg-mist h-[460px] sm:h-[560px] lg:h-[680px]">
-            <img
-              src={hero.image}
-              alt={hero.alt}
-              className="absolute inset-0 w-full h-full object-cover object-[70%_center] md:object-[center_40%]"
-              fetchpriority="high"
-            />
-          </div>
-
-          <form
-            onSubmit={handleSearch}
-            className="absolute left-1/2 -translate-x-1/2 bottom-4 sm:bottom-8 w-[calc(100%-3rem)] sm:w-auto bg-white dark:bg-[#161617] rounded-full pl-5 pr-2 py-2 sm:pl-6 flex items-center gap-3 sm:gap-6 text-left shadow-[0_12px_40px_rgba(0,0,0,0.12)]"
-            data-testid="hero-search-card"
-          >
-            <div className="hidden sm:block shrink-0">
-              <p className="text-[14px] font-semibold text-stone-900 leading-tight">Find care near you</p>
-              <p className="text-[12px] text-stone-500 leading-tight mt-0.5">City or zip code</p>
+            <div className="hero-glass rounded-full pl-2 pr-5 py-2 flex items-center gap-3" data-testid="hero-visit-update">
+              <img
+                src="/voallen/breakfast.jpg"
+                alt=""
+                className="w-10 h-10 rounded-full object-cover shrink-0 ring-2 ring-white/40"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="text-[14px] font-medium leading-tight truncate !text-white">Maria shared 4 photos from Ruth's visit</p>
+                <p className="text-[12px] !text-white/70 leading-tight mt-0.5">Visit complete · 2m ago</p>
+              </div>
+              <span className="w-2.5 h-2.5 rounded-full bg-[#ff6b4a] shrink-0" aria-hidden="true" />
             </div>
-            <label className="flex-1 sm:w-56 flex items-center gap-2 min-w-0">
-              <MapPin className="w-4 h-4 shrink-0 text-stone-400" />
+          </motion.div>
+
+          {/* Search pill and visit note, floating on the left */}
+          <motion.div
+            {...rise(0.5)}
+            className="hidden md:block absolute left-8 bottom-[44%] lg:bottom-[41%] w-[360px]"
+          >
+            <form
+              onSubmit={handleSearch}
+              className="hero-glass rounded-full pl-5 pr-1.5 py-1.5 flex items-center gap-3"
+              data-testid="hero-search-card"
+            >
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Philadelphia, PA"
-                aria-label="City or zip code"
-                className="w-full min-w-0 bg-transparent text-[16px] text-stone-900 placeholder:text-stone-400 outline-none py-2"
+                placeholder="Find a companion in Philadelphia"
+                aria-label="City, zip code or caregiver name"
+                className="flex-1 min-w-0 bg-transparent text-[15px] !text-white placeholder:!text-white/75 outline-none py-2"
                 data-testid="hero-search-input"
               />
-            </label>
-            <button
-              type="submit"
-              className="btn-coral shrink-0 rounded-full px-6 py-3 text-[15px]"
-              data-testid="hero-search-btn"
+              <button
+                type="submit"
+                aria-label="Search"
+                className="w-9 h-9 shrink-0 rounded-full bg-[#ffffff] text-[#0b0b0c] grid place-items-center hover:bg-[#ececec] transition-colors"
+                data-testid="hero-search-btn"
+              >
+                <ArrowUp className="w-4 h-4" strokeWidth={2.5} />
+              </button>
+            </form>
+
+            <div className="hero-glass mt-3 rounded-2xl p-2 pr-4 flex items-center gap-3">
+              <img
+                src="/voallen/photo-album.jpg"
+                alt=""
+                className="w-[72px] h-[54px] rounded-xl object-cover shrink-0"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="text-[14px] font-medium leading-tight truncate !text-white">Afternoon walk in the park</p>
+                <p className="text-[12px] !text-white/70 leading-tight mt-1 truncate">Visit note · today, 3:40 PM</p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-[12px] text-white/85">
+                <Camera className="w-3.5 h-3.5" /> 4
+              </span>
+            </div>
+          </motion.div>
+
+          {/* Headline bottom-left, actions bottom-right */}
+          <div className="absolute inset-x-5 sm:inset-x-8 bottom-8 sm:bottom-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 lg:gap-10">
+            <motion.h1
+              {...rise(0.1)}
+              className="font-display text-white leading-[1.04] max-w-[11ch]"
+              style={{ fontSize: "clamp(3.1rem, min(8.2vw, 13.5vh), 7.25rem)" }}
             >
-              Search
-            </button>
-          </form>
-        </motion.div>
+              Proof of <span className="hero-mark">care,</span> not <span className="hero-mark">promises.</span>
+            </motion.h1>
+
+            <motion.div {...rise(0.25)} className="lg:pb-3 lg:max-w-[380px] lg:text-right">
+              <p className="text-[16px] sm:text-[18px] leading-[1.45] !text-white/90 mb-5">
+                Companionship visits across Philadelphia, with a note and photos after every one.
+              </p>
+              <div className="flex flex-wrap gap-3 lg:justify-end">
+                <Link
+                  to="/agencies"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#ffffff] !text-[#0b0b0c] px-6 py-3 text-[15px] font-medium hover:bg-[#ececec] transition-colors"
+                  data-testid="hero-find-care"
+                >
+                  Find a companion <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/how-it-works"
+                  className="inline-flex items-center rounded-full border border-white/85 text-white px-6 py-3 text-[15px] font-medium hover:bg-white/15 transition-colors"
+                >
+                  How it works
+                </Link>
+              </div>
+            </motion.div>
+          </div>
+        </div>
       </section>
     </div>
   );
