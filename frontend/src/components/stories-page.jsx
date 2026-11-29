@@ -105,9 +105,7 @@ const StoriesHero = () => (
   </div>
 );
 
-// "Selected moments": the section head plus a grid of story cards. The home
-// page shows it right after the hero with the first two stories; the Stories
-// page shows every story.
+// "Selected moments": the section head plus a grid of story cards.
 const StoryCard = ({ s, i }) => (
   <motion.article
     {...reveal}
@@ -152,20 +150,6 @@ export const SelectedMoments = ({
       ))}
     </div>
   </>
-);
-
-// On the home page, right after the hero: the same layout, worded as an
-// introduction to Voallen.
-export const SelectedMomentsSection = () => (
-  <section className="pt-16 sm:pt-24 pb-4" data-testid="selected-moments">
-    <SelectedMoments
-      limit={2}
-      eyebrow={null}
-      title="Companion. Listener. Familiar face."
-      aside="Warm company for adults of all ages and abilities, with proof for the family: the same friendly companion every visit, and a personal update after each one."
-      cta={<PillLink to="/about">Read more</PillLink>}
-    />
-  </section>
 );
 
 export const StoriesPage = () => {
