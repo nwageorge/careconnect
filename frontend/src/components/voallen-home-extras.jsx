@@ -27,23 +27,23 @@ const Eyebrow = ({ children }) => (
 const steps = [
   {
     title: "Tell us about your loved one",
-    body: "A short call about their routine, what they enjoy, and the kind of company that would brighten their week.",
+    body: "It starts with a complimentary consultation call about their routine, what they enjoy, and the kind of company that would brighten their week.",
   },
   {
-    title: "We pick the right companion",
-    body: "Every companion is background checked and matched on personality, interests and schedule.",
+    title: "A companion is personally matched",
+    body: "Each client is matched by the founder with one consistent companion, chosen for personality, interests, and, wherever possible, shared language and culture.",
   },
   {
     title: "Visits start where they live",
-    body: "At home, in assisted living or in a care community. Weekly, a few times a week, or for a special day.",
+    body: "At home, in assisted living, or in a nursing home. Weekly, a few times a week, or for a special occasion.",
   },
   {
-    title: "You see every visit",
-    body: "Photos, a short note and the time of each visit land on your phone, so you never have to wonder.",
+    title: "Families hear after every visit",
+    body: "After every visit, authorized family members receive a personal update, so they never have to wonder how their loved one is doing. Photos are shared only with written permission.",
   },
   {
-    title: "Change anything, anytime",
-    body: "More visits, fewer visits or a new companion. One message and we adjust.",
+    title: "Plans adjust as needs change",
+    body: "Visits can be added or reduced as a family's needs change. One call, and Voallen adjusts the plan.",
   },
 ];
 
@@ -75,7 +75,7 @@ export const HowVoallenWorks = () => (
           </span>
         </h2>
         <p className="text-lg text-stone-500 max-w-md">
-          Five simple steps from the first call to a calendar full of good company, with proof after every visit.
+          Five simple steps from the first call to a calendar full of good company, with a personal update after every visit.
         </p>
       </motion.div>
 
@@ -105,7 +105,7 @@ const visitMoments = [
   { icon: Puzzle, title: "Games and puzzles", body: "Cards, crosswords and friendly competition." },
   { icon: BookOpen, title: "Reading aloud", body: "The paper, a favorite novel or letters from family." },
   { icon: Video, title: "Video calls", body: "We set up the call and hold the tablet." },
-  { icon: Camera, title: "Photos for you", body: "A few snapshots from every visit." },
+  { icon: Camera, title: "Photos, with permission", body: "Shared only with your written permission." },
 ];
 
 export const VisitMomentsBand = () => (
@@ -277,7 +277,7 @@ export const HomeFooter = () => (
         <div className="col-span-2 md:col-span-1">
           <VoallenLogo size="sm" tone="light" className="mb-4" />
           <p className="text-[15px] leading-relaxed max-w-xs">
-            Warm companionship visits for older adults, with proof of care after every visit. Serving Philadelphia, PA.
+            Warm companionship visits for older adults, with proof of care after every visit. Serving Bensalem, Bucks County and surrounding areas.
           </p>
         </div>
         <div>
@@ -287,7 +287,7 @@ export const HomeFooter = () => (
             <li><Link to="/how-it-works" className={footerLink}>How it works</Link></li>
             <li><Link to="/stories" className={footerLink}>Stories</Link></li>
             <li><Link to="/agencies" className={footerLink}>Find care</Link></li>
-            <li><Link to="/caregivers" className={footerLink}>Caregiver jobs</Link></li>
+            <li><Link to="/caregivers" className={footerLink}>Become a companion</Link></li>
           </ul>
         </div>
         <div>

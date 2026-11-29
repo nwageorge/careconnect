@@ -42,25 +42,25 @@ const values = [
   {
     icon: Heart,
     title: "Warmth comes first",
-    body: "We match companions on personality and interests, so visits feel like time with a friend, not an appointment.",
+    body: "Companions are matched on personality and interests, so visits feel like time with a friend, not an appointment.",
     tone: "white",
   },
   {
     icon: Camera,
     title: "Proof, not promises",
-    body: "After every visit you get the time, a short note and a few photos. You always know how it went.",
+    body: "After every visit, authorized family members receive a personal update on how the visit went and how their loved one is doing. Photos are shared only with a family's written permission. Families always know how a visit went.",
     tone: "apricot",
   },
   {
     icon: ShieldCheck,
-    title: "Trust you can check",
-    body: "Every companion is background checked before their first visit, and you can talk to us about anyone, anytime.",
+    title: "Trust families can verify",
+    body: "Voallen is led by a Personal Care Home Administrator and an Assisted Living Administrator, and every companion is personally selected and supervised by the founder. Families meet their companion before the first visit and can reach Voallen directly at any time.",
     tone: "white",
   },
   {
     icon: MapPin,
-    title: "Local to Philadelphia",
-    body: "We focus on one city so we can know our companions, our families and the neighborhoods they live in.",
+    title: "Local to Bucks County",
+    body: "Voallen is rooted in Bensalem and serves Bucks County and surrounding areas, so companions know the families, the communities, and the places they call home.",
     tone: "green",
   },
 ];
@@ -80,7 +80,7 @@ export const AboutPage = () => {
           <PageIntro
             eyebrow="About Voallen"
             title="Company for the people you love, with proof it happened."
-            lead="Voallen sends friendly, background-checked companions to visit older adults in Philadelphia, and sends their families a short update after every visit."
+            lead="Voallen is a founder led companionship service in Bensalem, serving Bucks County and surrounding areas. Every client is matched with one consistent companion, and families receive a personal update after every visit."
           />
           <motion.div {...reveal} className="pb-8 sm:pb-12">
             <img
@@ -108,8 +108,8 @@ export const AboutPage = () => {
             </p>
             <p>
               We built Voallen so you don't have to hope. A companion spends real time with your loved one: talking,
-              walking, playing cards, reading the paper, helping with a video call. Then you hear about it, with a note
-              and photos, the same day.
+              walking, playing cards, reading the paper, helping with a video call. Then you hear about it, with a personal
+              update after every visit.
             </p>
             <p>
               It's simple, it's human, and it gives everyone a little more peace of mind.
@@ -143,13 +143,16 @@ export const AboutPage = () => {
 
       {/* Two ways to be part of it */}
       <Container className="pb-4">
-        <div className="rounded-[20px] p-8 sm:p-12 grid md:grid-cols-2 gap-8 items-center bg-mist">
+        <div id="companions" className="scroll-mt-28 rounded-[20px] p-8 sm:p-12 grid md:grid-cols-2 gap-8 items-center bg-mist">
           <div>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-[0.98] mb-4 text-stone-900">
               Want to be one of our companions?
             </h2>
             <p className="text-lg text-stone-600">
-              We're always looking for kind, patient people in Philadelphia who enjoy spending time with older adults.
+              Voallen is a small, founder led service, and companions are added slowly and carefully. There are no
+              openings at the moment, but kind, patient people in Bucks County who enjoy spending time with older adults
+              are welcome to introduce themselves for future openings. Every companion is personally interviewed and
+              selected by the founder.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row md:justify-end gap-3">
@@ -157,7 +160,7 @@ export const AboutPage = () => {
               to="/caregivers"
               className="btn-primary inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-lg"
             >
-              See caregiver jobs <ArrowUpRight className="w-4 h-4" />
+              Introduce Yourself <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
@@ -267,8 +270,8 @@ export const TermsPage = () => {
     >
       <LegalSection title="What Voallen is">
         <p>
-          Voallen helps families in Philadelphia find non-medical caregivers and companionship visits for older adults, and shares
-          updates after each visit.
+          Voallen provides nonmedical companionship visits for older adults in Bensalem, Bucks County and surrounding areas, and
+          shares updates after each visit.
         </p>
       </LegalSection>
       <LegalSection title="Not for emergencies">

@@ -283,7 +283,7 @@ const TestimonialsSection = () => {
     <section className="py-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 mb-12">
         <p className="text-stone-500 text-center max-w-2xl mx-auto mb-12">
-          Families across Philadelphia trust Voallen companions to keep their loved ones company
+          Families across Bensalem and Bucks County trust Voallen to keep their loved ones company
         </p>
       </div>
       <TestimonialsSplit />
@@ -442,7 +442,7 @@ const HomePage = () => {
   );
 };
 
-// "Ask about a visit" page: companionship visits plus the Philadelphia caregivers
+// "Ask about a visit" page: companionship visits plus the Voallen companions
 const VisitPage = () => {
   usePageTitle("Companionship visits");
   const [agencies, setAgencies] = useState([]);
@@ -451,8 +451,8 @@ const VisitPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
     axios
-      .get(`${API}/agencies`, { params: { city: "Philadelphia, PA" } })
-      .then((response) => setAgencies(response.data.filter((a) => a.city === "Philadelphia, PA")))
+      .get(`${API}/agencies`)
+      .then((response) => setAgencies(response.data))
       .catch((error) => console.error("Error fetching agencies:", error))
       .finally(() => setLoading(false));
   }, []);
@@ -467,22 +467,22 @@ const VisitPage = () => {
           {loading ? (
             <div className="py-20 text-center">
               <div className="animate-spin w-12 h-12 border-4 border-stone-700 border-t-transparent rounded-full mx-auto" />
-              <p className="mt-4 text-stone-500">Loading care agencies...</p>
+              <p className="mt-4 text-stone-500">Loading companions...</p>
             </div>
           ) : agencies.length > 0 ? (
             <AgencyCarousel
               large
-              title="Highly rated care in Philadelphia"
+              title="Meet Voallen companions"
               agencies={agencies}
-              viewAllLink={`/agencies?city=${encodeURIComponent("Philadelphia, PA")}`}
+              viewAllLink="/agencies"
             />
           ) : null}
           <div className="flex justify-center pt-6 pb-10">
             <Link
-              to={`/agencies?city=${encodeURIComponent("Philadelphia, PA")}`}
+              to="/agencies"
               className="btn-outline w-full sm:w-auto sm:min-w-[360px] text-center px-8 py-4 rounded-full font-semibold"
             >
-              View all Philadelphia caregivers
+              View all companions
             </Link>
           </div>
         </div>
@@ -494,9 +494,9 @@ const VisitPage = () => {
   );
 };
 
-// Work with us page for caregivers looking for jobs (/caregivers)
+// Become a companion page (/caregivers)
 const CaregiverPage = () => {
-  usePageTitle("Caregiver jobs");
+  usePageTitle("Become a companion");
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -599,7 +599,7 @@ const AgenciesPage = () => {
       <div className="pt-[112px] sm:pt-[124px] pb-16">
         <div className="max-w-7xl mx-auto px-6">
           <div className="mb-8">
-            <h1 className="font-display text-5xl sm:text-6xl lg:text-[5.25rem] text-stone-900 leading-[0.98] mb-3">Find care in Philadelphia</h1>
+            <h1 className="font-display text-5xl sm:text-6xl lg:text-[5.25rem] text-stone-900 leading-[0.98] mb-3">Find care in Bucks County</h1>
             <p className="text-stone-500">Meet background-checked, non-medical companions near your loved one</p>
           </div>
 
@@ -1270,8 +1270,8 @@ const AgencyProfileForm = ({ onCreated }) => {
     <form onSubmit={submit} className="op-card rounded-[20px] p-6 grid md:grid-cols-2 gap-4" data-testid="agency-profile-form">
       <div className="md:col-span-2"><h2 className="text-xl font-semibold text-stone-800">Create your caregiver profile</h2><p className="text-sm text-stone-500 mt-1">Families can find and book you once your profile is live.</p></div>
       <input required placeholder="Your name (first name and last initial)" value={form.name} onChange={set("name")} className={input} />
-      <input required placeholder="City, e.g. Philadelphia, PA" value={form.city} onChange={set("city")} className={input} />
-      <input required placeholder="Neighborhood, e.g. Fishtown, Philadelphia, PA" value={form.location} onChange={set("location")} className={`${input} md:col-span-2`} />
+      <input required placeholder="City, e.g. Bensalem, PA" value={form.city} onChange={set("city")} className={input} />
+      <input required placeholder="Area, e.g. Bucks County, PA" value={form.location} onChange={set("location")} className={`${input} md:col-span-2`} />
       <input required placeholder="One-line summary" value={form.bio} onChange={set("bio")} className={`${input} md:col-span-2`} />
       <textarea placeholder="About you: what you enjoy doing with the people you visit" rows={3} value={form.description} onChange={set("description")} className={`${input} md:col-span-2`} />
       <input required type="number" min="1" step="0.5" placeholder="Price per hour ($)" value={form.price_per_hour} onChange={set("price_per_hour")} className={input} />
@@ -1501,7 +1501,7 @@ const ContactPage = () => {
           <div className="grid md:grid-cols-3 gap-6 mt-12">
             <a href={CONTACT_PHONE_HREF} className="op-card rounded-[20px] p-6 text-center transition"><div className="w-12 h-12 bg-mist rounded-2xl flex items-center justify-center mx-auto mb-4"><Phone className="w-6 h-6 text-[var(--olive)]" /></div><h3 className="font-semibold text-stone-800 mb-1">Phone</h3><p className="text-stone-500">{CONTACT_PHONE}</p></a>
             <a href={`mailto:${CONTACT_EMAIL}`} className="op-card rounded-[20px] p-6 text-center transition"><div className="w-12 h-12 bg-mist rounded-2xl flex items-center justify-center mx-auto mb-4"><Mail className="w-6 h-6 text-[var(--olive)]" /></div><h3 className="font-semibold text-stone-800 mb-1">Email</h3><p className="text-stone-500 text-sm [overflow-wrap:anywhere]">{CONTACT_EMAIL}</p></a>
-            <div className="op-card rounded-[20px] p-6 text-center"><div className="w-12 h-12 bg-mist rounded-2xl flex items-center justify-center mx-auto mb-4"><MapPin className="w-6 h-6 text-[var(--olive)]" /></div><h3 className="font-semibold text-stone-800 mb-1">Service area</h3><p className="text-stone-500">Philadelphia, PA</p></div>
+            <div className="op-card rounded-[20px] p-6 text-center"><div className="w-12 h-12 bg-mist rounded-2xl flex items-center justify-center mx-auto mb-4"><MapPin className="w-6 h-6 text-[var(--olive)]" /></div><h3 className="font-semibold text-stone-800 mb-1">Service area</h3><p className="text-stone-500">Bensalem, Bucks County and surrounding areas</p></div>
           </div>
         </div>
       </div>
@@ -1515,14 +1515,13 @@ const FAQPage = () => {
   usePageTitle("FAQ");
   const [openIndex, setOpenIndex] = useState(null);
   const faqs = [
-    { question: "What kind of help do Voallen caregivers offer?", answer: "Voallen caregivers are non-medical companions. They offer company and conversation, memory care companionship, meal prep, errands and shopping, light housekeeping, rides to appointments, walks and hobbies, help with video calls, and overnight or respite companionship so family caregivers can rest." },
-    { question: "Do caregivers provide medical care?", answer: "No. Our caregivers don't give medication, wound care or any other medical or nursing care. If your loved one needs medical help at home, please talk with their doctor about a licensed home health provider." },
-    { question: "Who are the caregivers?", answer: "Individual people from Philadelphia neighborhoods, not companies. Each one has their own profile with their experience, what they enjoy doing, their hourly rate and reviews from families. Every caregiver is background checked before they can be booked." },
-    { question: "How much does it cost?", answer: "Each caregiver sets their own hourly rate, shown on their profile. Most are between $15 and $20 an hour." },
-    { question: "Can I meet the caregiver before booking?", answer: "Yes. We encourage families to have a first call or visit to meet the caregiver, talk about your loved one's routine and interests, and make sure it feels like a good match." },
-    { question: "What if I need to cancel or reschedule?", answer: "Plans change. Let your caregiver or our team know as early as you can and we'll find a new time." },
-    { question: "What areas do you serve?", answer: "We currently serve Philadelphia, PA." },
-    { question: "How do I pay?", answer: "You pay for the hours of each visit at the caregiver's hourly rate. Call or email us if you have questions about payment." },
+    { question: "What kind of help does Voallen offer?", answer: "Voallen provides nonmedical companionship visits built around one person at a time. Visits include friendly conversation, reading, games, and social engagement, along with help with family video calls, birthday and special occasion visits, hospital sitter companionship, and companionship for individuals receiving hospice. Respite visits are also available so family caregivers can rest and recharge. Following every visit, authorized family members receive a personal update, so you always know how your loved one is doing." },
+    { question: "Does Voallen provide medical care?", answer: "No. Voallen is a nonmedical companionship service. Voallen does not administer medication, assist with bathing or dressing, or provide nursing care of any kind. What Voallen provides is presence, conversation, and attentive companionship. If a concern arises during a visit, facility staff are alerted immediately, emergency services are contacted when necessary, and the family is notified. Voallen's role is the human side of care: making sure your loved one feels known, valued, and never alone." },
+    { question: "How much does it cost?", answer: "Because every family's needs are different, Voallen does not publish standard pricing. Rates are based on the length and frequency of visits, which begin with a two hour minimum. The first step is a complimentary 15 minute consultation call. We will discuss your loved one's needs, and you will receive an exact price before any services are scheduled. There is no obligation, and there are never any surprises." },
+    { question: "Can I meet you before booking?", answer: "Yes. Every relationship begins with a complimentary 15 minute consultation call, where you can ask questions, share what matters most about your loved one, and decide whether Voallen is the right fit for your family. Trust is the foundation of this work, and you should feel completely confident in the person spending time with your family before the first visit ever takes place." },
+    { question: "What areas do you serve?", answer: "Voallen is based in Bensalem and serves families throughout Bucks County and surrounding areas. Visits take place wherever your loved one calls home: their own home, a nursing home, or an assisted living community. Hospital sitter companionship is also available for loved ones during a hospital stay." },
+    { question: "How do I pay?", answer: "Services are billed monthly in advance, with payment due within seven days of your invoice. We will review the payment details together during your consultation call, and everything will be clearly set out in your service agreement before the first visit takes place. You will always know your exact cost in advance, and no payment is ever collected before we have spoken." },
+    { question: "Who will visit my loved one?", answer: "Voallen is founder led and deliberately small. Every client is matched with one consistent companion, so a loved one sees the same familiar face at every visit, never a stranger on rotation. Visits are currently provided personally by Vanessa Oriaifo, Voallen's founder and owner. As Voallen grows, any companion who joins the team will be personally selected, trained, and supervised by Vanessa to the same standard. Vanessa is a Personal Care Home Administrator and an Assisted Living Administrator, with a professional background in healthcare administration, operations, and compliance." },
   ];
 
   return (

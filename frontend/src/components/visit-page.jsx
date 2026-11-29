@@ -4,8 +4,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Check, ChevronDown, Phone, Mail, ShieldCheck } from "lucide-react";
 import { CONTACT_PHONE, CONTACT_PHONE_HREF, CONTACT_EMAIL } from "@/components/voallen-sections";
 
-// Sections of the "Ask about a visit" page (/visits). The caregiver carousel between them
-// lives in App.js because it reuses the app's AgencyCarousel and live caregiver data.
+// Sections of the "Ask about a visit" page (/visits). The companion carousel between them
+// lives in App.js because it reuses the app's AgencyCarousel and live data.
 
 const reveal = {
   initial: { opacity: 0, y: 24 },
@@ -31,18 +31,19 @@ export const VisitHero = () => (
         className="relative m-4 sm:m-8 lg:m-12 w-full sm:max-w-md bg-white rounded-[20px] shadow-2xl p-7 sm:p-10"
       >
         <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl leading-[0.98] text-stone-800 leading-tight mb-4">
-          Companionship visits near you
+          Every day is brighter with good company
         </h1>
         <p className="text-lg text-stone-600 leading-relaxed mb-8">
-          Friendly, personal visits for your loved one at home, in assisted living, or in a nursing home.
+          Friendly, personal companionship visits for your loved one, at home, in assisted living, or in a nursing home,
+          with hospital sitter visits available during a hospital stay, throughout Bensalem, Bucks County, and surrounding areas.
         </p>
-        <a
-          href="#philadelphia-agencies"
+        <Link
+          to="/contact"
           className="btn-primary rounded-full block w-full text-center px-8 py-4 text-lg mb-3"
           data-testid="visit-hero-cta"
         >
-          Find care in Philadelphia
-        </a>
+          Book a Free Consultation
+        </Link>
         <a
           href={CONTACT_PHONE_HREF}
           className="btn-outline rounded-full flex items-center justify-center gap-2 w-full px-8 py-4 text-stone-800 font-semibold"
@@ -54,7 +55,7 @@ export const VisitHero = () => (
     <div className="mt-4 rounded-2xl bg-stone-50 border border-stone-100 px-6 py-5 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 text-center">
       <ShieldCheck className="w-5 h-5 text-stone-700 shrink-0" />
       <p className="text-stone-700">
-        Every caregiver is background checked and reviewed by our team before they appear on Voallen.{" "}
+        Founder led by Vanessa Oriaifo. Every client is matched with one consistent companion.{" "}
         <Link to="/faq" className="font-semibold underline underline-offset-2 hover:text-stone-900">
           How it works
         </Link>
@@ -68,15 +69,15 @@ export const VisitHero = () => (
 const benefits = [
   {
     title: "Visits where they already live",
-    body: "We visit your loved one at home, in assisted living, or in a nursing home, so they stay in familiar surroundings and keep their own routines.",
+    body: "Voallen visits loved ones at home, in assisted living, or in a nursing home, so they remain in familiar surroundings and keep their own routines.",
   },
   {
-    title: "Companions you can trust",
-    body: "Meet Philadelphia caregivers, read reviews from families, and choose the person your loved one will look forward to seeing.",
+    title: "Companions families can trust",
+    body: "Voallen is led by founder Vanessa Oriaifo, a Personal Care Home Administrator and an Assisted Living Administrator. Each loved one is matched with one consistent companion, and families meet their companion before the first visit, so they always know exactly who is walking through the door.",
   },
   {
     title: "Updates for the family",
-    body: "Authorized family members can get visit updates, and we can help with family video calls so everyone stays close.",
+    body: "After every visit, authorized family members receive a personal update, and Voallen helps with family video calls, so everyone stays close, wherever they are.",
   },
 ];
 
@@ -116,7 +117,9 @@ export const VisitBenefits = () => (
 
 /* --------------------------------------------------------- Stat banner */
 
-export const VisitStatBanner = ({ agencyCount }) => (
+// The count of companions is not shown: every family is matched with one
+// consistent companion rather than choosing from a list.
+export const VisitStatBanner = () => (
   <section className="py-8" data-testid="visit-stat-banner">
     <div className="rounded-[20px] bg-stone-100 overflow-hidden flex flex-col sm:flex-row items-center">
       <img
@@ -127,14 +130,8 @@ export const VisitStatBanner = ({ agencyCount }) => (
         loading="lazy"
       />
       <p className="px-8 py-8 text-xl sm:text-2xl text-stone-800 text-center sm:text-left leading-snug">
-        {agencyCount > 0 ? (
-          <>
-            <span className="font-semibold bg-white rounded-lg px-2">{agencyCount} trusted caregivers</span> are ready to visit
-            your loved one in Philadelphia.
-          </>
-        ) : (
-          <>Trusted caregivers are ready to visit your loved one in Philadelphia.</>
-        )}
+        Every loved one is matched with <span className="font-semibold bg-white rounded-lg px-2">one consistent companion</span>{" "}
+        throughout Bensalem, Bucks County, and surrounding areas.
       </p>
     </div>
   </section>
@@ -145,39 +142,36 @@ export const VisitStatBanner = ({ agencyCount }) => (
 const visitFaqs = [
   {
     q: "What happens during a companionship visit?",
-    a: [
-      "A companion spends time with your loved one doing the things they enjoy: conversation, reading, games, a walk, or simply keeping them company.",
-      "Before the first visit, we talk with you about your loved one's interests, routines and anything the companion should know, so every visit feels personal.",
-    ],
+    a: ["Every visit is shaped around the person. A typical visit includes friendly conversation, shared activities such as reading, games, music, or looking through photos, and help staying connected with family through video calls. Visits are unhurried and personal, and they follow the loved one's pace and preferences. After the visit, authorized family members receive a personal update."],
   },
   {
     q: "Where do visits take place?",
-    a: ["Visits happen wherever your loved one lives: their own home, an assisted living community, or a nursing home in Philadelphia and the surrounding area."],
+    a: ["Visits take place wherever a loved one lives: their own home, an assisted living community, or a nursing home, throughout Bensalem, Bucks County, and surrounding areas. Hospital sitter companionship is also available during a hospital stay."],
   },
   {
     q: "Is this medical care?",
-    a: ["No. Companionship visits are nonmedical. Companions offer friendship and support, while your loved one's care team continues to handle their medical needs."],
+    a: ["No. Voallen provides nonmedical companionship only. Services do not include medication, personal care such as bathing or dressing, or nursing care. If a concern arises during a visit, facility staff are alerted immediately, emergency services are contacted when necessary, and the family is notified."],
   },
   {
     q: "Can family members get updates after a visit?",
-    a: ["Yes. Family members you authorize can receive visit updates, and companions can help your loved one join a family video call."],
+    a: ["Yes. After every visit, the family members authorized in advance receive a personal update on how the visit went and how their loved one is doing. Families decide who receives updates, and visit information is never shared with anyone else."],
   },
   {
-    q: "How do I choose the right caregiver?",
-    a: ["Compare the Philadelphia caregivers above. Each profile shows what they help with, their hourly rate and reviews from other families. You can ask for a first meeting before booking any visits."],
+    q: "How does Voallen match a companion?",
+    a: ["Every family begins with a consultation, and each client is matched with one consistent companion, personally selected by founder Vanessa Oriaifo based on personality, interests, and, wherever possible, shared language and culture. Families meet their companion before the first visit takes place."],
   },
   {
     q: "Can I book a visit for a birthday or special occasion?",
-    a: ["Yes. Birthday and special occasion visits are one of our services, so your loved one has someone to share the moment with."],
+    a: ["Yes. Birthday and special occasion visits are one of Voallen's services, so your loved one has someone to share the moment with."],
   },
   {
     q: "How do I get started?",
     a: [
       <>
-        Call us at{" "}
-        <a href={CONTACT_PHONE_HREF} className="font-semibold text-stone-800 underline underline-offset-2">{CONTACT_PHONE}</a>, email{" "}
-        <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-stone-800 underline underline-offset-2">{CONTACT_EMAIL}</a>, or pick a
-        caregiver above and request a first meeting.
+        Call{" "}
+        <a href={CONTACT_PHONE_HREF} className="font-semibold text-stone-800 underline underline-offset-2">{CONTACT_PHONE}</a> or email{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-stone-800 underline underline-offset-2">{CONTACT_EMAIL}</a> to book
+        your complimentary 15 minute consultation call.
       </>,
     ],
   },

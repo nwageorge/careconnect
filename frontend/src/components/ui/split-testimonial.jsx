@@ -10,7 +10,7 @@ const testimonials = [
     quote: "Before Voallen, families didn't always understand how much we actually do. Now everything I complete is tracked and time-stamped. It protects caregivers like me and builds trust with families.",
     name: "Aisha K.",
     role: "Certified Caregiver",
-    company: "Philadelphia, PA",
+    company: "Bucks County, PA",
     image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=500&fit=crop",
   },
   {
@@ -26,7 +26,7 @@ const testimonials = [
     quote: "Voallen completely changed how we manage accountability. We can now see caregiver punctuality, task completion, and patterns over time. It's helped us improve quality, reduce complaints, and retain our best caregivers.",
     name: "Michael R.",
     role: "Agency Director",
-    company: "Philadelphia, PA",
+    company: "Bucks County, PA",
     image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop",
   },
   {
@@ -50,7 +50,7 @@ const testimonials = [
     quote: "Voallen gave us peace of mind during the hardest season of our lives. Knowing my mom's care was being followed exactly as planned helped me sleep again.",
     name: "Renee M.",
     role: "Family Caregiver",
-    company: "Philadelphia, PA",
+    company: "Bucks County, PA",
     image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=500&fit=crop",
   },
 ]

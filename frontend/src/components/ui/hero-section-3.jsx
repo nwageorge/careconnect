@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/site-chrome";
 
 // The home page hero: one photo in a large rounded frame with a deep green
 // tint, under a transparent header. A serif-italic eyebrow and a huge white
-// headline sit on the left and the short intro and a green "Find a companion"
+// headline sit on the left and the short intro and a green "Book a Free Consultation"
 // pill on the right.
 // The header turns solid once the page scrolls.
 const hero = {
@@ -68,14 +68,14 @@ export default function HeroSection3() {
 
                 <motion.div {...rise(0.25)} className="lg:max-w-[340px] lg:pb-4">
                   <p className="text-[16px] sm:text-[18px] leading-[1.45] !text-white/85 mb-5">
-                    Companionship visits across Philadelphia, with a note and photos after every one.
+                    Companionship visits throughout Bensalem, Bucks County, and surrounding areas, with a personal update after every visit.
                   </p>
                   <Link
-                    to="/agencies"
+                    to="/contact"
                     className="group btn-green inline-flex items-center gap-3 rounded-full pl-5 pr-1.5 py-1.5 text-[15px]"
                     data-testid="hero-find-care"
                   >
-                    Find a companion
+                    Book a Free Consultation
                     <span className="pill-arrow">
                       <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
                     </span>

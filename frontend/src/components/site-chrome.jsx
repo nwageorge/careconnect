@@ -17,7 +17,7 @@ export const SITE_NAV = [
   { href: "/how-it-works", label: "How It Works" },
   { href: "/agencies", label: "Find Care" },
   { href: "/stories", label: "Stories" },
-  { href: "/caregivers", label: "Caregivers" },
+  { href: "/caregivers", label: "Companions" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -98,7 +98,7 @@ export const SiteHeader = ({ overlay = false }) => {
 
         {/* Desktop actions */}
         <div className="hidden sm:flex items-center gap-2 xl:gap-3 shrink-0">
-          <Link to="/agencies" aria-label="Search caregivers" className={`p-2 rounded-full transition-colors ${iconBtn}`}>
+          <Link to="/agencies" aria-label="Search companions" className={`p-2 rounded-full transition-colors ${iconBtn}`}>
             <Search className="w-[18px] h-[18px]" />
           </Link>
           <ThemeToggle className={iconBtn} />

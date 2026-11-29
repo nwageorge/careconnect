@@ -7,8 +7,8 @@ import { ChevronDown, Phone, Mail, Plus, Minus, ArrowRight } from "lucide-react"
 // Our Services, Thoughtful visits, Simple ways to stay connected, and Your questions answered.
 // They use the app's own stone palette, rounded cards and type so they sit with the rest of the build.
 
-export const CONTACT_PHONE = "(267) 710-6454";
-export const CONTACT_PHONE_HREF = "tel:+12677106454";
+export const CONTACT_PHONE = "(215) 596-1460";
+export const CONTACT_PHONE_HREF = "tel:+12155961460";
 export const CONTACT_EMAIL = "info@voallenconcierge.com";
 
 const Eyebrow = ({ children }) => (
@@ -50,6 +50,24 @@ const services = [
     alt: "An older woman holding hands with a companion while looking out a window.",
     position: "center 35%",
     note: "Hospice companionship",
+  },
+  {
+    label: "Hospital Sitter Companionship",
+    title: "A familiar face at the bedside.",
+    description: "Hospital sitter companionship for loved ones during a hospital stay, so they have attentive, friendly company while they recover.",
+    image: "/voallen/hero.jpg",
+    alt: "An older woman and a companion sitting together by a window.",
+    position: "center 35%",
+    note: "Hospital sitter companionship",
+  },
+  {
+    label: "Respite Visits",
+    title: "Time for family caregivers to rest.",
+    description: "Respite visits give family caregivers time to rest and recharge, knowing their loved one is in good company.",
+    image: "/voallen/stairs.jpg",
+    alt: "A young man walking an older woman up the stairs, carrying her groceries.",
+    position: "center 30%",
+    note: "Respite visits",
   },
   {
     label: "Reading, Games & Social Engagement",
@@ -335,22 +353,22 @@ const questionGroups = [
     title: "About our visits",
     items: [
       { q: "What is Voallen Elderly Concierge?", a: "Voallen provides personalized, nonmedical companionship visits for your loved ones." },
-      { q: "Who are the visits for?", a: "Our service is for loved ones in nursing homes, assisted living communities, and private residences." },
-      { q: "Does Voallen provide medical care?", a: "Voallen Elderly Concierge provides nonmedical companionship services. Contact us to discuss your loved one’s companionship needs." },
+      { q: "Who are the visits for?", a: "Our service is for loved ones in nursing homes, assisted living communities, and private residences, with hospital sitter companionship available during a hospital stay." },
+      { q: "Does Voallen provide medical care?", a: "No. Voallen provides nonmedical companionship only. Services do not include medication, personal care such as bathing or dressing, or nursing care. If a concern arises during a visit, facility staff are alerted immediately, emergency services are contacted when necessary, and the family is notified." },
     ],
   },
   {
     title: "Our services & family connection",
     items: [
-      { q: "What services are offered?", a: "Friendly companionship visits; hospice companionship visits; reading, games and social engagement; family video call assistance; birthday and special occasion visits; and visit updates to authorized family members." },
+      { q: "What services are offered?", a: "Friendly companionship visits; hospice companionship visits; hospital sitter companionship; respite visits for family caregivers; reading, games and social engagement; family video call assistance; birthday and special occasion visits; and a personal update to authorized family members after every visit." },
       { q: "Can you assist with family video calls?", a: "Family Video Call Assistance is one of our services, helping loved ones stay connected." },
-      { q: "Can family members receive updates?", a: "Visit updates are available to authorized family members. Please contact Voallen to discuss who may receive updates." },
+      { q: "Can family members receive updates?", a: "Yes. After every visit, the family members authorized in advance receive a personal update on how the visit went and how their loved one is doing. Families decide who receives updates, and visit information is never shared with anyone else." },
     ],
   },
   {
     title: "Availability & service area",
     items: [
-      { q: "Where will Voallen offer visits?", a: "Our service area is Bensalem, PA and surrounding communities." },
+      { q: "Where will Voallen offer visits?", a: "Voallen is based in Bensalem and serves families throughout Bucks County and surrounding areas, wherever your loved one calls home: their own home, a nursing home, or an assisted living community." },
       { q: "Is Voallen open yet?", a: "Voallen is opening soon and is now welcoming inquiries. Contact us to learn more or discuss scheduling a visit." },
     ],
   },
@@ -366,7 +384,7 @@ const questionGroups = [
           </>
         ),
       },
-      { q: "What is the background behind Voallen?", a: "Voallen was founded by a healthcare administrator with experience in senior living and personal care services." },
+      { q: "What is the background behind Voallen?", a: "Voallen is founder led by Vanessa Oriaifo, a Personal Care Home Administrator and an Assisted Living Administrator, with a professional background in healthcare administration, operations, and compliance." },
     ],
   },
 ];
@@ -454,29 +472,29 @@ export const QuestionsAnsweredSection = () => {
 
 const caregiverSteps = [
   {
-    title: "Create your profile",
-    body: "Tell us about your experience, the hours you can work and the neighborhoods you can reach. It only takes a few minutes.",
+    title: "Introduce yourself",
+    body: "There are no openings at the moment, but kind, patient people in Bucks County are welcome to introduce themselves for future openings.",
     image: "/voallen/photo-album.jpg",
     alt: "An older woman and a companion looking through a photo album by the window.",
     position: "center 40%",
   },
   {
-    title: "Get booked by families",
-    body: "Once your profile is approved, Philadelphia families can find you, read your reviews and book visits that fit your life.",
+    title: "Meet the founder",
+    body: "Every companion is personally interviewed and selected by founder Vanessa Oriaifo, and companions are added slowly and carefully.",
     image: "/voallen/window.jpg",
     alt: "An older woman holding hands with a companion while looking out a window.",
     position: "center 35%",
   },
   {
-    title: "Start caring and get paid",
-    body: "Visit seniors close to home, keep a schedule that works for you and get paid reliably for every visit.",
+    title: "Become a familiar face",
+    body: "Each companion is trained and supervised by the founder and matched with clients as one consistent companion, visit after visit.",
     image: "/voallen/stairs.jpg",
     alt: "A young man walking an older woman up the stairs, carrying her groceries.",
     position: "center 30%",
   },
 ];
 
-// Full-width cream band, three numbered steps with round photos (for caregivers looking for work)
+// Full-width cream band, three numbered steps with round photos (for future companions)
 export const CaregiverJobsSection = () => (
   <section
     id="work-with-us"
@@ -485,12 +503,12 @@ export const CaregiverJobsSection = () => (
   >
     <div className="max-w-7xl mx-auto px-6">
       <motion.div {...reveal} className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-        <Eyebrow>For caregivers</Eyebrow>
+        <Eyebrow>For companions</Eyebrow>
         <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl text-stone-900 leading-[0.98] mb-4">
-          Find caregiving work that feels like family
+          Want to be one of our companions?
         </h2>
         <p className="text-lg sm:text-xl text-stone-500">
-          Put your kindness to work. Join Voallen and get matched with seniors who need a friendly face nearby.
+          Voallen is a small, founder led service. Kind, patient people in Bucks County who enjoy spending time with older adults are welcome to introduce themselves.
         </p>
       </motion.div>
 
@@ -533,7 +551,7 @@ export const CaregiverJobsSection = () => (
           className="btn-primary rounded-full inline-flex items-center justify-center px-8 py-4 rounded-full text-lg"
           data-testid="caregiver-apply-btn"
         >
-          Learn more and apply
+          Introduce Yourself
         </Link>
         <a
           href={CONTACT_PHONE_HREF}
