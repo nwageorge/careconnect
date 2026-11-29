@@ -122,28 +122,28 @@ export const OurServicesSection = () => {
                 aria-selected={selected}
                 aria-controls="service-panel"
                 onClick={() => setActive(i)}
-                className="group w-full grid grid-cols-[2.25rem_1fr_auto] sm:grid-cols-[3rem_1fr_auto] items-center gap-3 py-4 sm:py-5 border-t border-stone-200 text-left bg-transparent"
+                className="group w-full grid grid-cols-[2rem_1fr_auto] sm:grid-cols-[2.5rem_1fr_auto] items-center gap-3 py-3.5 sm:py-[18px] border-t border-stone-200 text-left bg-transparent"
                 data-testid={`service-tab-${i}`}
               >
-                <span className={`font-serif-accent text-[17px] sm:text-[19px] transition-colors ${selected ? "text-olive" : "text-stone-400 group-hover:text-olive"}`}>
+                <span className={`font-serif-accent text-[15px] sm:text-[16px] transition-colors ${selected ? "text-olive" : "text-stone-400 group-hover:text-olive"}`}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span
-                  className={`font-display !font-semibold text-[1.35rem] sm:text-[1.75rem] lg:text-[1.9rem] leading-[1.1] !tracking-[-0.025em] transition-colors ${
-                    selected ? "text-olive" : "text-stone-900 group-hover:text-olive"
+                  className={`text-[17px] sm:text-[19px] lg:text-[20px] leading-snug tracking-[-0.01em] transition-colors ${
+                    selected ? "text-olive font-semibold" : "text-stone-800 font-medium group-hover:text-olive"
                   }`}
                 >
                   {s.label}
                 </span>
                 <span
-                  className={`inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full transition-all duration-300 ${
+                  className={`inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full transition-all duration-300 ${
                     selected
                       ? "btn-green"
                       : "border border-stone-300 text-stone-500 group-hover:border-[var(--olive)] group-hover:text-olive"
                   }`}
                   aria-hidden="true"
                 >
-                  <ArrowRight className={`w-4 h-4 transition-transform duration-300 ${selected ? "" : "-rotate-45 group-hover:rotate-0"}`} />
+                  <ArrowRight className={`w-3.5 h-3.5 transition-transform duration-300 ${selected ? "" : "-rotate-45 group-hover:rotate-0"}`} />
                 </span>
               </button>
             );
