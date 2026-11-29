@@ -23,7 +23,7 @@ import { CONTACT_PHONE, CONTACT_PHONE_HREF, CONTACT_EMAIL } from "@/components/v
 
 // There is no caregiver account type yet, so applying goes to our inbox.
 export const CAREGIVER_APPLY_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Introducing myself as a future Voallen companion")}&body=${encodeURIComponent(
-  "Hi Vanessa,\n\nI'd like to introduce myself for future companion openings.\n\nName:\nPhone:\nTown / zip code:\nLanguages I speak:\nExperience with older adults:\n"
+  "Hi Vanessa,\n\nI'd like to introduce myself for future companion openings.\n\nName:\nPhone:\nTown / zip code:\nLanguages I speak:\nExperience with seniors or adults with disabilities:\n"
 )}`;
 
 const reveal = {
@@ -82,7 +82,7 @@ export const CaregiverHero = () => (
           Want to be one of our companions?
         </h1>
         <p className="text-lg leading-relaxed mb-8 text-stone-600">
-          Voallen is a small, founder led service, and companions are added slowly and carefully. There are no openings at the moment, but kind, patient people in Bucks County are welcome to introduce themselves.
+          Voallen has no openings at the moment. Kind, patient people in Bucks County who love good conversation are welcome to introduce themselves for future openings. Every companion is personally interviewed and selected by the founder.
         </p>
         <a
           href={CAREGIVER_APPLY_HREF}
@@ -106,14 +106,14 @@ export const CaregiverHero = () => (
 /* ------------------------------------------------------- Ways to help */
 
 const waysToHelp = [
-  "Birthday & Special Occasion Visits",
   "Friendly Companionship Visits",
   "Hospice Companionship Visits",
+  "Hospital Sitter Companionship",
   "Reading, Games & Social Engagement",
   "Family Video Call Assistance",
-  "Hospital Sitter Companionship",
-  "Respite Visits",
-  "Visit Updates for Families",
+  "Birthday & Special Occasion Visits",
+  "Respite for Family Caregivers",
+  "Visit Updates to Authorized Family",
 ];
 
 // Each visit type opens an application email that names it.
@@ -124,7 +124,7 @@ export const CaregiverWaysToHelp = () => (
   <section className="py-16 sm:py-24" data-testid="caregiver-ways">
     <SectionHeading
       title="The visits our companions make"
-      intro="Every visit is nonmedical companionship, shaped around one person at a time."
+      intro="Nonmedical companionship for adults of all ages and abilities, one person at a time."
     />
     {/* Words only: a numbered, ruled list in two columns. Each row starts an application. */}
     <ul className="grid md:grid-cols-2 md:gap-x-12 border-b border-stone-200">
@@ -153,10 +153,10 @@ export const CaregiverWaysToHelp = () => (
 /* ------------------------------------------------------- Why join */
 
 const reasons = [
-  { icon: MapPin, title: "Local to Bucks County", body: "Voallen is rooted in Bensalem and serves Bucks County and surrounding areas." },
-  { icon: CalendarClock, title: "One consistent companion", body: "Each client is matched with one companion, so you become the familiar face they look forward to." },
-  { icon: HeartHandshake, title: "Warmth comes first", body: "Companions are matched on personality, interests and, wherever possible, shared language and culture." },
-  { icon: TrendingUp, title: "Trained by the founder", body: "Every companion is personally selected, trained, and supervised by founder Vanessa Oriaifo." },
+  { icon: MapPin, title: "Local to Bucks County", body: "Voallen is rooted in Bensalem and serves families throughout Bucks County and surrounding areas." },
+  { icon: CalendarClock, title: "Proof, not promises", body: "After every visit, the family receives a personal update. Photos are shared only with written permission." },
+  { icon: HeartHandshake, title: "Warmth comes first", body: "Every match begins with personality and shared interests, so visits feel like time with a friend." },
+  { icon: TrendingUp, title: "Trust families can verify", body: "Led by a licensed administrator, Voallen personally selects, trains, and supervises every companion." },
 ];
 
 export const CaregiverReasons = () => (
@@ -257,15 +257,15 @@ export const CaregiverSafety = () => (
 const caregiverFaqs = [
   {
     q: "What kind of work will I do?",
-    a: "Nonmedical companionship visits: conversation, reading, games, short walks, birthday visits, help with family video calls and keeping families updated.",
+    a: "Nonmedical companionship for adults of all ages and abilities: conversation, games, video calls, and outings with clients who get around on their own. No driving or hands-on help.",
   },
   {
     q: "Do I need medical training?",
-    a: "No. Companionship visits are nonmedical. Kindness, reliability and good communication matter most. Experience with seniors is a plus.",
+    a: "No. Companionship visits are nonmedical. Kindness, reliability and good communication matter most. Experience with seniors or adults living with disabilities is a plus.",
   },
   {
     q: "Where are visits?",
-    a: "Throughout Bensalem, Bucks County, and surrounding areas: in private homes, assisted living, nursing homes, and as hospital sitter companionship.",
+    a: "Where clients live in Bensalem, Bucks County, and surrounding areas: at home, in nursing homes, and in assisted living, plus hospital sitter companionship.",
   },
   {
     q: "Are there openings right now?",

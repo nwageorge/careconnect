@@ -36,7 +36,7 @@ const services = [
   {
     label: "Friendly Companionship Visits",
     title: "A friendly face. Meaningful company.",
-    description: "Personalized companionship visits for your loved ones in nursing homes, assisted living communities, and private residences.",
+    description: "One consistent companion for adults of all ages and abilities, at home, in nursing homes, and in assisted living.",
     image: "/voallen/groceries.jpg",
     alt: "A young man and an older woman smiling at each other as he hands her a grocery bag.",
     position: "center 25%",
@@ -54,7 +54,7 @@ const services = [
   {
     label: "Hospital Sitter Companionship",
     title: "A familiar face at the bedside.",
-    description: "Hospital sitter companionship for loved ones during a hospital stay, so they have attentive, friendly company while they recover.",
+    description: "Hospital sitter companionship during a hospital stay, with a four-hour shift minimum, so loved ones have attentive, friendly company.",
     image: "/voallen/hero.jpg",
     alt: "An older woman and a companion sitting together by a window.",
     position: "center 35%",
@@ -63,7 +63,7 @@ const services = [
   {
     label: "Respite Visits",
     title: "Time for family caregivers to rest.",
-    description: "Respite visits give family caregivers time to rest and recharge, knowing their loved one is in good company.",
+    description: "Companionship respite gives family caregivers time to rest and recharge, knowing their loved one is in good company.",
     image: "/voallen/stairs.jpg",
     alt: "A young man walking an older woman up the stairs, carrying her groceries.",
     position: "center 30%",
@@ -88,7 +88,7 @@ const services = [
   {
     label: "Visit Updates to Authorized Family Members",
     title: "Connection for them. Reassurance for you.",
-    description: "Visit updates to authorized family members help you stay connected with your loved one’s companionship visits.",
+    description: "Authorized family members receive a personal update after every visit; photos are shared only with written permission.",
     image: "/voallen/breakfast.jpg",
     alt: "An older woman and a younger woman sharing breakfast at the kitchen table.",
     position: "center 40%",
@@ -217,7 +217,7 @@ export const ThoughtfulVisitsSection = () => (
           Personal connection.
         </h2>
         <p className="text-xl text-stone-600 leading-relaxed mb-8 max-w-md">
-          Founded by a healthcare administrator with experience in senior living and personal care services.
+          Founded and led by a licensed Personal Care Home Administrator and Assisted Living Administrator.
         </p>
         <a
           href="#our-services"
@@ -236,7 +236,7 @@ export const ThoughtfulVisitsSection = () => (
             loading="lazy"
           />
         </div>
-        <figcaption className="mt-4 text-sm text-stone-500 text-center">A helping hand, at their pace.</figcaption>
+        <figcaption className="mt-4 text-sm text-stone-500 text-center">Good company, at their pace.</figcaption>
       </motion.figure>
     </div>
   </section>
@@ -265,7 +265,7 @@ const connectionItems = [
   },
   {
     title: "Family updates",
-    body: "Visit updates to authorized family members help you stay connected.",
+    body: "A personal update after every visit for authorized family members.",
     image: "/voallen/window.jpg",
     alt: "An older woman holding hands with a companion while looking out a window.",
   },
@@ -352,24 +352,24 @@ const questionGroups = [
   {
     title: "About our visits",
     items: [
-      { q: "What is Voallen Elderly Concierge?", a: "Voallen provides personalized, nonmedical companionship visits for your loved ones." },
-      { q: "Who are the visits for?", a: "Our service is for loved ones in nursing homes, assisted living communities, and private residences, with hospital sitter companionship available during a hospital stay." },
-      { q: "Does Voallen provide medical care?", a: "No. Voallen provides nonmedical companionship only. Services do not include medication, personal care such as bathing or dressing, or nursing care. If a concern arises during a visit, facility staff are alerted immediately, emergency services are contacted when necessary, and the family is notified." },
+      { q: "What is Voallen?", a: "Voallen provides nonmedical companionship for adults of all ages and abilities (21+)." },
+      { q: "Who are the visits for?", a: "Seniors and adults living with disabilities, 21 and older, at home, in nursing homes, or in assisted living, plus hospital sitter companionship during a hospital stay." },
+      { q: "Does Voallen provide medical care?", a: "No. Voallen is a nonmedical companionship service and does not administer medication, assist with bathing or dressing, or provide nursing care. If a concern arises during a visit, facility staff are alerted immediately, emergency services are contacted when necessary, and the family is notified." },
     ],
   },
   {
     title: "Our services & family connection",
     items: [
-      { q: "What services are offered?", a: "Friendly companionship visits; hospice companionship visits; hospital sitter companionship; respite visits for family caregivers; reading, games and social engagement; family video call assistance; birthday and special occasion visits; and a personal update to authorized family members after every visit." },
+      { q: "What kind of help does Voallen offer?", a: "Friendly, hospice, and hospital sitter companionship; caregiver respite; reading, games and social engagement; family video calls; birthday and special occasion visits; and accompanied outings for clients who move about independently. Voallen does not drive clients or provide personal care, housekeeping, or errands." },
       { q: "Can you assist with family video calls?", a: "Family Video Call Assistance is one of our services, helping loved ones stay connected." },
-      { q: "Can family members receive updates?", a: "Yes. After every visit, the family members authorized in advance receive a personal update on how the visit went and how their loved one is doing. Families decide who receives updates, and visit information is never shared with anyone else." },
+      { q: "Can family members receive updates?", a: "Yes. After every visit, authorized family members receive a personal update on how the visit went. Families decide who receives updates, visit information is never shared with anyone else, and photos are shared only with written permission." },
     ],
   },
   {
-    title: "Availability & service area",
+    title: "Service area & pricing",
     items: [
-      { q: "Where will Voallen offer visits?", a: "Voallen is based in Bensalem and serves families throughout Bucks County and surrounding areas, wherever your loved one calls home: their own home, a nursing home, or an assisted living community." },
-      { q: "Is Voallen open yet?", a: "Voallen is opening soon and is now welcoming inquiries. Contact us to learn more or discuss scheduling a visit." },
+      { q: "What areas does Voallen serve?", a: "Voallen is based in Bensalem and serves families throughout Bucks County and surrounding areas, wherever your loved one calls home: their own home, a nursing home, or an assisted living community." },
+      { q: "How much does it cost?", a: "Rates are not published. Visits have a two-hour minimum, hospital sitter shifts a four-hour minimum, and it all starts with a free 15-minute consultation." },
     ],
   },
   {
@@ -384,7 +384,7 @@ const questionGroups = [
           </>
         ),
       },
-      { q: "What is the background behind Voallen?", a: "Voallen is founder led by Vanessa Oriaifo, a Personal Care Home Administrator and an Assisted Living Administrator, with a professional background in healthcare administration, operations, and compliance." },
+      { q: "Who will visit my loved one?", a: "Visits are currently provided by founder Vanessa Oriaifo, a Personal Care Home Administrator and Assisted Living Administrator. Voallen promises one consistent companion, never a stranger on rotation." },
     ],
   },
 ];
@@ -473,7 +473,7 @@ export const QuestionsAnsweredSection = () => {
 const caregiverSteps = [
   {
     title: "Introduce yourself",
-    body: "There are no openings at the moment, but kind, patient people in Bucks County are welcome to introduce themselves for future openings.",
+    body: "Share a little about yourself and why you love good conversation, so Voallen can reach out when a future opening comes up.",
     image: "/voallen/photo-album.jpg",
     alt: "An older woman and a companion looking through a photo album by the window.",
     position: "center 40%",
@@ -508,7 +508,7 @@ export const CaregiverJobsSection = () => (
           Want to be one of our companions?
         </h2>
         <p className="text-lg sm:text-xl text-stone-500">
-          Voallen is a small, founder led service. Kind, patient people in Bucks County who enjoy spending time with older adults are welcome to introduce themselves.
+          Voallen has no openings at the moment. Kind, patient people in Bucks County who love good conversation are welcome to introduce themselves for future openings.
         </p>
       </motion.div>
 

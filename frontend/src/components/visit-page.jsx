@@ -34,8 +34,8 @@ export const VisitHero = () => (
           Every day is brighter with good company
         </h1>
         <p className="text-lg text-stone-600 leading-relaxed mb-8">
-          Friendly, personal companionship visits for your loved one, at home, in assisted living, or in a nursing home,
-          with hospital sitter visits available during a hospital stay, throughout Bensalem, Bucks County, and surrounding areas.
+          Nonmedical companionship for adults of all ages and abilities, seniors and adults living with disabilities, at home,
+          in nursing homes, or in assisted living throughout Bensalem, Bucks County, and surrounding areas. One consistent companion and a personal update after every visit.
         </p>
         <Link
           to="/contact"
@@ -69,15 +69,15 @@ export const VisitHero = () => (
 const benefits = [
   {
     title: "Visits where they already live",
-    body: "Voallen visits loved ones at home, in assisted living, or in a nursing home, so they remain in familiar surroundings and keep their own routines.",
+    body: "Voallen visits loved ones at home, in a nursing home, or in an assisted living community, plus hospital sitting when a loved one is in the hospital.",
   },
   {
     title: "Companions families can trust",
-    body: "Voallen is led by founder Vanessa Oriaifo, a Personal Care Home Administrator and an Assisted Living Administrator. Each loved one is matched with one consistent companion, and families meet their companion before the first visit, so they always know exactly who is walking through the door.",
+    body: "Voallen is led by founder Vanessa Oriaifo, a licensed Personal Care Home Administrator and Assisted Living Administrator. Every companion is personally selected, trained, and supervised by the founder, each client has one consistent companion, and families meet their companion before the first visit.",
   },
   {
     title: "Updates for the family",
-    body: "After every visit, authorized family members receive a personal update, and Voallen helps with family video calls, so everyone stays close, wherever they are.",
+    body: "After every visit, authorized family members receive a personal update. Voallen helps with family video calls, and photos are shared only with written permission.",
   },
 ];
 
@@ -142,23 +142,23 @@ export const VisitStatBanner = () => (
 const visitFaqs = [
   {
     q: "What happens during a companionship visit?",
-    a: ["Every visit is shaped around the person. A typical visit includes friendly conversation, shared activities such as reading, games, music, or looking through photos, and help staying connected with family through video calls. Visits are unhurried and personal, and they follow the loved one's pace and preferences. After the visit, authorized family members receive a personal update."],
+    a: ["A visit is unhurried time together: friendly conversation, reading, games, joining activities and events where a loved one lives, help with family video calls, and birthday or special occasion visits. Voallen also offers hospital sitter companionship, respite for family caregivers, and accompanied outings for clients who move about independently. Every visit is with the same consistent companion and ends with a personal update to the family."],
   },
   {
     q: "Where do visits take place?",
-    a: ["Visits take place wherever a loved one lives: their own home, an assisted living community, or a nursing home, throughout Bensalem, Bucks County, and surrounding areas. Hospital sitter companionship is also available during a hospital stay."],
+    a: ["Visits take place where a loved one lives: at home, in a nursing home, or in an assisted living community in Bensalem, Bucks County, and surrounding areas. Voallen also provides hospital sitter companionship for loved ones in the hospital."],
   },
   {
     q: "Is this medical care?",
-    a: ["No. Voallen provides nonmedical companionship only. Services do not include medication, personal care such as bathing or dressing, or nursing care. If a concern arises during a visit, facility staff are alerted immediately, emergency services are contacted when necessary, and the family is notified."],
+    a: ["No. Voallen provides nonmedical companionship only, with no medication, personal care, or nursing care. Clients who move about independently can be accompanied on outings, but Voallen does not drive clients or give hands-on help. If a concern arises, staff are alerted, emergency services are called when necessary, and the family is notified."],
   },
   {
     q: "Can family members get updates after a visit?",
-    a: ["Yes. After every visit, the family members authorized in advance receive a personal update on how the visit went and how their loved one is doing. Families decide who receives updates, and visit information is never shared with anyone else."],
+    a: ["Yes. After every visit, authorized family members receive a personal update. Updates are shared only with the people the family authorizes, and photos are shared only with written permission."],
   },
   {
     q: "How does Voallen match a companion?",
-    a: ["Every family begins with a consultation, and each client is matched with one consistent companion, personally selected by founder Vanessa Oriaifo based on personality, interests, and, wherever possible, shared language and culture. Families meet their companion before the first visit takes place."],
+    a: ["There is no roster to browse. Voallen personally matches each client with one consistent companion based on personality, interests, and, wherever possible, shared language and culture. Families meet their companion before the first visit, and that same companion keeps coming back."],
   },
   {
     q: "Can I book a visit for a birthday or special occasion?",
@@ -171,7 +171,7 @@ const visitFaqs = [
         Call{" "}
         <a href={CONTACT_PHONE_HREF} className="font-semibold text-stone-800 underline underline-offset-2">{CONTACT_PHONE}</a> or email{" "}
         <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-stone-800 underline underline-offset-2">{CONTACT_EMAIL}</a> to book
-        your complimentary 15 minute consultation call.
+        a free 15-minute consultation call.
       </>,
     ],
   },

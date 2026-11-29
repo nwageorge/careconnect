@@ -61,7 +61,7 @@ export const SectionHead = ({ eyebrow, title, aside, children, className = "" })
 const trustItems = [
   { icon: ShieldCheck, label: "One consistent companion" },
   { icon: Camera, label: "A personal update after every visit" },
-  { icon: HeartHandshake, label: "Non-medical companionship" },
+  { icon: HeartHandshake, label: "Nonmedical, for adults 21+" },
   { icon: Home, label: "Homes and care communities" },
   { icon: MapPin, label: "Bensalem & Bucks County" },
 ];
@@ -99,10 +99,10 @@ export const AboutSplit = () => (
           Familiar face.
         </h2>
         <p className="text-xl sm:text-2xl text-stone-800 leading-snug mb-5 max-w-lg">
-          Warm company for older adults, with proof of care for the family.
+          Warm company for adults of all ages and abilities, with proof for the family.
         </p>
         <p className="text-[17px] text-stone-500 leading-relaxed mb-4 max-w-lg">
-          Voallen offers companionship visits throughout Bensalem, Bucks County, and surrounding areas: at home, in assisted living, or in a nursing home.
+          Voallen offers nonmedical companionship visits throughout Bensalem, Bucks County, and surrounding areas: at home, in assisted living, or in a nursing home.
           The same friendly companion comes back each time, so visits feel like time with a friend, not a service.
         </p>
         <p className="text-[17px] text-stone-500 leading-relaxed mb-8 max-w-lg">
@@ -151,7 +151,7 @@ export const ApproachBento = () => (
         src="/voallen/breakfast.jpg"
         alt="A young companion sharing breakfast with an older woman at her kitchen table."
         title="Matched with care"
-        body="Companions are chosen for personality, interests and schedule, not just availability."
+        body="Matched on personality, interests and, where possible, shared language and culture."
         position="center 40%"
         className="md:col-span-3 md:min-h-[400px]"
       />
@@ -180,9 +180,9 @@ export const ApproachBento = () => (
 /* --------------------------------------------------------- Behind the visits */
 
 const moments = [
-  { src: "/voallen/groceries.jpg", alt: "A young man handing an older woman a grocery bag, both smiling.", caption: "Errands, together", position: "center 25%" },
+  { src: "/voallen/groceries.jpg", alt: "A young man handing an older woman a grocery bag, both smiling.", caption: "Outings, together", position: "center 25%" },
   { src: "/voallen/celebration-gathering.jpg", alt: "Friends and family laughing together at an outdoor gathering.", caption: "Birthdays and special days", position: "center" },
-  { src: "/voallen/stairs.jpg", alt: "A companion helping an older man carry groceries up the stairs.", caption: "A steady arm home", position: "center 30%" },
+  { src: "/voallen/stairs.jpg", alt: "A companion helping an older man carry groceries up the stairs.", caption: "A friendly presence", position: "center 30%" },
 ];
 
 export const BehindTheVisits = () => (
@@ -190,7 +190,7 @@ export const BehindTheVisits = () => (
     <SectionHead
       eyebrow="Behind the visits"
       title={<>Small moments that make a week better</>}
-      aside="Most of what we do is ordinary on purpose: a cup of tea, a walk to the corner shop, a story told twice. That is where the warmth is."
+      aside="Ordinary on purpose: cards, a story told twice, or company at the salon for clients who get around on their own. Voallen never drives or gives hands-on help."
     >
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <PillLink href={CONTACT_PHONE_HREF}>Get in touch</PillLink>
@@ -261,7 +261,7 @@ export const PackagesSection = () => (
       <h2 className="font-display text-[2.6rem] sm:text-6xl lg:text-[4.25rem] text-stone-900 leading-[1] mb-4">
         Simple plans for every family
       </h2>
-      <p className="text-[17px] text-stone-500">Start small and change the rhythm at any time. We share rates on your first call.</p>
+      <p className="text-[17px] text-stone-500">Start small and change the rhythm anytime. Exact pricing comes with your free consultation.</p>
     </motion.div>
     <div className="grid md:grid-cols-3 gap-4 sm:gap-5 max-w-[1180px] mx-auto">
       {plans.map((p) => (
@@ -311,7 +311,7 @@ export const PackagesSection = () => (
       ))}
     </div>
     <p className="text-center text-[13px] text-stone-400 mt-6 flex items-center justify-center gap-1.5">
-      <Clock className="w-3.5 h-3.5" /> Visits usually last one to two hours.
+      <Clock className="w-3.5 h-3.5" /> Visits have a two-hour minimum.
     </p>
   </section>
 );
@@ -319,10 +319,10 @@ export const PackagesSection = () => (
 /* ------------------------------------------------------------------ Values */
 
 const values = [
-  { title: "Mission", body: "Make sure no older adult in our city goes through the week without good company." },
-  { title: "Vision", body: "Families who live far away still feel close, because they can see every visit." },
-  { title: "Values", body: "Kindness, patience and honesty, in every visit and every note we send." },
-  { title: "Care philosophy", body: "Ordinary moments matter most: a chat, a walk, a laugh over an old photo." },
+  { title: "Warmth comes first", body: "Every match starts with personality and shared interests, like time with a friend." },
+  { title: "Proof, not promises", body: "A personal update after every visit. Photos only with a family's written permission." },
+  { title: "Trust families can verify", body: "Founder-led by a licensed administrator. Families meet their companion first." },
+  { title: "Local to Bucks County", body: "Rooted in Bensalem, serving families across Bucks County and nearby." },
 ];
 
 export const ValuesSection = () => (
@@ -340,10 +340,10 @@ export const ValuesSection = () => (
       <div className="max-w-[1360px] w-full mx-auto px-5 sm:px-10 pt-12 sm:pt-16 grid lg:grid-cols-2 gap-6 lg:gap-16">
         <motion.div {...reveal}>
           <p className="eyebrow mb-3">What guides us</p>
-          <h2 className="font-display text-[2.75rem] sm:text-6xl lg:text-[4.75rem] !text-white leading-[0.98]">What guides our visits</h2>
+          <h2 className="font-display text-[2.75rem] sm:text-6xl lg:text-[4.75rem] !text-white leading-[0.98]">What we stand for</h2>
         </motion.div>
         <motion.p {...reveal} className="text-lg sm:text-xl !text-white/85 leading-relaxed lg:pt-10 max-w-lg lg:justify-self-end">
-          Our mission, vision and values sit behind every visit, every match and every note we send home.
+          Four commitments sit behind every visit, every match and every note we send home.
         </motion.p>
       </div>
 

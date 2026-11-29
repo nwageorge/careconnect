@@ -51,10 +51,12 @@ def test_root_uses_voallen_name(client):
     assert "Voallen" in client.get("/api/").json()["message"]
 
 
-def test_sample_agencies_seeded_on_startup(client):
+def test_founder_companion_seeded_on_startup(client):
     agencies = client.get("/api/agencies").json()
-    assert len(agencies) == 7
-    assert {a["city"] for a in agencies} == {"Philadelphia, PA"}
+    assert [a["name"] for a in agencies] == ["Vanessa Oriaifo"]
+    assert agencies[0]["city"] == "Bensalem, PA" and agencies[0]["profile_badge"] == "Founder & Owner"
+    # No published rate, no star rating, no seeded reviews
+    assert agencies[0]["price_per_hour"] == 0 and agencies[0]["review_count"] == 0 and agencies[0]["reviews"] == []
     # Listings are individual non-medical caregivers, not companies
     assert all(a["profile_type"] == "individual" for a in agencies)
     medical = {"Skilled Nursing", "Wound Care", "Pediatric Care", "Mental Health", "IV Therapy"}
@@ -126,7 +128,7 @@ def test_booking_lifecycle_and_review(client):
     assert page["rating"] == 4.0 and page["review_count"] == 1
 
 
-def test_review_blends_into_seeded_rating(client):
+def test_first_review_sets_rating(client):
     seeded = client.get("/api/agencies").json()[0]
     token = signup(client, "fam2@example.com").json()["access_token"]
     booking = client.post("/api/bookings", headers=auth(token), json={
@@ -139,10 +141,8 @@ def test_review_blends_into_seeded_rating(client):
     r = client.post("/api/reviews", headers=auth(token), json={"booking_id": booking["id"], "rating": 1, "comment": "meh"})
     assert r.status_code == 200
     after = client.get(f"/api/agencies/{seeded['id']}").json()
-    expected = round((seeded["rating"] * seeded["review_count"] + 1) / (seeded["review_count"] + 1), 1)
-    assert after["review_count"] == seeded["review_count"] + 1
-    assert after["rating"] == expected
-    assert after["rating"] > 4  # one low review doesn't wipe out 100+ seeded ones
+    assert after["review_count"] == 1
+    assert after["rating"] == 1.0
 
 
 def test_serves_frontend_build_with_spa_fallback(tmp_path, monkeypatch):
@@ -175,7 +175,7 @@ def test_admin_dashboard_endpoints(client):
     assert client.post("/api/auth/login", json={"email": "boss@example.com", "password": "pw123456"}).json()["user"]["is_admin"] is True
 
     overview = client.get("/api/admin/overview", headers=auth(boss)).json()
-    assert overview["agencies"] == 7 and overview["clients"] == 1
+    assert overview["agencies"] == 1 and overview["clients"] == 1
 
     owner = signup(client, "own@example.com", role="agency", name="Owner").json()["access_token"]
     new = client.post("/api/agencies", headers=auth(owner), json={
@@ -274,6 +274,6 @@ def test_startup_removes_retired_sample_agencies_but_keeps_real_ones(client):
         return removed, left
 
     removed, left = asyncio.run(scenario())
-    assert removed == 2
-    # Real accounts and the new caregiver profiles stay; an old company with bookings is hidden, not deleted
-    assert left == {"real-agency": None, "philly": None, "old-booked": "unavailable"}
+    assert removed == 3
+    # Real accounts stay; retired samples are deleted, and one with bookings is hidden, not deleted
+    assert left == {"real-agency": None, "old-booked": "unavailable"}

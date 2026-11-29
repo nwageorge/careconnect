@@ -42,25 +42,25 @@ const values = [
   {
     icon: Heart,
     title: "Warmth comes first",
-    body: "Companions are matched on personality and interests, so visits feel like time with a friend, not an appointment.",
+    body: "Every match begins with personality and shared interests, so visits feel like time with a friend, not an appointment.",
     tone: "white",
   },
   {
     icon: Camera,
     title: "Proof, not promises",
-    body: "After every visit, authorized family members receive a personal update on how the visit went and how their loved one is doing. Photos are shared only with a family's written permission. Families always know how a visit went.",
+    body: "After every visit, authorized family members receive a personal update on how the visit went and how their loved one is doing. Photos are shared only with a family's written permission.",
     tone: "apricot",
   },
   {
     icon: ShieldCheck,
     title: "Trust families can verify",
-    body: "Voallen is led by a Personal Care Home Administrator and an Assisted Living Administrator, and every companion is personally selected and supervised by the founder. Families meet their companion before the first visit and can reach Voallen directly at any time.",
+    body: "Voallen is led by a licensed Personal Care Home Administrator and Assisted Living Administrator. Every companion is personally selected, trained, and supervised by the founder, and families meet their companion before the first visit.",
     tone: "white",
   },
   {
     icon: MapPin,
     title: "Local to Bucks County",
-    body: "Voallen is rooted in Bensalem and serves Bucks County and surrounding areas, so companions know the families, the communities, and the places they call home.",
+    body: "Voallen is rooted in Bensalem and serves families throughout Bucks County and surrounding areas, so companions know the communities and the places they call home.",
     tone: "green",
   },
 ];
@@ -80,7 +80,7 @@ export const AboutPage = () => {
           <PageIntro
             eyebrow="About Voallen"
             title="Company for the people you love, with proof it happened."
-            lead="Voallen is a founder led companionship service in Bensalem, serving Bucks County and surrounding areas. Every client is matched with one consistent companion, and families receive a personal update after every visit."
+            lead="Voallen is a founder led, nonmedical companionship service for adults of all ages and abilities in Bensalem, serving Bucks County and surrounding areas. Every client is matched with one consistent companion, and families receive a personal update after every visit."
           />
           <motion.div {...reveal} className="pb-8 sm:pb-12">
             <img
@@ -98,18 +98,19 @@ export const AboutPage = () => {
           <motion.div {...reveal}>
             <p className="eyebrow mb-4">Why we started</p>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-stone-900 leading-[1]">
-              Nobody should have to wonder how Mom's week went.
+              Nobody should have to wonder how a loved one's week went.
             </h2>
           </motion.div>
           <motion.div {...reveal} className="space-y-5 text-lg text-stone-600 leading-relaxed">
             <p>
-              Many families live far from the people they love, or can't visit as often as they'd like. When someone
-              else is helping, it usually happens out of sight, and you're left hoping it went well.
+              Many families live far from the people they love, or can't visit as often as they'd like. Many adults,
+              older or younger, spend their days with too little company, and when someone else is helping, families are
+              left hoping it went well.
             </p>
             <p>
-              We built Voallen so you don't have to hope. A companion spends real time with your loved one: talking,
-              walking, playing cards, reading the paper, helping with a video call. Then you hear about it, with a personal
-              update after every visit.
+              Voallen was built so families don't have to hope. A companion spends real time with a loved one: talking,
+              playing cards, joining activities where they live, helping with a video call, or accompanying those who get
+              around on their own to outings. Then the family hears about it, with a personal update the same day.
             </p>
             <p>
               It's simple, it's human, and it gives everyone a little more peace of mind.
@@ -150,7 +151,7 @@ export const AboutPage = () => {
             </h2>
             <p className="text-lg text-stone-600">
               Voallen is a small, founder led service, and companions are added slowly and carefully. There are no
-              openings at the moment, but kind, patient people in Bucks County who enjoy spending time with older adults
+              openings at the moment, but kind, patient people in Bucks County who love good conversation
               are welcome to introduce themselves for future openings. Every companion is personally interviewed and
               selected by the founder.
             </p>
@@ -241,7 +242,7 @@ export const PrivacyPage = () => {
       </LegalSection>
       <LegalSection title="Who we share it with">
         <p>
-          Only with the people who need it to provide your visits, such as the caregiver you book, and with
+          Only with the people who need it to provide your visits, such as your companion, and with
           services that help us run the site, like hosting and email delivery. We don't sell your information.
         </p>
         <p>Visit photos and notes are shared only with the family account that booked the visit.</p>
@@ -270,8 +271,8 @@ export const TermsPage = () => {
     >
       <LegalSection title="What Voallen is">
         <p>
-          Voallen provides nonmedical companionship visits for older adults in Bensalem, Bucks County and surrounding areas, and
-          shares updates after each visit.
+          Voallen provides nonmedical companionship visits for seniors and adults living with disabilities (21+) in Bensalem,
+          Bucks County and surrounding areas, with a personal update after each visit.
         </p>
       </LegalSection>
       <LegalSection title="Not for emergencies">
@@ -286,13 +287,13 @@ export const TermsPage = () => {
       </LegalSection>
       <LegalSection title="Bookings and changes">
         <p>
-          When you request a visit or consultation, the caregiver confirms it. If you need to change or cancel,
-          let us or your caregiver know as early as you can.
+          When you request a visit or consultation, Voallen confirms it. If you need to change or cancel,
+          let Voallen know as early as you can.
         </p>
       </LegalSection>
       <LegalSection title="Respectful use">
         <p>
-          Treat caregivers, families and our team with respect, and don't misuse the site or post anything harmful or
+          Treat companions, families and our team with respect, and don't misuse the site or post anything harmful or
           misleading.
         </p>
       </LegalSection>

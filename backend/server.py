@@ -113,6 +113,7 @@ class AgencyBase(BaseModel):
     years_in_business: int = 5
     families_served: int = 100
     reviews: List[dict] = []  # Embedded reviews from families
+    profile_badge: Optional[str] = None  # e.g. "Founder & Owner" on the card
 
 class Agency(AgencyBase):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
@@ -685,7 +686,7 @@ SAMPLE_CAREGIVERS = [
         "name": "Maria G.",
         "neighborhood": "Fishtown",
         "bio": "Warm, chatty companion who loves cooking and a good story.",
-        "description": "I've spent eight years keeping older neighbors company, first with my own grandmother and then with families across Philadelphia. I'm happy to cook a favorite meal together, pick up groceries, or just sit and talk over coffee. I take my time, I listen, and I always leave a little note so the family knows how the visit went.",
+        "description": "I've spent eight years keeping neighbors company, first with my own grandmother and then with families across Philadelphia. I'm happy to cook a favorite meal together, pick up groceries, or just sit and talk over coffee. I take my time, I listen, and I always leave a little note so the family knows how the visit went.",
         "experience_years": 8,
         "certifications": ["Background checked", "CPR & First Aid", "Speaks Spanish"],
         "specialties": ["Companionship", "Meal Prep", "Errands & Shopping"],
@@ -707,7 +708,7 @@ SAMPLE_CAREGIVERS = [
         "name": "James O.",
         "neighborhood": "South Philadelphia",
         "bio": "Reliable driver and friendly company for errands and appointments.",
-        "description": "I help seniors get where they need to go: doctor's appointments, the bank, the barber, or a lunch out. I wait with them, help carry the bags, and make sure everyone gets home safe. Five years in, I still look forward to every ride and every conversation.",
+        "description": "I help clients get where they need to go: doctor's appointments, the bank, the barber, or a lunch out. I wait with them, help carry the bags, and make sure everyone gets home safe. Five years in, I still look forward to every ride and every conversation.",
         "experience_years": 5,
         "certifications": ["Background checked", "CPR & First Aid", "Valid driver's license"],
         "specialties": ["Transportation & Appointments", "Errands & Shopping", "Companionship"],
@@ -804,13 +805,39 @@ def sample_caregiver_doc(c: dict) -> dict:
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
 
+# The one companion shown on the site: Voallen's founder. No rate, no ratings, no reviews.
+FOUNDER_COMPANION = {
+    "name": "Vanessa Oriaifo",
+    "bio": "Every day is brighter with good company.",
+    "profile_badge": "Founder & Owner",
+    "description": "Vanessa Oriaifo founded Voallen and personally provides its companionship visits. She is a licensed Personal Care Home Administrator and Assisted Living Administrator. Each client has one consistent companion, never a stranger on rotation, and families receive a personal update after every visit.",
+    "location": "Bensalem, Bucks County, PA",
+    "city": "Bensalem, PA",
+    "certifications": ["Personal Care Home Administrator", "Assisted Living Administrator"],
+    "specialties": ["Nonmedical Companionship for Adults of All Ages and Abilities", "Friendly Companionship Visits", "Hospice Companionship Visits", "Hospital Sitter Companionship", "Reading, Games & Social Engagement", "Family Video Call Assistance", "Birthday & Special Occasion Visits", "Companionship Respite for Family Caregivers", "Accompanied Outings"],
+}
+
+def founder_companion_doc() -> dict:
+    return {
+        **FOUNDER_COMPANION,
+        "id": str(uuid.uuid4()),
+        "experience_years": 0, "price_per_hour": 0, "rating": 0, "review_count": 0, "families_served": 0,
+        "image_url": "/voallen/caregivers/vanessa-o.svg",
+        "gallery_images": [],
+        "is_verified": True,
+        "is_new": False,
+        "profile_type": "individual",
+        "total_caregivers": 1,
+        "years_in_business": 0,
+        "reviews": [],
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+
 async def seed_agencies():
-    # Add any sample caregiver that isn't there yet (matched by name, never one a real user owns)
+    # Add the founder's companion profile if it isn't there yet (never one a real user owns)
     added = 0
-    for c in SAMPLE_CAREGIVERS:
-        if await db.agencies.find_one({"name": c["name"], "city": "Philadelphia, PA", "user_id": {"$exists": False}}):
-            continue
-        await db.agencies.insert_one(sample_caregiver_doc(c))
+    if not await db.agencies.find_one({"name": FOUNDER_COMPANION["name"], "user_id": {"$exists": False}}):
+        await db.agencies.insert_one(founder_companion_doc())
         added += 1
     if not added:
         return {"message": "Data already seeded", "count": await db.agencies.count_documents({})}
@@ -871,6 +898,8 @@ RETIRED_SAMPLE_AGENCIES = {
     "Philadelphia, PA": [
         "Caring Hearts Home Care", "Gentle Touch Nursing", "Philadelphia Senior Services",
         "HomeWell Care Services", "Nurturing Angels Care", "Liberty Home Health", "Keystone Care Partners",
+        # The fictional sample caregivers, replaced by the founder's own profile
+        *[c["name"] for c in SAMPLE_CAREGIVERS],
     ],
 }
 

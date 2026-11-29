@@ -16,7 +16,7 @@ const STORIES = [
     alt: "Friends and family laughing together at an outdoor gathering.",
     tag: "Birthday visit",
     title: "A ninetieth with a full table",
-    body: "Their companion helped set the table, kept the stories flowing and sent the family photos of every candle.",
+    body: "Their companion helped set the table, kept the stories flowing and sent the family photos of every candle, with permission.",
     wide: true,
   },
   {
@@ -37,7 +37,7 @@ const STORIES = [
   {
     src: "/voallen/groceries.jpg",
     alt: "A young man handing an older woman a grocery bag, both smiling.",
-    tag: "Errands together",
+    tag: "Accompanied outing",
     title: "The Saturday market run",
     body: "A short walk, the same stall each week and a chat with everyone on the way.",
     position: "center 25%",
@@ -116,7 +116,7 @@ export const StoriesPage = () => {
         <SectionHead
           eyebrow="Selected moments"
           title="Bringing families closer, one visit at a time"
-          aside="A collection of the visits we love most: celebrations, errands, video calls and the quiet hours in between."
+          aside="A collection of the visits we love most: celebrations, outings, video calls and the quiet hours in between."
         >
           <div className="mt-6">
             <PillLink href={CONTACT_PHONE_HREF}>Get in touch</PillLink>
