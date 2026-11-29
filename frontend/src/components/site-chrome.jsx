@@ -7,7 +7,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 // The site header and the things every page shares. The wordmark sits on the
 // left, plain links in the middle, and an outlined "Log in" pill plus a solid
-// "Create account" pill on the right. It stays fixed at the top of every page.
+// "Book a free consultation" pill on the right (sign-up is linked from Log in). It stays fixed at the top of every page.
 // With `overlay` (the home page) it starts transparent with white text over
 // the full-bleed hero photo and turns into the solid frosted bar once the page
 // scrolls, so it is always readable.
@@ -66,7 +66,7 @@ export const SiteHeader = ({ overlay = false }) => {
       ? "border-white/80 text-white hover:bg-white/15"
       : "border-stone-300 text-stone-900 hover:border-stone-900"
   }`;
-  // Green "Create account" pill with a round arrow badge, as on the hero
+  // Green "Book a free consultation" pill with a round arrow badge
   const solidPill = "group btn-green inline-flex items-center gap-2 rounded-full pl-4 pr-1 py-1 text-[14px] leading-4";
   const pillArrow = (
     <span className="pill-arrow !w-7 !h-7">
@@ -116,8 +116,8 @@ export const SiteHeader = ({ overlay = false }) => {
               <Link to="/login" className={outlinePill} data-testid="nav-login">
                 Log in
               </Link>
-              <Link to="/signup" className={solidPill} data-testid="nav-signup">
-                Create account {pillArrow}
+              <Link to="/contact" className={solidPill} data-testid="nav-consultation">
+                Book a free consultation {pillArrow}
               </Link>
             </>
           )}
@@ -178,10 +178,10 @@ export const SiteHeader = ({ overlay = false }) => {
                   Log in
                 </Link>
                 <Link
-                  to="/signup"
+                  to="/contact"
                   className="btn-primary block w-full rounded-full px-4 py-3 text-base text-center"
                 >
-                  Create account
+                  Book a free consultation
                 </Link>
               </>
             )}
