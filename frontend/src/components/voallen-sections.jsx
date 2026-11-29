@@ -154,14 +154,7 @@ const MobileServicesAccordion = ({ open, setOpen }) => (
                     </span>
                   </div>
                   <h3 className="font-display text-[28px] sm:text-4xl text-stone-900 leading-[1.02] mt-5 mb-2.5">{s.title}</h3>
-                  <p className="text-[16px] sm:text-[17px] text-stone-600 leading-relaxed mb-5">{s.description}</p>
-                  <Link
-                    to="/visits"
-                    className="group btn-green inline-flex items-center gap-3 rounded-full pl-5 pr-1.5 py-1.5 text-[15px] whitespace-nowrap"
-                  >
-                    Ask about a visit
-                    <span className="pill-arrow"><ArrowRight className="w-4 h-4" /></span>
-                  </Link>
+                  <p className="text-[16px] sm:text-[17px] text-stone-600 leading-relaxed">{s.description}</p>
                 </div>
               </motion.div>
             )}
@@ -263,20 +256,12 @@ export const OurServicesSection = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.25 }}
-              className="pt-6 sm:pt-7 grid sm:grid-cols-[1fr_auto] gap-5 sm:gap-8 sm:items-end"
+              className="pt-6 sm:pt-7"
             >
               <div>
                 <h3 className="font-display text-3xl sm:text-4xl text-stone-900 leading-[1] mb-3">{service.title}</h3>
                 <p className="text-[17px] text-stone-600 leading-relaxed">{service.description}</p>
               </div>
-              <Link
-                to="/visits"
-                data-testid="ask-about-visit"
-                className="group btn-green self-start sm:self-end inline-flex items-center gap-3 rounded-full pl-5 pr-1.5 py-1.5 text-[15px] whitespace-nowrap"
-              >
-                Ask about a visit
-                <span className="pill-arrow"><ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" /></span>
-              </Link>
             </motion.div>
           </AnimatePresence>
         </div>
