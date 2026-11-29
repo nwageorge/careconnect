@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Heart, Camera, ShieldCheck, MapPin, ArrowUpRight, Phone, Mail } from "lucide-react";
 import { SiteHeader, PageIntro, usePageTitle } from "@/components/site-chrome";
-import { CONTACT_PHONE, CONTACT_PHONE_HREF, CONTACT_EMAIL, INTRODUCE_YOURSELF_HREF, QuestionsAnsweredSection } from "@/components/voallen-sections";
+import { CONTACT_PHONE, CONTACT_PHONE_HREF, CONTACT_EMAIL, QuestionsAnsweredSection } from "@/components/voallen-sections";
 import {
   VisitMomentsBand,
   HowVoallenWorks,
@@ -156,12 +156,12 @@ export const AboutPage = () => {
             </p>
           </div>
           <div className="flex flex-col sm:flex-row md:justify-end gap-3">
-            <a
-              href={INTRODUCE_YOURSELF_HREF}
+            <Link
+              to="/caregivers"
               className="btn-primary inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-lg"
             >
               Introduce Yourself <ArrowUpRight className="w-4 h-4" />
-            </a>
+            </Link>
           </div>
         </div>
       </Container>

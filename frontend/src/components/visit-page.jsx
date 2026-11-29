@@ -4,7 +4,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Check, ChevronDown, Phone, Mail, ShieldCheck } from "lucide-react";
 import { CONTACT_PHONE, CONTACT_PHONE_HREF, CONTACT_EMAIL } from "@/components/voallen-sections";
 
-// Sections of the "Ask about a visit" page (/visits): hero, benefits and FAQ.
+// Sections of the "Ask about a visit" page (/visits). The companion carousel between them
+// lives in App.js because it reuses the app's AgencyCarousel and live data.
 
 const reveal = {
   initial: { opacity: 0, y: 24 },
@@ -114,6 +115,28 @@ export const VisitBenefits = () => (
   </section>
 );
 
+/* --------------------------------------------------------- Stat banner */
+
+// The count of companions is not shown: every family is matched with one
+// consistent companion rather than choosing from a list.
+export const VisitStatBanner = () => (
+  <section className="py-8" data-testid="visit-stat-banner">
+    <div className="rounded-[20px] bg-stone-100 overflow-hidden flex flex-col sm:flex-row items-center">
+      <img
+        src="/voallen/groceries.jpg"
+        alt=""
+        className="w-full sm:w-56 h-48 sm:h-44 object-cover"
+        style={{ objectPosition: "center 20%" }}
+        loading="lazy"
+      />
+      <p className="px-8 py-8 text-xl sm:text-2xl text-stone-800 text-center sm:text-left leading-snug">
+        Every loved one is matched with <span className="font-semibold bg-white rounded-lg px-2">one consistent companion</span>{" "}
+        throughout Bensalem, Bucks County, and surrounding areas.
+      </p>
+    </div>
+  </section>
+);
+
 /* -------------------------------------------------------------- FAQ */
 
 const visitFaqs = [
@@ -136,6 +159,21 @@ const visitFaqs = [
   {
     q: "How does Voallen match a companion?",
     a: ["Every family begins with a consultation, and each client is matched with one consistent companion, personally selected by founder Vanessa Oriaifo based on personality, interests, and, wherever possible, shared language and culture. Families meet their companion before the first visit takes place."],
+  },
+  {
+    q: "Can I book a visit for a birthday or special occasion?",
+    a: ["Yes. Birthday and special occasion visits are one of Voallen's services, so your loved one has someone to share the moment with."],
+  },
+  {
+    q: "How do I get started?",
+    a: [
+      <>
+        Call{" "}
+        <a href={CONTACT_PHONE_HREF} className="font-semibold text-stone-800 underline underline-offset-2">{CONTACT_PHONE}</a> or email{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-stone-800 underline underline-offset-2">{CONTACT_EMAIL}</a> to book
+        your complimentary 15 minute consultation call.
+      </>,
+    ],
   },
 ];
 

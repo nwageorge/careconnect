@@ -17,13 +17,13 @@ import {
 } from "lucide-react";
 import { CONTACT_PHONE, CONTACT_PHONE_HREF, CONTACT_EMAIL } from "@/components/voallen-sections";
 
-// Sections of the "Work with us" page for caregivers looking for work (/caregivers).
+// Sections of the "Become a companion" page (/caregivers).
 // Layout follows a caregiver-jobs page (hero, ways to help, why join, steps, safety, FAQ, closing call to action),
 // built in the same stone style and rounded cards as the rest of Voallen.
 
 // There is no caregiver account type yet, so applying goes to our inbox.
-export const CAREGIVER_APPLY_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Caregiver application")}&body=${encodeURIComponent(
-  "Hi Voallen,\n\nI'd like to apply to be a caregiver.\n\nName:\nPhone:\nNeighborhood / zip code:\nExperience:\nDays and hours I can work:\n"
+export const CAREGIVER_APPLY_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Introducing myself as a future Voallen companion")}&body=${encodeURIComponent(
+  "Hi Vanessa,\n\nI'd like to introduce myself for future companion openings.\n\nName:\nPhone:\nTown / zip code:\nLanguages I speak:\nExperience with older adults:\n"
 )}`;
 
 const reveal = {
@@ -77,19 +77,19 @@ export const CaregiverHero = () => (
         transition={{ duration: 0.6 }}
         className="relative m-4 sm:m-8 lg:m-12 w-full sm:max-w-md op-card bg-white/80 dark:bg-[#1c1a2e]/80 shadow-2xl p-7 sm:p-10"
       >
-        <p className="eyebrow mb-3">For caregivers</p>
+        <p className="eyebrow mb-3">For companions</p>
         <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl leading-[0.98] mb-4 text-stone-900">
-          Find caregiving work you'll love
+          Want to be one of our companions?
         </h1>
         <p className="text-lg leading-relaxed mb-8 text-stone-600">
-          Spend your days brightening someone's. Create your own profile and get booked by Philadelphia families who need a friendly face.
+          Voallen is a small, founder led service, and companions are added slowly and carefully. There are no openings at the moment, but kind, patient people in Bucks County are welcome to introduce themselves.
         </p>
         <a
           href={CAREGIVER_APPLY_HREF}
           className="btn-primary block w-full text-center px-8 py-4 rounded-full text-lg mb-3"
           data-testid="caregiver-hero-apply"
         >
-          Apply now
+          Introduce Yourself
         </a>
         <a
           href={CONTACT_PHONE_HREF}
@@ -111,18 +111,20 @@ const waysToHelp = [
   "Hospice Companionship Visits",
   "Reading, Games & Social Engagement",
   "Family Video Call Assistance",
+  "Hospital Sitter Companionship",
+  "Respite Visits",
   "Visit Updates for Families",
 ];
 
 // Each visit type opens an application email that names it.
 const applyFor = (label) =>
-  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Caregiver application: ${label}`)}`;
+  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Introducing myself as a future companion: ${label}`)}`;
 
 export const CaregiverWaysToHelp = () => (
   <section className="py-16 sm:py-24" data-testid="caregiver-ways">
     <SectionHeading
-      title="So many ways to make a difference"
-      intro="Pick the kinds of visits you enjoy most. Many caregivers mix a few of them each week."
+      title="The visits our companions make"
+      intro="Every visit is nonmedical companionship, shaped around one person at a time."
     />
     {/* Words only: a numbered, ruled list in two columns. Each row starts an application. */}
     <ul className="grid md:grid-cols-2 md:gap-x-12 border-b border-stone-200">
@@ -151,10 +153,10 @@ export const CaregiverWaysToHelp = () => (
 /* ------------------------------------------------------- Why join */
 
 const reasons = [
-  { icon: MapPin, title: "Work close to home", body: "Visits are matched to the neighborhoods you choose, so you spend less time traveling." },
-  { icon: CalendarClock, title: "Hours that fit your life", body: "Full time, part time or a few visits a week. You tell us when you're free." },
-  { icon: HeartHandshake, title: "Work that matters", body: "Be the friendly face a senior looks forward to, and give families real peace of mind." },
-  { icon: TrendingUp, title: "Grow your career", body: "Build reviews from families and take on more visits as you go." },
+  { icon: MapPin, title: "Local to Bucks County", body: "Voallen is rooted in Bensalem and serves Bucks County and surrounding areas." },
+  { icon: CalendarClock, title: "One consistent companion", body: "Each client is matched with one companion, so you become the familiar face they look forward to." },
+  { icon: HeartHandshake, title: "Warmth comes first", body: "Companions are matched on personality, interests and, wherever possible, shared language and culture." },
+  { icon: TrendingUp, title: "Trained by the founder", body: "Every companion is personally selected, trained, and supervised by founder Vanessa Oriaifo." },
 ];
 
 export const CaregiverReasons = () => (
@@ -169,7 +171,7 @@ export const CaregiverReasons = () => (
         />
       </motion.div>
       <div>
-        <SectionHeading title="Why caregivers choose Voallen" />
+        <SectionHeading title="Why companions choose Voallen" />
         <ul className="grid sm:grid-cols-2 gap-8">
           {reasons.map(({ icon: Icon, title, body }) => (
             <motion.li {...reveal} key={title}>
@@ -189,17 +191,17 @@ export const CaregiverReasons = () => (
 /* ------------------------------------------------------- Getting started */
 
 const startSteps = [
-  { title: "Tell us about you", body: "Share your experience, the visits you'd like to do, and the days and neighborhoods that work for you." },
-  { title: "Complete a background check", body: "Every caregiver is screened before meeting a family. We'll walk you through it." },
-  { title: "Go live and meet families", body: "Once approved, your profile appears on Voallen. Families reach out, and you choose the visits that fit." },
-  { title: "Start your first visits", body: "Get your schedule, meet the seniors you'll visit and get paid for every visit." },
+  { title: "Introduce yourself", body: "Share your experience, the languages you speak, and the areas you can reach. There are no openings right now, so this is for future openings." },
+  { title: "Meet the founder", body: "When an opening comes up, every companion is personally interviewed and selected by the founder." },
+  { title: "Training and matching", body: "Companions are trained by the founder and matched with a client as their one consistent companion." },
+  { title: "Start your first visits", body: "Families meet their companion before the first visit, and every visit ends with a personal update for the family." },
 ];
 
 export const CaregiverSteps = () => (
   <section className="py-16 sm:py-24" data-testid="caregiver-steps">
     <div className="rounded-[20px] bg-mist p-6 sm:p-12 lg:p-16 grid lg:grid-cols-[1fr_auto] gap-10 lg:gap-16 items-center">
       <div>
-        <SectionHeading title="Getting started is simple" />
+        <SectionHeading title="How companions join Voallen" />
         <ol className="space-y-7">
           {startSteps.map((s, i) => (
             <motion.li {...reveal} key={s.title} className="flex gap-5">
@@ -213,7 +215,7 @@ export const CaregiverSteps = () => (
             </motion.li>
           ))}
         </ol>
-        <PrimaryButton href={CAREGIVER_APPLY_HREF} className="mt-10">Apply now</PrimaryButton>
+        <PrimaryButton href={CAREGIVER_APPLY_HREF} className="mt-10">Introduce Yourself</PrimaryButton>
       </div>
       <motion.div {...reveal} className="hidden lg:block w-[380px] rounded-[20px] overflow-hidden shadow-lg aspect-[4/5]">
         <img
@@ -230,8 +232,8 @@ export const CaregiverSteps = () => (
 /* ------------------------------------------------------- Safety */
 
 const safety = [
-  { icon: BadgeCheck, title: "Non-medical work only", body: "Visits are about company and everyday help. You never have to give medication or medical care." },
-  { icon: ShieldCheck, title: "Screened community", body: "Every caregiver is screened and families have accounts with us, so every visit starts on a foundation of trust." },
+  { icon: BadgeCheck, title: "Nonmedical companionship only", body: "Companions never give medication, help with bathing or dressing, or provide nursing care." },
+  { icon: ShieldCheck, title: "Supervised by the founder", body: "Every companion is personally selected and supervised by a Personal Care Home Administrator and Assisted Living Administrator." },
   { icon: Headphones, title: "Real people to help", body: `Questions or concerns? Call ${CONTACT_PHONE} or email us and a person will help.` },
 ];
 
@@ -262,22 +264,22 @@ const caregiverFaqs = [
     a: "No. Companionship visits are nonmedical. Kindness, reliability and good communication matter most. Experience with seniors is a plus.",
   },
   {
-    q: "Where are the jobs?",
-    a: "Right now we're matching caregivers in Philadelphia and the surrounding area, in private homes, assisted living and nursing homes.",
+    q: "Where are visits?",
+    a: "Throughout Bensalem, Bucks County, and surrounding areas: in private homes, assisted living, nursing homes, and as hospital sitter companionship.",
   },
   {
-    q: "Is there a background check?",
-    a: "Yes. Every caregiver completes a background check before visiting a family. We'll explain each step when you apply.",
+    q: "Are there openings right now?",
+    a: "Not at the moment. Voallen adds companions slowly and carefully, but you are welcome to introduce yourself for future openings.",
   },
   {
-    q: "How do I apply?",
+    q: "How do I introduce myself?",
     a: (
       <>
         Email us at{" "}
         <a href={CAREGIVER_APPLY_HREF} className="font-semibold text-stone-800 underline underline-offset-2">{CONTACT_EMAIL}</a>{" "}
         or call{" "}
         <a href={CONTACT_PHONE_HREF} className="font-semibold text-stone-800 underline underline-offset-2">{CONTACT_PHONE}</a>.
-        Tell us a little about yourself and when you can work, and we'll be in touch.
+        Tell us a little about yourself, and we'll be in touch when an opening comes up.
       </>
     ),
   },
@@ -288,7 +290,7 @@ export const CaregiverFAQ = () => {
   return (
     <section className="py-16 sm:py-24" data-testid="caregiver-faq">
       <div className="max-w-4xl">
-        <SectionHeading title="Questions from caregivers" />
+        <SectionHeading title="Questions from future companions" />
         <div className="border-t border-stone-200">
           {caregiverFaqs.map((item, i) => {
             const isOpen = i === open;
@@ -331,12 +333,12 @@ export const CaregiverFAQ = () => {
 export const CaregiverCTA = () => (
   <section className="pb-20 sm:pb-28" data-testid="caregiver-cta">
     <motion.div {...reveal} className="rounded-[20px] bg-mist px-6 py-14 sm:px-12 sm:py-20 text-center">
-      <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl leading-[0.98] mb-5 text-stone-900">Ready to start caring?</h2>
+      <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl leading-[0.98] mb-5 text-stone-900">Want to be one of our companions?</h2>
       <p className="text-lg sm:text-xl mb-8 max-w-2xl mx-auto text-stone-600">
-        Join Voallen and bring a little more company to seniors near you.
+        Every companion is personally interviewed and selected by the founder.
       </p>
       <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-10 text-stone-800">
-        {["Flexible hours", "Visits near home", "Your own profile"].map((t) => (
+        {["Founder led", "One consistent companion", "Bucks County"].map((t) => (
           <li key={t} className="flex items-center gap-2 text-base"><Check className="w-5 h-5 text-[var(--olive)]" strokeWidth={2.5} /> {t}</li>
         ))}
       </ul>
@@ -345,7 +347,7 @@ export const CaregiverCTA = () => (
           href={CAREGIVER_APPLY_HREF}
           className="btn-primary inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-lg"
         >
-          <Mail className="w-5 h-5" /> Apply by email
+          <Mail className="w-5 h-5" /> Introduce Yourself
         </a>
         <a
           href={CONTACT_PHONE_HREF}

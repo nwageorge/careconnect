@@ -1,6 +1,6 @@
 import { useState, useEffect, createContext, useContext } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route, Link, Navigate, useNavigate, useParams, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link, useNavigate, useParams, useLocation } from "react-router-dom";
 import axios from "axios";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
@@ -12,13 +12,14 @@ import { AuthComponent } from "@/components/ui/sign-up";
 import { ThemeProvider } from "next-themes";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AdminDashboard, AdminAgencyDetail } from "@/components/admin-dashboard";
-import { VisitHero, VisitBenefits, VisitFAQ } from "@/components/visit-page";
+import { VisitHero, VisitBenefits, VisitStatBanner, VisitFAQ } from "@/components/visit-page";
 import { CONTACT_PHONE, CONTACT_PHONE_HREF, CONTACT_EMAIL, OurServicesSection, ThoughtfulVisitsSection, StayConnectedSection, QuestionsAnsweredSection, CaregiverJobsSection } from "@/components/voallen-sections";
 import { SiteHeader, ScrollToTop, usePageTitle, PageIntro } from "@/components/site-chrome";
 import { AboutPage, HowItWorksPage, PrivacyPage, TermsPage, NotFoundPage } from "@/components/site-pages";
 import { VisitMomentsBand, HowVoallenWorks, TwoPathsSection, HomeFooter, SiteFooter } from "@/components/voallen-home-extras";
 import { TrustStrip, AboutSplit, ApproachBento, BehindTheVisits, PackagesSection, ValuesSection } from "@/components/voallen-showcase";
 import { StoriesPage } from "@/components/stories-page";
+import { CaregiverHero, CaregiverWaysToHelp, CaregiverReasons, CaregiverSteps, CaregiverSafety, CaregiverFAQ, CaregiverCTA } from "@/components/caregiver-page";
 
 // Empty means the API is served from the same site as the app (production build)
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "";
@@ -441,12 +442,19 @@ const HomePage = () => {
   );
 };
 
-// "Ask about a visit" page: companionship visits. The caregiver carousel was
-// removed: every family gets one consistent companion, not a list to browse.
+// "Ask about a visit" page: companionship visits plus the Voallen companions
 const VisitPage = () => {
   usePageTitle("Companionship visits");
+  const [agencies, setAgencies] = useState([]);
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     window.scrollTo(0, 0);
+    axios
+      .get(`${API}/agencies`)
+      .then((response) => setAgencies(response.data))
+      .catch((error) => console.error("Error fetching agencies:", error))
+      .finally(() => setLoading(false));
   }, []);
 
   return (
@@ -455,6 +463,30 @@ const VisitPage = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <VisitHero />
         <VisitBenefits />
+        <div id="philadelphia-agencies" className="scroll-mt-24" data-testid="visit-agencies">
+          {loading ? (
+            <div className="py-20 text-center">
+              <div className="animate-spin w-12 h-12 border-4 border-stone-700 border-t-transparent rounded-full mx-auto" />
+              <p className="mt-4 text-stone-500">Loading companions...</p>
+            </div>
+          ) : agencies.length > 0 ? (
+            <AgencyCarousel
+              large
+              title="Meet Voallen companions"
+              agencies={agencies}
+              viewAllLink="/agencies"
+            />
+          ) : null}
+          <div className="flex justify-center pt-6 pb-10">
+            <Link
+              to="/agencies"
+              className="btn-outline w-full sm:w-auto sm:min-w-[360px] text-center px-8 py-4 rounded-full font-semibold"
+            >
+              View all companions
+            </Link>
+          </div>
+        </div>
+        <VisitStatBanner agencyCount={agencies.length} />
         <VisitFAQ />
       </div>
       <SiteFooter />
@@ -462,6 +494,30 @@ const VisitPage = () => {
   );
 };
 
+// Become a companion page (/caregivers)
+const CaregiverPage = () => {
+  usePageTitle("Become a companion");
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+  return (
+    <PageBackground>
+      <Navigation />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <CaregiverHero />
+        <CaregiverWaysToHelp />
+        <CaregiverReasons />
+        <CaregiverSteps />
+        <CaregiverSafety />
+        <CaregiverFAQ />
+        <CaregiverCTA />
+      </div>
+      <SiteFooter />
+    </PageBackground>
+  );
+};
+
+// Login Page - Using New Auth Component
 const LoginPage = () => {
   usePageTitle("Log in");
   return <AuthComponent mode="login" />;
@@ -1523,7 +1579,7 @@ function App() {
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/faq" element={<FAQPage />} />
             <Route path="/visits" element={<VisitPage />} />
-            <Route path="/caregivers" element={<Navigate to="/about#companions" replace />} />
+            <Route path="/caregivers" element={<CaregiverPage />} />
             <Route path="/stories" element={<StoriesPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/how-it-works" element={<HowItWorksPage />} />

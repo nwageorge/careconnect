@@ -10,9 +10,6 @@ import { ChevronDown, Phone, Mail, Plus, Minus, ArrowRight } from "lucide-react"
 export const CONTACT_PHONE = "(215) 596-1460";
 export const CONTACT_PHONE_HREF = "tel:+12155961460";
 export const CONTACT_EMAIL = "info@voallenconcierge.com";
-// "Introduce Yourself" for future companions: there are no openings right now,
-// so this opens an email to Voallen instead of a job application.
-export const INTRODUCE_YOURSELF_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Introducing myself as a future Voallen companion")}`;
 
 const Eyebrow = ({ children }) => (
   <p className="eyebrow mb-4">{children}</p>
@@ -473,9 +470,31 @@ export const QuestionsAnsweredSection = () => {
 
 /* ------------------------------------------------ Caregiver recruiting */
 
-// Full-width cream band for people who would like to become a companion.
-// Voallen is founder led and adds companions slowly, so there is no job board:
-// people introduce themselves for future openings.
+const caregiverSteps = [
+  {
+    title: "Introduce yourself",
+    body: "There are no openings at the moment, but kind, patient people in Bucks County are welcome to introduce themselves for future openings.",
+    image: "/voallen/photo-album.jpg",
+    alt: "An older woman and a companion looking through a photo album by the window.",
+    position: "center 40%",
+  },
+  {
+    title: "Meet the founder",
+    body: "Every companion is personally interviewed and selected by founder Vanessa Oriaifo, and companions are added slowly and carefully.",
+    image: "/voallen/window.jpg",
+    alt: "An older woman holding hands with a companion while looking out a window.",
+    position: "center 35%",
+  },
+  {
+    title: "Become a familiar face",
+    body: "Each companion is trained and supervised by the founder and matched with clients as one consistent companion, visit after visit.",
+    image: "/voallen/stairs.jpg",
+    alt: "A young man walking an older woman up the stairs, carrying her groceries.",
+    position: "center 30%",
+  },
+];
+
+// Full-width cream band, three numbered steps with round photos (for future companions)
 export const CaregiverJobsSection = () => (
   <section
     id="work-with-us"
@@ -483,26 +502,57 @@ export const CaregiverJobsSection = () => (
     data-testid="caregiver-jobs-section"
   >
     <div className="max-w-7xl mx-auto px-6">
-      <motion.div {...reveal} className="text-center max-w-3xl mx-auto">
+      <motion.div {...reveal} className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
         <Eyebrow>For companions</Eyebrow>
-        <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl text-stone-900 leading-[0.98] mb-6">
+        <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl text-stone-900 leading-[0.98] mb-4">
           Want to be one of our companions?
         </h2>
-        <p className="text-lg sm:text-xl text-stone-500 leading-relaxed">
-          Voallen is a small, founder led service, and companions are added slowly and carefully. There are no openings at
-          the moment, but kind, patient people in Bucks County who enjoy spending time with older adults are welcome to
-          introduce themselves for future openings. Every companion is personally interviewed and selected by the founder.
+        <p className="text-lg sm:text-xl text-stone-500">
+          Voallen is a small, founder led service. Kind, patient people in Bucks County who enjoy spending time with older adults are welcome to introduce themselves.
         </p>
       </motion.div>
 
-      <motion.div {...reveal} className="mt-10 sm:mt-12 flex flex-col sm:flex-row items-center justify-center gap-3">
-        <a
-          href={INTRODUCE_YOURSELF_HREF}
-          className="btn-primary rounded-full inline-flex items-center justify-center px-8 py-4 text-lg"
+      <ol className="grid gap-12 md:grid-cols-3 md:gap-8">
+        {caregiverSteps.map((step, i) => (
+          <motion.li
+            key={step.title}
+            {...reveal}
+            transition={{ duration: 0.6, delay: i * 0.12 }}
+            className="flex flex-col items-center text-center"
+          >
+            <div className="relative mb-7">
+              {/* Soft offset circle behind the photo */}
+              <span
+                aria-hidden="true"
+                className={`absolute inset-0 rounded-full bg-[#e6d9c7] dark:bg-stone-200 ${
+                  i === 1 ? "-translate-x-3 -translate-y-2" : "translate-x-3 translate-y-2"
+                }`}
+              />
+              <img
+                src={step.image}
+                alt={step.alt}
+                className="relative w-44 h-44 sm:w-48 sm:h-48 rounded-full object-cover shadow-lg"
+                style={{ objectPosition: step.position }}
+                loading="lazy"
+              />
+              <span className="btn-primary rounded-full absolute -bottom-2 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-md">
+                {i + 1}
+              </span>
+            </div>
+            <h3 className="text-xl sm:text-2xl font-semibold text-stone-800 mb-2">{step.title}</h3>
+            <p className="text-lg text-stone-600 leading-relaxed max-w-sm">{step.body}</p>
+          </motion.li>
+        ))}
+      </ol>
+
+      <motion.div {...reveal} className="mt-12 sm:mt-16 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <Link
+          to="/caregivers"
+          className="btn-primary rounded-full inline-flex items-center justify-center px-8 py-4 rounded-full text-lg"
           data-testid="caregiver-apply-btn"
         >
           Introduce Yourself
-        </a>
+        </Link>
         <a
           href={CONTACT_PHONE_HREF}
           className="btn-outline inline-flex items-center justify-center px-8 py-4 rounded-full text-lg font-semibold"

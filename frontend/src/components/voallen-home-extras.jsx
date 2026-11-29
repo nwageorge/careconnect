@@ -286,7 +286,8 @@ export const HomeFooter = () => (
             <li><Link to="/visits" className={footerLink}>Visits</Link></li>
             <li><Link to="/how-it-works" className={footerLink}>How it works</Link></li>
             <li><Link to="/stories" className={footerLink}>Stories</Link></li>
-            <li><Link to="/about#companions" className={footerLink}>Become a companion</Link></li>
+            <li><Link to="/agencies" className={footerLink}>Find care</Link></li>
+            <li><Link to="/caregivers" className={footerLink}>Become a companion</Link></li>
           </ul>
         </div>
         <div>
