@@ -96,9 +96,88 @@ const services = [
   },
 ];
 
+/* Phone/tablet version of the services list: each row opens its own photo and
+   description underneath, and closes again when tapped. */
+const MobileServicesAccordion = ({ open, setOpen }) => (
+  <div className="lg:hidden border-b border-stone-200" data-testid="services-accordion">
+    {services.map((s, i) => {
+      const isOpen = i === open;
+      return (
+        <div key={s.label} className="border-t border-stone-200">
+          <button
+            type="button"
+            id={`service-acc-${i}`}
+            aria-expanded={isOpen}
+            aria-controls={`service-acc-panel-${i}`}
+            onClick={() => setOpen(isOpen ? null : i)}
+            className="group w-full grid grid-cols-[2rem_1fr_auto] sm:grid-cols-[2.5rem_1fr_auto] items-center gap-3 py-3.5 sm:py-[18px] text-left bg-transparent"
+            data-testid={`service-acc-${i}`}
+          >
+            <span className={`font-serif-accent text-[15px] sm:text-[16px] transition-colors ${isOpen ? "text-olive" : "text-stone-400"}`}>
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className={`text-[17px] sm:text-[19px] leading-snug tracking-[-0.01em] transition-colors ${isOpen ? "text-olive font-semibold" : "text-stone-800 font-medium"}`}>
+              {s.label}
+            </span>
+            <span
+              className={`inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full transition-all duration-300 ${
+                isOpen ? "btn-green" : "border border-stone-300 text-stone-500"
+              }`}
+              aria-hidden="true"
+            >
+              <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
+            </span>
+          </button>
+          <AnimatePresence initial={false}>
+            {isOpen && (
+              <motion.div
+                id={`service-acc-panel-${i}`}
+                role="region"
+                aria-labelledby={`service-acc-${i}`}
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="overflow-hidden"
+              >
+                <div className="pb-6">
+                  <div className="relative rounded-[20px] overflow-hidden bg-stone-100 aspect-[4/3]">
+                    <img
+                      src={s.image}
+                      alt={s.alt}
+                      loading="lazy"
+                      className="absolute inset-0 w-full h-full object-cover"
+                      style={{ objectPosition: s.position || "center" }}
+                    />
+                    <span className="absolute left-3 bottom-3 px-3.5 py-1.5 rounded-full bg-[#f5f2ec]/95 text-[13px] font-medium text-[#14170f]">
+                      {s.note}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-[28px] sm:text-4xl text-stone-900 leading-[1.02] mt-5 mb-2.5">{s.title}</h3>
+                  <p className="text-[16px] sm:text-[17px] text-stone-600 leading-relaxed mb-5">{s.description}</p>
+                  <Link
+                    to="/visits"
+                    className="group btn-green inline-flex items-center gap-3 rounded-full pl-5 pr-1.5 py-1.5 text-[15px] whitespace-nowrap"
+                  >
+                    Ask about a visit
+                    <span className="pill-arrow"><ArrowRight className="w-4 h-4" /></span>
+                  </Link>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      );
+    })}
+  </div>
+);
+
 export const OurServicesSection = () => {
   const [active, setActive] = useState(0);
   const service = services[active];
+  // Phones and tablets: an accordion. Tapping a service opens its photo and
+  // text right under it; tapping it again closes it.
+  const [open, setOpen] = useState(0);
 
   return (
     <section id="our-services" className="pt-10 sm:pt-14 pb-16 sm:pb-24 scroll-mt-24" data-testid="our-services-section">
@@ -107,7 +186,9 @@ export const OurServicesSection = () => {
         <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-stone-900 leading-[0.98]">Get to know our services</h2>
       </motion.div>
 
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-8 lg:gap-14 items-start">
+      <MobileServicesAccordion open={open} setOpen={setOpen} />
+
+      <div className="hidden lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-8 lg:gap-14 items-start">
         {/* Service names as words only: a numbered, ruled list. Each one is a
             button that shows that service beside it. On phones the list sits
             above the picture. */}
