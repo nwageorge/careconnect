@@ -1,10 +1,9 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, ShieldCheck, Camera, MapPin, HeartHandshake, Home, Clock } from "lucide-react";
+import { ArrowRight, Check, Clock } from "lucide-react";
 import { CONTACT_PHONE_HREF } from "@/components/voallen-sections";
 
-// Home page sections in the cream-and-olive "portfolio" style: a trust strip
-// under the hero, an About split with a tall portrait, an approach bento grid,
+// Home page sections in the cream-and-olive "portfolio" style: an About split with a tall portrait, an approach bento grid,
 // a three photo "Behind the visits" row, visit
 // plans, and a full-bleed values band with glass cards. The Stories page
 // (StoriesPage in stories-page.jsx) reuses PillLink and SectionHead.
@@ -52,36 +51,6 @@ export const SectionHead = ({ eyebrow, title, aside, children, className = "" })
       </div>
     )}
   </motion.div>
-);
-
-/* --------------------------------------------------------------- Trust strip */
-
-// Sits right under the hero, in the place the reference uses for client logos.
-// These are Voallen's own commitments, not partner logos.
-const trustItems = [
-  { icon: ShieldCheck, label: "One consistent companion" },
-  { icon: Camera, label: "A personal update after every visit" },
-  { icon: HeartHandshake, label: "Nonmedical, for adults 21+" },
-  { icon: Home, label: "Homes and care communities" },
-  { icon: MapPin, label: "Bensalem & Bucks County" },
-];
-
-export const TrustStrip = () => (
-  <section className="max-w-[1360px] mx-auto px-5 sm:px-8 pt-8 sm:pt-10" data-testid="trust-strip">
-    <div className="flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-12 pb-8 sm:pb-10 border-b border-stone-200">
-      <p className="text-[14px] leading-snug text-stone-500 lg:max-w-[170px] shrink-0">
-        What every family can count on, from the first visit
-      </p>
-      <ul className="flex flex-wrap gap-x-7 gap-y-4 lg:justify-between flex-1">
-        {trustItems.map(({ icon: Icon, label }) => (
-          <li key={label} className="flex items-center gap-2.5 text-[15px] font-medium text-stone-500">
-            <Icon className="w-5 h-5 text-olive" strokeWidth={1.7} />
-            {label}
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
 );
 
 /* ------------------------------------------------------------------- About */

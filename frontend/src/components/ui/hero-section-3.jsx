@@ -54,9 +54,6 @@ export default function HeroSection3() {
             <div className="flex-1 flex flex-col justify-end pt-24 pb-10 sm:pb-14 lg:pb-20">
               <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 lg:gap-12">
                 <div>
-                  <motion.p {...rise(0.05)} className="font-serif-accent text-[20px] sm:text-[24px] text-[#c5dc84] mb-3 sm:mb-4">
-                    Hey, we're Voallen.
-                  </motion.p>
                   <motion.h1
                     {...rise(0.1)}
                     className="font-display !text-white leading-[0.95] max-w-[11ch]"
