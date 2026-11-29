@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { SiteHeader, usePageTitle } from "@/components/site-chrome";
 import { SiteFooter } from "@/components/voallen-home-extras";
 import { CONTACT_PHONE_HREF } from "@/components/voallen-sections";
-import { PillLink, SectionHead, reveal } from "@/components/voallen-showcase";
+import { AboutSplit, PillLink, SectionHead, reveal } from "@/components/voallen-showcase";
 
 // Stories: a gallery of visit moments, in the place a portfolio has its
 // "Projects" page. A rounded photo hero with a green tint, an intro row, then
@@ -105,6 +105,62 @@ const StoriesHero = () => (
   </div>
 );
 
+// "Selected moments": the section head plus a grid of story cards. The home
+// page shows it right after the hero with the first two stories; the Stories
+// page shows every story.
+const StoryCard = ({ s, i }) => (
+  <motion.article
+    {...reveal}
+    transition={{ ...reveal.transition, delay: (i % 3) * 0.05 }}
+    className={s.wide ? "sm:col-span-2" : ""}
+    data-testid="story-card"
+  >
+    <div className={`relative rounded-[24px] overflow-hidden bg-stone-200 ${s.wide ? "aspect-[4/5] sm:aspect-[16/10]" : "aspect-[4/5]"}`}>
+      <img
+        src={s.src}
+        alt={s.alt}
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+        style={{ objectPosition: s.position || "center" }}
+        loading="lazy"
+      />
+      <span className="absolute left-4 top-4 rounded-full bg-[#f5f2ec]/90 px-3 py-1 text-[12px] font-semibold text-[#14170f]">
+        {s.tag}
+      </span>
+    </div>
+    <div className="pt-4">
+      <h3 className="font-display !text-2xl sm:!text-[28px] !leading-tight !tracking-[-0.02em] text-stone-900 mb-1.5">{s.title}</h3>
+      <p className="text-[15px] text-stone-500 max-w-xl">{s.body}</p>
+    </div>
+  </motion.article>
+);
+
+export const SelectedMoments = ({ limit }) => (
+  <>
+    <SectionHead
+      eyebrow="Selected moments"
+      title="Bringing families closer, one visit at a time"
+      aside="A collection of the visits we love most: celebrations, outings, video calls and the quiet hours in between."
+    >
+      <div className="mt-6">
+        <PillLink href={CONTACT_PHONE_HREF}>Get in touch</PillLink>
+      </div>
+    </SectionHead>
+
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-10 sm:gap-y-14">
+      {(limit ? STORIES.slice(0, limit) : STORIES).map((s, i) => (
+        <StoryCard key={s.title} s={s} i={i} />
+      ))}
+    </div>
+  </>
+);
+
+// On the home page, right after the hero.
+export const SelectedMomentsSection = () => (
+  <section className="pt-16 sm:pt-24 pb-4" data-testid="selected-moments">
+    <SelectedMoments limit={2} />
+  </section>
+);
+
 export const StoriesPage = () => {
   usePageTitle("Stories");
   return (
@@ -112,45 +168,10 @@ export const StoriesPage = () => {
       <SiteHeader overlay />
       <StoriesHero />
 
-      <main className="max-w-[1360px] mx-auto px-5 sm:px-8 pt-16 sm:pt-24">
-        <SectionHead
-          eyebrow="Selected moments"
-          title="Bringing families closer, one visit at a time"
-          aside="A collection of the visits we love most: celebrations, outings, video calls and the quiet hours in between."
-        >
-          <div className="mt-6">
-            <PillLink href={CONTACT_PHONE_HREF}>Get in touch</PillLink>
-          </div>
-        </SectionHead>
+      <main className="max-w-[1360px] mx-auto px-5 sm:px-8 pt-4 sm:pt-8">
+        <AboutSplit />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-10 sm:gap-y-14">
-          {STORIES.map((s, i) => (
-            <motion.article
-              {...reveal}
-              transition={{ ...reveal.transition, delay: (i % 3) * 0.05 }}
-              key={s.title}
-              className={s.wide ? "sm:col-span-2" : ""}
-              data-testid="story-card"
-            >
-              <div className={`relative rounded-[24px] overflow-hidden bg-stone-200 ${s.wide ? "aspect-[4/5] sm:aspect-[16/10]" : "aspect-[4/5]"}`}>
-                <img
-                  src={s.src}
-                  alt={s.alt}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-[1.03]"
-                  style={{ objectPosition: s.position || "center" }}
-                  loading="lazy"
-                />
-                <span className="absolute left-4 top-4 rounded-full bg-[#f5f2ec]/90 px-3 py-1 text-[12px] font-semibold text-[#14170f]">
-                  {s.tag}
-                </span>
-              </div>
-              <div className="pt-4">
-                <h2 className="font-display !text-2xl sm:!text-[28px] !leading-tight !tracking-[-0.02em] text-stone-900 mb-1.5">{s.title}</h2>
-                <p className="text-[15px] text-stone-500 max-w-xl">{s.body}</p>
-              </div>
-            </motion.article>
-          ))}
-        </div>
+        <SelectedMoments />
 
         <p className="text-[13px] text-stone-400 mt-12 max-w-xl">
           These stories describe typical visits. Real stories from Voallen families, shared with their permission, are on the way.
