@@ -134,16 +134,16 @@ const StoryCard = ({ s, i }) => (
   </motion.article>
 );
 
-export const SelectedMoments = ({ limit, eyebrow = "Selected moments" }) => (
+export const SelectedMoments = ({
+  limit,
+  eyebrow = "Selected moments",
+  title = "Bringing families closer, one visit at a time",
+  aside = "A collection of the visits we love most: celebrations, outings, video calls and the quiet hours in between.",
+  cta = <PillLink href={CONTACT_PHONE_HREF}>Get in touch</PillLink>,
+}) => (
   <>
-    <SectionHead
-      eyebrow={eyebrow}
-      title="Bringing families closer, one visit at a time"
-      aside="A collection of the visits we love most: celebrations, outings, video calls and the quiet hours in between."
-    >
-      <div className="mt-6">
-        <PillLink href={CONTACT_PHONE_HREF}>Get in touch</PillLink>
-      </div>
+    <SectionHead eyebrow={eyebrow} title={title} aside={aside}>
+      <div className="mt-6">{cta}</div>
     </SectionHead>
 
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-10 sm:gap-y-14">
@@ -154,10 +154,17 @@ export const SelectedMoments = ({ limit, eyebrow = "Selected moments" }) => (
   </>
 );
 
-// On the home page, right after the hero.
+// On the home page, right after the hero: the same layout, worded as an
+// introduction to Voallen.
 export const SelectedMomentsSection = () => (
   <section className="pt-16 sm:pt-24 pb-4" data-testid="selected-moments">
-    <SelectedMoments limit={2} eyebrow={null} />
+    <SelectedMoments
+      limit={2}
+      eyebrow={null}
+      title="Companion. Listener. Familiar face."
+      aside="Warm company for adults of all ages and abilities, with proof for the family: the same friendly companion every visit, and a personal update after each one."
+      cta={<PillLink to="/about">Read more</PillLink>}
+    />
   </section>
 );
 
