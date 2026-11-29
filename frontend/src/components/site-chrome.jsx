@@ -9,8 +9,8 @@ import { ThemeToggle } from "@/components/theme-toggle";
 // left, plain links in the middle, and an outlined "Log in" pill plus a solid
 // "Create account" pill on the right. It stays fixed at the top of every page.
 // With `overlay` (the home page) it starts transparent with white text over
-// the full-bleed hero photo and turns into the solid frosted bar once the page
-// scrolls, so it is always readable.
+// the full-bleed hero photo and turns into the solid forest-green bar once the
+// page scrolls, so it is always readable.
 
 export const SITE_NAV = [
   { href: "/visits", label: "Visits" },
@@ -59,13 +59,11 @@ export const SiteHeader = ({ overlay = false }) => {
 
   // Transparent over the hero photo until the page scrolls (or the menu opens)
   const onPhoto = overlay && !scrolled && !open;
-  const iconBtn = onPhoto ? "text-white hover:bg-white/15" : "text-stone-800 hover:bg-stone-100";
+  // The solid bar is forest green, so the header always uses light text and the
+  // logo keeps its white letters (it never turns black on scroll).
+  const iconBtn = "text-white hover:bg-white/15";
 
-  const outlinePill = `inline-flex items-center gap-1 rounded-full border px-4 py-2 text-[14px] leading-4 font-medium transition-colors ${
-    onPhoto
-      ? "border-white/80 text-white hover:bg-white/15"
-      : "border-stone-300 text-stone-900 hover:border-stone-900"
-  }`;
+  const outlinePill = `inline-flex items-center gap-1 rounded-full border px-4 py-2 text-[14px] leading-4 font-medium transition-colors border-white/80 text-white hover:bg-white/15`;
   // Green "Create account" pill with a round arrow badge, as on the hero
   const solidPill = "group btn-green inline-flex items-center gap-2 rounded-full pl-4 pr-1 py-1 text-[14px] leading-4";
   const pillArrow = (
@@ -84,13 +82,13 @@ export const SiteHeader = ({ overlay = false }) => {
     >
       <div className="h-full max-w-[1360px] mx-auto px-5 sm:px-8 flex justify-between items-center gap-5">
         <Link to="/" aria-label="Voallen home" className="shrink-0 flex items-center">
-          <VoallenLogo size="md" tone={onPhoto ? "light" : "default"} />
+          <VoallenLogo size="md" tone="light" />
         </Link>
 
         {/* Desktop nav: plain text links */}
         <nav className="hidden xl:flex items-center gap-7" aria-label="Main">
           {SITE_NAV.map((link) => (
-            <NavLink key={link.href} to={link.href} className={navClass(onPhoto)}>
+            <NavLink key={link.href} to={link.href} className={navClass(true)}>
               {link.label}
             </NavLink>
           ))}
