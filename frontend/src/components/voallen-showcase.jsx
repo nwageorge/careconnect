@@ -160,12 +160,7 @@ export const BehindTheVisits = () => (
       eyebrow="Behind the visits"
       title={<>Small moments that make a week better</>}
       aside="Ordinary on purpose: cards, a story told twice, or company at the salon for clients who get around on their own. Voallen never drives or gives hands-on help."
-    >
-      <div className="mt-6 flex flex-wrap items-center gap-4">
-        <PillLink href={CONTACT_PHONE_HREF}>Get in touch</PillLink>
-        <Link to="/stories" className="op-link text-[15px] font-medium">See visit stories</Link>
-      </div>
-    </SectionHead>
+    />
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
       {moments.map((m, i) => (
         <motion.figure {...reveal} transition={{ ...reveal.transition, delay: i * 0.06 }} key={m.src}>
