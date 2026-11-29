@@ -151,7 +151,7 @@ const AgencyCard = ({ agency, index }) => {
         {agency.is_verified && (
           <div className="absolute top-2 left-2 px-2.5 py-1 bg-white/95 backdrop-blur-sm rounded-full text-xs font-semibold text-stone-800 shadow-sm flex items-center gap-1">
             <Award className="w-3 h-3" />
-            Top rated
+            {agency.profile_badge || "Background checked"}
           </div>
         )}
         
@@ -190,10 +190,13 @@ const AgencyCard = ({ agency, index }) => {
           <h3 className="font-medium text-[15px] text-stone-900 leading-tight line-clamp-1">
             {agency.name}
           </h3>
+          {/* Star rating hidden: companion cards show no star rating */}
+          {false && (
           <div className="flex items-center gap-0.5 flex-shrink-0">
             <Star className="w-3 h-3 fill-stone-900 text-stone-900" />
             <span className="text-[13px] text-stone-900">{agency.rating}</span>
           </div>
+          )}
         </div>
         
         {/* Location - Gray text */}
@@ -206,8 +209,8 @@ const AgencyCard = ({ agency, index }) => {
         
         {/* Price - Bold with unit */}
         <p className="text-[15px] text-stone-900 pt-0.5">
-          <span className="font-semibold">${agency.price_per_hour}</span>
-          <span className="font-normal text-stone-600"> /hour</span>
+          <span className="font-semibold">Free</span>
+          <span className="font-normal text-stone-600"> consultation</span>
         </p>
       </div>
     </motion.div>
@@ -312,18 +315,18 @@ const HeroSection = () => {
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-stone-100 text-stone-700 rounded-full text-sm font-medium mb-6">
               <Shield className="w-4 h-4" />
-              Trusted by 10,000+ families
+              Founder-led in Bensalem
             </div>
-            
+
             <h1 className="text-5xl lg:text-6xl font-semibold text-stone-800 leading-tight mb-6">
-              Compassionate
-              <span className="text-stone-500"> Home Care </span>
-              For Your Loved Ones
+              Every day
+              <span className="text-stone-500"> is brighter </span>
+              with good company.
             </h1>
-            
+
             <p className="text-xl text-stone-600 mb-8 leading-relaxed">
-              Connect with verified, professional in-home caregivers for elderly care, 
-              pediatric support, and specialized health services.
+              Nonmedical companionship for adults of all ages and abilities,
+              with one consistent companion and an update after every visit.
             </p>
 
             <form onSubmit={handleSearch} className="flex gap-3 mb-8">
@@ -369,7 +372,7 @@ const HeroSection = () => {
                     <Star key={i} className="w-4 h-4 fill-amber-500 text-amber-500" />
                   ))}
                 </div>
-                <p className="text-sm text-stone-500">4.9 average from 2,000+ reviews</p>
+                <p className="text-sm text-stone-500">A personal update after every visit</p>
               </div>
             </div>
           </motion.div>
@@ -472,7 +475,7 @@ const VisitPage = () => {
           ) : agencies.length > 0 ? (
             <AgencyCarousel
               large
-              title="Meet Voallen companions"
+              title="Meet Your Companion"
               agencies={agencies}
               viewAllLink="/agencies"
             />
@@ -541,7 +544,7 @@ const AgenciesPage = () => {
   const location = useLocation();
 
   const cities = [...new Set(allAgencies.map((a) => a.city).filter(Boolean))].sort();
-  const specialties = ["Companionship", "Memory Care Companionship", "Meal Prep", "Errands & Shopping", "Light Housekeeping", "Transportation & Appointments", "Hobbies & Outings", "Video Calls & Tech Help", "Overnight Companionship", "Respite for Families"];
+  const specialties = ["Nonmedical Companionship for Adults of All Ages and Abilities", "Friendly Companionship Visits", "Hospice Companionship Visits", "Hospital Sitter Companionship", "Reading, Games & Social Engagement", "Family Video Call Assistance", "Birthday & Special Occasion Visits", "Companionship Respite for Family Caregivers", "Visit Updates to Authorized Family Members", "Accompanied Outings"];
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -600,7 +603,7 @@ const AgenciesPage = () => {
         <div className="max-w-7xl mx-auto px-6">
           <div className="mb-8">
             <h1 className="font-display text-5xl sm:text-6xl lg:text-[5.25rem] text-stone-900 leading-[0.98] mb-3">Find care in Bucks County</h1>
-            <p className="text-stone-500">Meet background-checked, non-medical companions near your loved one</p>
+            <p className="text-stone-500">Nonmedical companions for adults of all ages and abilities</p>
           </div>
 
           {/* Search Input */}
@@ -644,7 +647,7 @@ const AgenciesPage = () => {
               {agencies.map((agency, index) => (<AgencyCard key={agency.id} agency={agency} index={index} />))}
             </div>
           )}
-          {!loading && agencies.length === 0 && <div className="text-center py-20"><p className="text-stone-500">No caregivers match your search yet. Try another service, or call us and we will find someone.</p></div>}
+          {!loading && agencies.length === 0 && <div className="text-center py-20"><p className="text-stone-500">No companions match this search yet. Try another service, or call Voallen at (215) 596-1460.</p></div>}
         </div>
       </div>
       <SiteFooter />
@@ -698,7 +701,7 @@ const AgencyDetailPage = () => {
   };
 
   if (loading) return <PageBackground className="flex items-center justify-center"><div className="animate-spin w-12 h-12 border-4 border-stone-700 border-t-transparent rounded-full" /></PageBackground>;
-  if (!agency) return <PageBackground className="flex items-center justify-center"><div className="text-center"><h1 className="font-display font-light text-4xl text-stone-900 mb-3">Caregiver not found</h1><p className="text-stone-500 mb-6">It may have been removed or the link is out of date.</p><Link to="/agencies" className="btn-primary rounded-full inline-flex px-6 py-3 rounded-full">Browse caregivers</Link></div></PageBackground>;
+  if (!agency) return <PageBackground className="flex items-center justify-center"><div className="text-center"><h1 className="font-display font-light text-4xl text-stone-900 mb-3">Companion not found</h1><p className="text-stone-500 mb-6">It may have been removed or the link is out of date.</p><Link to="/agencies" className="btn-primary rounded-full inline-flex px-6 py-3 rounded-full">Browse companions</Link></div></PageBackground>;
 
   const allImages = [agency.image_url, ...(agency.gallery_images || [])];
   const timeSlots = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"];
@@ -829,7 +832,7 @@ const AgencyDetailPage = () => {
                     <div className="flex items-center gap-2 mb-2">
                       {agency.is_verified && (
                         <span className="px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full flex items-center gap-1">
-                          <BadgeCheck className="w-3 h-3" />Background checked
+                          <BadgeCheck className="w-3 h-3" />{agency.profile_badge || "Background checked"}
                         </span>
                       )}
                       {agency.is_new && (
@@ -845,6 +848,8 @@ const AgencyDetailPage = () => {
                     </div>
                   </div>
                   </div>
+                  {/* Star rating hidden: the companion profile shows no star rating */}
+                  {false && (
                   <div className="text-right">
                     <div className="flex items-center gap-1 bg-stone-800 text-white px-3 py-1.5 rounded-lg">
                       <Star className="w-4 h-4 fill-white" />
@@ -852,25 +857,26 @@ const AgencyDetailPage = () => {
                     </div>
                     <p className="text-sm text-stone-500 mt-1">{agency.review_count} {agency.review_count === 1 ? "review" : "reviews"}</p>
                   </div>
+                  )}
                 </div>
 
                 {/* Quick Stats - TripAdvisor Style */}
                 <div className="grid grid-cols-4 gap-4 mt-6 pt-6 border-t border-stone-100">
                   <div className="text-center">
-                    <div className="text-2xl font-semibold text-stone-800">{agency.experience_years || agency.years_in_business || 0}</div>
+                    <div className="text-2xl font-semibold text-stone-800">{agency.experience_years || agency.years_in_business || "—"}</div>
                     <div className="text-xs text-stone-500">Years caring</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-semibold text-stone-800">{agency.families_served || 0}</div>
+                    <div className="text-2xl font-semibold text-stone-800">{agency.families_served || "—"}</div>
                     <div className="text-xs text-stone-500">Families helped</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-semibold text-stone-800">{agency.review_count || 0}</div>
+                    <div className="text-2xl font-semibold text-stone-800">{agency.review_count || "—"}</div>
                     <div className="text-xs text-stone-500">Reviews</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-semibold text-amber-600">${agency.price_per_hour}</div>
-                    <div className="text-xs text-stone-500">Per Hour</div>
+                    <div className="text-2xl font-semibold text-amber-600">2 hr</div>
+                    <div className="text-xs text-stone-500">Visit minimum</div>
                   </div>
                 </div>
               </motion.div>
@@ -898,7 +904,7 @@ const AgencyDetailPage = () => {
                 className="grid md:grid-cols-2 gap-6"
               >
                 <div className="op-card rounded-[20px] p-6">
-                  <h2 className="text-lg font-semibold text-stone-800 mb-4">How I can help</h2>
+                  <h2 className="text-lg font-semibold text-stone-800 mb-4">Companionship offered</h2>
                   <div className="flex flex-wrap gap-2">
                     {agency.specialties?.map((s, i) => (
                       <span key={i} className="px-3 py-2 bg-stone-100 text-stone-700 rounded-lg text-sm font-medium">{s}</span>
@@ -931,12 +937,15 @@ const AgencyDetailPage = () => {
                     Family Reviews
                   </h2>
                   <div className="flex items-center gap-2">
+                    {/* Star rating hidden: the companion profile shows no star rating */}
+                    {false && (
                     <div className="flex">
                       {[...Array(5)].map((_, i) => (
                         <Star key={i} className={`w-5 h-5 ${i < Math.round(agency.rating) ? 'fill-amber-400 text-amber-400' : 'text-stone-300'}`} />
                       ))}
                     </div>
-                    <span className="font-semibold text-stone-800">{agency.rating}</span>
+                    )}
+                    {false && <span className="font-semibold text-stone-800">{agency.rating}</span>}
                     <span className="text-stone-500">({agency.review_count} {agency.review_count === 1 ? "review" : "reviews"})</span>
                   </div>
                 </div>
@@ -988,10 +997,10 @@ const AgencyDetailPage = () => {
               >
                 <div className="text-center mb-6 pb-6 border-b border-stone-100">
                   <div className="text-4xl font-semibold text-stone-800">
-                    ${agency.price_per_hour}
-                    <span className="text-lg font-normal text-stone-500">/hour</span>
+                    Free
+                    <span className="text-lg font-normal text-stone-500"> consultation</span>
                   </div>
-                  <p className="text-sm text-stone-500 mt-1">Per hour</p>
+                  <p className="text-sm text-stone-500 mt-1">15 minutes, exact price before any visit</p>
                 </div>
 
                 <form onSubmit={handleBooking} className="space-y-4">
@@ -1075,7 +1084,7 @@ const AgencyDetailPage = () => {
                     ) : (
                       <>
                         <Calendar className="w-5 h-5" />
-                        Book a free first meeting
+                        Book a Free Consultation
                       </>
                     )}
                   </button>
@@ -1084,15 +1093,15 @@ const AgencyDetailPage = () => {
                 <div className="mt-6 pt-6 border-t border-stone-100 space-y-3">
                   <div className="flex items-center gap-2 text-sm text-stone-600">
                     <CheckCircle className="w-4 h-4 text-green-500" />
-                    <span>Free first meeting, no commitment</span>
+                    <span>Free 15-minute consultation</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-stone-600">
                     <CheckCircle className="w-4 h-4 text-green-500" />
-                    <span>Cancel anytime before confirmation</span>
+                    <span>No charge to cancel 24+ hours ahead</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-stone-600">
                     <CheckCircle className="w-4 h-4 text-green-500" />
-                    <span>Non-medical companionship only</span>
+                    <span>Nonmedical companionship only</span>
                   </div>
                 </div>
               </motion.div>
@@ -1276,7 +1285,7 @@ const AgencyProfileForm = ({ onCreated }) => {
       <textarea placeholder="About you: what you enjoy doing with the people you visit" rows={3} value={form.description} onChange={set("description")} className={`${input} md:col-span-2`} />
       <input required type="number" min="1" step="0.5" placeholder="Price per hour ($)" value={form.price_per_hour} onChange={set("price_per_hour")} className={input} />
       <input required type="number" min="0" placeholder="Years of experience" value={form.experience_years} onChange={set("experience_years")} className={input} />
-      <input placeholder="What you help with, e.g. Companionship, Meal Prep" value={form.specialties} onChange={set("specialties")} className={input} />
+      <input placeholder="What you help with, e.g. Friendly Companionship Visits" value={form.specialties} onChange={set("specialties")} className={input} />
       <input placeholder="Photo link (optional)" value={form.image_url} onChange={set("image_url")} className={input} />
       {error && <p className="text-sm text-red-600 md:col-span-2">{error}</p>}
       <div className="md:col-span-2"><button type="submit" disabled={saving} className="btn-primary rounded-full px-6 py-3 disabled:opacity-50">{saving ? "Saving..." : "Publish profile"}</button></div>
@@ -1441,7 +1450,7 @@ const BookingSuccessPage = () => {
       <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="op-card rounded-[20px] shadow-2xl p-12 text-center max-w-md">
         <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6"><CheckCircle className="w-10 h-10 text-green-500" /></div>
         <h1 className="text-3xl font-semibold text-stone-800 mb-4">Request Sent!</h1>
-        <p className="text-stone-500 mb-8">We sent your visit request to the caregiver and emailed you a copy. You'll get an email as soon as they accept it.</p>
+        <p className="text-stone-500 mb-8">We sent your consultation request to the companion and emailed you a copy. You'll get an email as soon as they accept it.</p>
         <div className="flex flex-col gap-3">
           <Link to="/dashboard" className="btn-primary rounded-full px-6 py-3">View My Bookings</Link>
           <Link to="/" className="px-6 py-3 bg-stone-100 text-stone-700 rounded-xl font-medium hover:bg-stone-200 transition">Back to Home</Link>
@@ -1515,13 +1524,13 @@ const FAQPage = () => {
   usePageTitle("FAQ");
   const [openIndex, setOpenIndex] = useState(null);
   const faqs = [
-    { question: "What kind of help does Voallen offer?", answer: "Voallen provides nonmedical companionship visits built around one person at a time. Visits include friendly conversation, reading, games, and social engagement, along with help with family video calls, birthday and special occasion visits, hospital sitter companionship, and companionship for individuals receiving hospice. Respite visits are also available so family caregivers can rest and recharge. Following every visit, authorized family members receive a personal update, so you always know how your loved one is doing." },
+    { question: "What kind of help does Voallen offer?", answer: "Voallen provides nonmedical companionship for adults of all ages and abilities, including seniors and adults living with disabilities: friendly companionship visits, hospice companionship visits, hospital sitter companionship, reading, games, and social engagement, family video call assistance, birthday and special occasion visits, respite for family caregivers, and accompanied outings for clients who move about independently. Voallen does not provide medical care, personal care, meal preparation, housekeeping, errands, or transportation." },
     { question: "Does Voallen provide medical care?", answer: "No. Voallen is a nonmedical companionship service. Voallen does not administer medication, assist with bathing or dressing, or provide nursing care of any kind. What Voallen provides is presence, conversation, and attentive companionship. If a concern arises during a visit, facility staff are alerted immediately, emergency services are contacted when necessary, and the family is notified. Voallen's role is the human side of care: making sure your loved one feels known, valued, and never alone." },
-    { question: "How much does it cost?", answer: "Because every family's needs are different, Voallen does not publish standard pricing. Rates are based on the length and frequency of visits, which begin with a two hour minimum. The first step is a complimentary 15 minute consultation call. We will discuss your loved one's needs, and you will receive an exact price before any services are scheduled. There is no obligation, and there are never any surprises." },
-    { question: "Can I meet you before booking?", answer: "Yes. Every relationship begins with a complimentary 15 minute consultation call, where you can ask questions, share what matters most about your loved one, and decide whether Voallen is the right fit for your family. Trust is the foundation of this work, and you should feel completely confident in the person spending time with your family before the first visit ever takes place." },
-    { question: "What areas do you serve?", answer: "Voallen is based in Bensalem and serves families throughout Bucks County and surrounding areas. Visits take place wherever your loved one calls home: their own home, a nursing home, or an assisted living community. Hospital sitter companionship is also available for loved ones during a hospital stay." },
-    { question: "How do I pay?", answer: "Services are billed monthly in advance, with payment due within seven days of your invoice. We will review the payment details together during your consultation call, and everything will be clearly set out in your service agreement before the first visit takes place. You will always know your exact cost in advance, and no payment is ever collected before we have spoken." },
-    { question: "Who will visit my loved one?", answer: "Voallen is founder led and deliberately small. Every client is matched with one consistent companion, so a loved one sees the same familiar face at every visit, never a stranger on rotation. Visits are currently provided personally by Vanessa Oriaifo, Voallen's founder and owner. As Voallen grows, any companion who joins the team will be personally selected, trained, and supervised by Vanessa to the same standard. Vanessa is a Personal Care Home Administrator and an Assisted Living Administrator, with a professional background in healthcare administration, operations, and compliance." },
+    { question: "How much does it cost?", answer: "Voallen does not publish rates, because every family's plan is different. Visits have a two-hour minimum, and hospital sitter shifts have a four-hour minimum. It starts with a free 15-minute consultation, and families always receive the exact price before scheduling anything." },
+    { question: "Can I meet Vanessa before booking?", answer: "Yes. Meeting first is part of how Voallen works. Families can start with a free consultation call, and meet their companion before the first visit." },
+    { question: "What areas do you serve?", answer: "Voallen serves Bensalem, Bucks County, and surrounding areas, with visits at home, in nursing homes, and in assisted living communities, plus hospital sitter companionship for loved ones in the hospital." },
+    { question: "How do I pay, and what if I need to cancel or reschedule?", answer: "Visits are billed monthly in advance, with payment due within 7 days of the invoice. Plans change, and Voallen understands: cancellations made 24 hours or more before a visit carry no charge, and cancellations with less than 24 hours' notice are billed for the visit. If Voallen ever has to cancel, the family receives a make-up visit or a full credit." },
+    { question: "Who will visit my loved one?", answer: "Visits are currently provided personally by Vanessa Oriaifo, Voallen's founder, a Personal Care Home Administrator and Assisted Living Administrator. Voallen's promise is one consistent companion, never a stranger on rotation. As Voallen grows, every companion will be personally selected, trained, and supervised by Vanessa, and matched to each client on personality, interests, and, wherever possible, shared language and culture." },
   ];
 
   return (

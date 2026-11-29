@@ -62,13 +62,13 @@ export default function HeroSection3() {
                     className="font-display !text-white leading-[0.95] max-w-[11ch]"
                     style={{ fontSize: "clamp(3.1rem, min(8.6vw, 14vh), 8rem)" }}
                   >
-                    Proof of <span className="hero-mark">care,</span> not promises.
+                    <span className="hero-mark">Brighter</span> days with good company.
                   </motion.h1>
                 </div>
 
                 <motion.div {...rise(0.25)} className="lg:max-w-[340px] lg:pb-4">
                   <p className="text-[16px] sm:text-[18px] leading-[1.45] !text-white/85 mb-5">
-                    Companionship visits throughout Bensalem, Bucks County, and surrounding areas, with a personal update after every visit.
+                    Nonmedical companionship for adults of all ages and abilities in Bensalem, Bucks County, and nearby, with a personal update after every visit.
                   </p>
                   <Link
                     to="/contact"

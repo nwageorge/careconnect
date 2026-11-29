@@ -26,24 +26,24 @@ const Eyebrow = ({ children }) => (
 
 const steps = [
   {
-    title: "Tell us about your loved one",
-    body: "It starts with a complimentary consultation call about their routine, what they enjoy, and the kind of company that would brighten their week.",
+    title: "Book a free consultation",
+    body: "A short call to talk about your loved one, what they enjoy, and what kind of company would brighten their week.",
   },
   {
-    title: "A companion is personally matched",
-    body: "Each client is matched by the founder with one consistent companion, chosen for personality, interests, and, wherever possible, shared language and culture.",
+    title: "Meet the companion",
+    body: "Voallen matches one consistent companion on personality, interests, and, wherever possible, shared language and culture. Families meet them before the first visit.",
   },
   {
-    title: "Visits start where they live",
-    body: "At home, in assisted living, or in a nursing home. Weekly, a few times a week, or for a special occasion.",
+    title: "Visits where they live",
+    body: "At home, in an assisted living community, or in a nursing home: weekly, a few times a week, or for a special occasion.",
   },
   {
-    title: "Families hear after every visit",
-    body: "After every visit, authorized family members receive a personal update, so they never have to wonder how their loved one is doing. Photos are shared only with written permission.",
+    title: "A personal update after every visit",
+    body: "After each visit, authorized family members receive a personal update, so no one has to wonder how it went. Photos are shared only with a family's written permission.",
   },
   {
-    title: "Plans adjust as needs change",
-    body: "Visits can be added or reduced as a family's needs change. One call, and Voallen adjusts the plan.",
+    title: "Change anything, anytime",
+    body: "Visits can be added or reduced as needs change. Plans adjust anytime, with one call to Voallen.",
   },
 ];
 
@@ -57,7 +57,7 @@ export const HowVoallenWorks = () => (
           <br />
           <span className="relative inline-flex items-center gap-3">
             <span className="relative">
-              You see it.
+              You hear about it.
               <svg
                 viewBox="0 0 200 12"
                 preserveAspectRatio="none"
@@ -101,7 +101,7 @@ export const HowVoallenWorks = () => (
 
 const visitMoments = [
   { icon: MessageCircle, title: "Good conversation", body: "Stories, news and a listening ear." },
-  { icon: Footprints, title: "Short walks", body: "Fresh air around the block or the garden." },
+  { icon: Footprints, title: "Accompanied outings", body: "Salon trips and events, for independent clients." },
   { icon: Puzzle, title: "Games and puzzles", body: "Cards, crosswords and friendly competition." },
   { icon: BookOpen, title: "Reading aloud", body: "The paper, a favorite novel or letters from family." },
   { icon: Video, title: "Video calls", body: "We set up the call and hold the tablet." },
@@ -155,7 +155,7 @@ export const TwoPathsSection = () => (
           Company for the people you love, on their schedule.
         </h3>
         <p className="text-lg mb-8 max-w-md">
-          Friendly visits, special occasions, hospice companionship and video calls, all with a familiar face.
+          Friendly visits, hospice and hospital sitter companionship, respite and video calls, with one familiar face.
         </p>
         <Link
           to="/visits"
@@ -277,7 +277,7 @@ export const HomeFooter = () => (
         <div className="col-span-2 md:col-span-1">
           <VoallenLogo size="sm" tone="light" className="mb-4" />
           <p className="text-[15px] leading-relaxed max-w-xs">
-            Warm companionship visits for older adults, with proof of care after every visit. Serving Bensalem, Bucks County and surrounding areas.
+            Nonmedical companionship for adults of all ages and abilities, with an update after every visit. Serving Bensalem, Bucks County and surrounding areas.
           </p>
         </div>
         <div>
