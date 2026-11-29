@@ -414,8 +414,8 @@ const HomePage = () => {
       <NewHeroSection />
 
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8">
-        <OurServicesSection />
         <ApproachBento />
+        <OurServicesSection />
         <BehindTheVisits />
         <HowVoallenWorks />
       </div>
