@@ -134,10 +134,10 @@ const StoryCard = ({ s, i }) => (
   </motion.article>
 );
 
-export const SelectedMoments = ({ limit }) => (
+export const SelectedMoments = ({ limit, eyebrow = "Selected moments" }) => (
   <>
     <SectionHead
-      eyebrow="Selected moments"
+      eyebrow={eyebrow}
       title="Bringing families closer, one visit at a time"
       aside="A collection of the visits we love most: celebrations, outings, video calls and the quiet hours in between."
     >
@@ -157,7 +157,7 @@ export const SelectedMoments = ({ limit }) => (
 // On the home page, right after the hero.
 export const SelectedMomentsSection = () => (
   <section className="pt-16 sm:pt-24 pb-4" data-testid="selected-moments">
-    <SelectedMoments limit={2} />
+    <SelectedMoments limit={2} eyebrow={null} />
   </section>
 );
 
