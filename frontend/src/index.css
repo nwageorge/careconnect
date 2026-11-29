@@ -294,13 +294,13 @@ html.dark, html.dark body { background-color: #10120e; }
 
 /* Site header: frosted cream with a hairline once scrolled */
 .op-header {
-    background-color: rgba(28, 38, 23, 0.94);
+    background-color: rgba(245, 242, 236, 0.92);
     -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
     border-bottom: 1px solid transparent;
     transition: border-color 200ms, background-color 200ms;
 }
-.op-header.is-scrolled { border-bottom-color: rgba(255, 255, 255, 0.08); }
+.op-header.is-scrolled { border-bottom-color: #e2dccf; }
 .dark .op-header { background-color: rgba(16, 18, 14, 0.9); }
 .dark .op-header.is-scrolled { border-bottom-color: #262a20; }
 /* Home page: header sits clear over the hero photo until the page scrolls */
