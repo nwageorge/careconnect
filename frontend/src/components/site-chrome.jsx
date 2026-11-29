@@ -84,7 +84,7 @@ export const SiteHeader = ({ overlay = false }) => {
     >
       <div className="h-full max-w-[1360px] mx-auto px-5 sm:px-8 flex justify-between items-center gap-5">
         <Link to="/" aria-label="Voallen home" className="shrink-0 flex items-center">
-          <VoallenLogo size="md" tone={onPhoto ? "light" : "default"} />
+          <VoallenLogo size="md" tone="light" />
         </Link>
 
         {/* Desktop nav: plain text links */}
