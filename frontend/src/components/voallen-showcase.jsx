@@ -298,9 +298,9 @@ export const ValuesSection = () => (
   <section className="px-2.5 sm:px-3 py-10 sm:py-16" data-testid="values-section">
     <div className="relative isolate overflow-hidden rounded-[28px] sm:rounded-[36px] bg-[#1c2617] min-h-[640px] sm:min-h-[720px] flex flex-col on-photo">
       <img
-        src="/voallen/hero.jpg"
-        alt="A companion and an older woman laughing together over coffee at sunset."
-        className="absolute inset-0 -z-10 w-full h-full object-cover object-[center_40%]"
+        src="/voallen/hero-walk.jpg"
+        alt="An older woman walking arm in arm with a smiling companion in an autumn park."
+        className="absolute inset-0 -z-10 w-full h-full object-cover object-[70%_20%] lg:object-[60%_8%]"
         loading="lazy"
       />
       <div className="absolute inset-0 -z-10 bg-[#1f3a1c]/35 mix-blend-multiply" aria-hidden="true" />

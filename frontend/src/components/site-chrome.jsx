@@ -19,7 +19,6 @@ export const SITE_NAV = [
   { href: "/stories", label: "Stories" },
   { href: "/caregivers", label: "Companions" },
   { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
 ];
 
 // Height of the fixed header, for pages that need to clear it.
