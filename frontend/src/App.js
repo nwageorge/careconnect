@@ -17,7 +17,7 @@ import { CONTACT_PHONE, CONTACT_PHONE_HREF, CONTACT_EMAIL, OurServicesSection, T
 import { SiteHeader, ScrollToTop, usePageTitle, PageIntro } from "@/components/site-chrome";
 import { AboutPage, HowItWorksPage, PrivacyPage, TermsPage, NotFoundPage } from "@/components/site-pages";
 import { VisitMomentsBand, HowVoallenWorks, TwoPathsSection, HomeFooter, SiteFooter } from "@/components/voallen-home-extras";
-import { ApproachBento, BehindTheVisits, PackagesSection, ValuesSection } from "@/components/voallen-showcase";
+import { AboutSplit, ApproachBento, BehindTheVisits, PackagesSection, ValuesSection } from "@/components/voallen-showcase";
 import { StoriesPage, SelectedMomentsSection } from "@/components/stories-page";
 import { CaregiverHero, CaregiverWaysToHelp, CaregiverReasons, CaregiverSteps, CaregiverSafety, CaregiverFAQ, CaregiverCTA } from "@/components/caregiver-page";
 
@@ -414,6 +414,7 @@ const HomePage = () => {
       <NewHeroSection />
 
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8">
+        <AboutSplit />
         <SelectedMomentsSection />
         <OurServicesSection />
         <ApproachBento />

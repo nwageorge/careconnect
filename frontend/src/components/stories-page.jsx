@@ -59,12 +59,12 @@ const STORIES = [
     position: "center 40%",
   },
   {
-    src: "/voallen/hero-walk.jpg",
-    alt: "An older woman walking arm in arm with a smiling companion in an autumn park.",
-    tag: "Walks outside",
-    title: "Once around the park",
-    body: "Arm in arm through the autumn leaves, with a bench stop halfway for the view.",
-    position: "60% 35%",
+    src: "/voallen/hero.jpg",
+    alt: "A companion and an older woman laughing together over coffee at sunset.",
+    tag: "Afternoon visits",
+    title: "Coffee at golden hour",
+    body: "Two cups, one long story and the kind of laugh that carries across the room.",
+    position: "center 40%",
     wide: true,
   },
 ];
@@ -76,9 +76,9 @@ const StoriesHero = () => (
       data-testid="stories-hero"
     >
       <img
-        src="/voallen/hero.jpg"
-        alt="A companion and an older woman laughing together over coffee at sunset."
-        className="absolute inset-0 -z-10 w-full h-full object-cover object-[center_40%]"
+        src="/voallen/hero-walk.jpg"
+        alt="An older woman walking arm in arm with a smiling companion in an autumn park."
+        className="absolute inset-0 -z-10 w-full h-full object-cover object-[80%_30%] md:object-[60%_35%]"
         fetchpriority="high"
       />
       <div className="absolute inset-0 -z-10 bg-[#1f3a1c]/40 mix-blend-multiply" aria-hidden="true" />

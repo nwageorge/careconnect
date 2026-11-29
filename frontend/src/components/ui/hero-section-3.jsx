@@ -9,8 +9,8 @@ import { SiteHeader } from "@/components/site-chrome";
 // right. No button: "Book a free consultation" lives in the header.
 // The header turns solid once the page scrolls.
 const hero = {
-  image: "/voallen/hero-walk.jpg",
-  alt: "An older woman walking arm in arm with a smiling companion in an autumn park.",
+  image: "/voallen/hero.jpg",
+  alt: "A companion and an older woman laughing together over coffee at sunset.",
 };
 
 
@@ -34,11 +34,11 @@ export default function HeroSection3() {
           {/* Photo with a deep green tint. On phones the photo fills the top
               part of the frame, framed wide enough to show both people, and
               fades into deep green where the headline sits. */}
-          <div className="absolute inset-x-0 top-0 h-[58%] md:inset-0 md:h-full -z-10">
+          <div className="absolute inset-x-0 top-0 h-[62%] md:inset-0 md:h-full -z-10">
             <img
               src={hero.image}
               alt={hero.alt}
-              className="w-full h-full object-cover object-[88%_25%] md:object-[85%_35%] lg:object-[60%_35%]"
+              className="w-full h-full object-cover object-[center_35%] md:object-[center_40%]"
               fetchpriority="high"
             />
             <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-[#1c2617] md:hidden" aria-hidden="true" />
