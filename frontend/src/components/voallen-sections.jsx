@@ -7,9 +7,12 @@ import { ChevronDown, Phone, Mail, Plus, Minus, ArrowRight } from "lucide-react"
 // Our Services, Thoughtful visits, Simple ways to stay connected, and Your questions answered.
 // They use the app's own stone palette, rounded cards and type so they sit with the rest of the build.
 
-export const CONTACT_PHONE = "(267) 710-6454";
-export const CONTACT_PHONE_HREF = "tel:+12677106454";
+export const CONTACT_PHONE = "(215) 596-1460";
+export const CONTACT_PHONE_HREF = "tel:+12155961460";
 export const CONTACT_EMAIL = "info@voallenconcierge.com";
+// "Introduce Yourself" for future companions: there are no openings right now,
+// so this opens an email to Voallen instead of a job application.
+export const INTRODUCE_YOURSELF_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Introducing myself as a future Voallen companion")}`;
 
 const Eyebrow = ({ children }) => (
   <p className="eyebrow mb-4">{children}</p>
@@ -50,6 +53,24 @@ const services = [
     alt: "An older woman holding hands with a companion while looking out a window.",
     position: "center 35%",
     note: "Hospice companionship",
+  },
+  {
+    label: "Hospital Sitter Companionship",
+    title: "A familiar face at the bedside.",
+    description: "Hospital sitter companionship for loved ones during a hospital stay, so they have attentive, friendly company while they recover.",
+    image: "/voallen/hero.jpg",
+    alt: "An older woman and a companion sitting together by a window.",
+    position: "center 35%",
+    note: "Hospital sitter companionship",
+  },
+  {
+    label: "Respite Visits",
+    title: "Time for family caregivers to rest.",
+    description: "Respite visits give family caregivers time to rest and recharge, knowing their loved one is in good company.",
+    image: "/voallen/stairs.jpg",
+    alt: "A young man walking an older woman up the stairs, carrying her groceries.",
+    position: "center 30%",
+    note: "Respite visits",
   },
   {
     label: "Reading, Games & Social Engagement",
@@ -335,22 +356,22 @@ const questionGroups = [
     title: "About our visits",
     items: [
       { q: "What is Voallen Elderly Concierge?", a: "Voallen provides personalized, nonmedical companionship visits for your loved ones." },
-      { q: "Who are the visits for?", a: "Our service is for loved ones in nursing homes, assisted living communities, and private residences." },
-      { q: "Does Voallen provide medical care?", a: "Voallen Elderly Concierge provides nonmedical companionship services. Contact us to discuss your loved one’s companionship needs." },
+      { q: "Who are the visits for?", a: "Our service is for loved ones in nursing homes, assisted living communities, and private residences, with hospital sitter companionship available during a hospital stay." },
+      { q: "Does Voallen provide medical care?", a: "No. Voallen provides nonmedical companionship only. Services do not include medication, personal care such as bathing or dressing, or nursing care. If a concern arises during a visit, facility staff are alerted immediately, emergency services are contacted when necessary, and the family is notified." },
     ],
   },
   {
     title: "Our services & family connection",
     items: [
-      { q: "What services are offered?", a: "Friendly companionship visits; hospice companionship visits; reading, games and social engagement; family video call assistance; birthday and special occasion visits; and visit updates to authorized family members." },
+      { q: "What services are offered?", a: "Friendly companionship visits; hospice companionship visits; hospital sitter companionship; respite visits for family caregivers; reading, games and social engagement; family video call assistance; birthday and special occasion visits; and a personal update to authorized family members after every visit." },
       { q: "Can you assist with family video calls?", a: "Family Video Call Assistance is one of our services, helping loved ones stay connected." },
-      { q: "Can family members receive updates?", a: "Visit updates are available to authorized family members. Please contact Voallen to discuss who may receive updates." },
+      { q: "Can family members receive updates?", a: "Yes. After every visit, the family members authorized in advance receive a personal update on how the visit went and how their loved one is doing. Families decide who receives updates, and visit information is never shared with anyone else." },
     ],
   },
   {
     title: "Availability & service area",
     items: [
-      { q: "Where will Voallen offer visits?", a: "Our service area is Bensalem, PA and surrounding communities." },
+      { q: "Where will Voallen offer visits?", a: "Voallen is based in Bensalem and serves families throughout Bucks County and surrounding areas, wherever your loved one calls home: their own home, a nursing home, or an assisted living community." },
       { q: "Is Voallen open yet?", a: "Voallen is opening soon and is now welcoming inquiries. Contact us to learn more or discuss scheduling a visit." },
     ],
   },
@@ -366,7 +387,7 @@ const questionGroups = [
           </>
         ),
       },
-      { q: "What is the background behind Voallen?", a: "Voallen was founded by a healthcare administrator with experience in senior living and personal care services." },
+      { q: "What is the background behind Voallen?", a: "Voallen is founder led by Vanessa Oriaifo, a Personal Care Home Administrator and an Assisted Living Administrator, with a professional background in healthcare administration, operations, and compliance." },
     ],
   },
 ];
@@ -452,31 +473,9 @@ export const QuestionsAnsweredSection = () => {
 
 /* ------------------------------------------------ Caregiver recruiting */
 
-const caregiverSteps = [
-  {
-    title: "Create your profile",
-    body: "Tell us about your experience, the hours you can work and the neighborhoods you can reach. It only takes a few minutes.",
-    image: "/voallen/photo-album.jpg",
-    alt: "An older woman and a companion looking through a photo album by the window.",
-    position: "center 40%",
-  },
-  {
-    title: "Get booked by families",
-    body: "Once your profile is approved, Philadelphia families can find you, read your reviews and book visits that fit your life.",
-    image: "/voallen/window.jpg",
-    alt: "An older woman holding hands with a companion while looking out a window.",
-    position: "center 35%",
-  },
-  {
-    title: "Start caring and get paid",
-    body: "Visit seniors close to home, keep a schedule that works for you and get paid reliably for every visit.",
-    image: "/voallen/stairs.jpg",
-    alt: "A young man walking an older woman up the stairs, carrying her groceries.",
-    position: "center 30%",
-  },
-];
-
-// Full-width cream band, three numbered steps with round photos (for caregivers looking for work)
+// Full-width cream band for people who would like to become a companion.
+// Voallen is founder led and adds companions slowly, so there is no job board:
+// people introduce themselves for future openings.
 export const CaregiverJobsSection = () => (
   <section
     id="work-with-us"
@@ -484,57 +483,26 @@ export const CaregiverJobsSection = () => (
     data-testid="caregiver-jobs-section"
   >
     <div className="max-w-7xl mx-auto px-6">
-      <motion.div {...reveal} className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-        <Eyebrow>For caregivers</Eyebrow>
-        <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl text-stone-900 leading-[0.98] mb-4">
-          Find caregiving work that feels like family
+      <motion.div {...reveal} className="text-center max-w-3xl mx-auto">
+        <Eyebrow>For companions</Eyebrow>
+        <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl text-stone-900 leading-[0.98] mb-6">
+          Want to be one of our companions?
         </h2>
-        <p className="text-lg sm:text-xl text-stone-500">
-          Put your kindness to work. Join Voallen and get matched with seniors who need a friendly face nearby.
+        <p className="text-lg sm:text-xl text-stone-500 leading-relaxed">
+          Voallen is a small, founder led service, and companions are added slowly and carefully. There are no openings at
+          the moment, but kind, patient people in Bucks County who enjoy spending time with older adults are welcome to
+          introduce themselves for future openings. Every companion is personally interviewed and selected by the founder.
         </p>
       </motion.div>
 
-      <ol className="grid gap-12 md:grid-cols-3 md:gap-8">
-        {caregiverSteps.map((step, i) => (
-          <motion.li
-            key={step.title}
-            {...reveal}
-            transition={{ duration: 0.6, delay: i * 0.12 }}
-            className="flex flex-col items-center text-center"
-          >
-            <div className="relative mb-7">
-              {/* Soft offset circle behind the photo */}
-              <span
-                aria-hidden="true"
-                className={`absolute inset-0 rounded-full bg-[#e6d9c7] dark:bg-stone-200 ${
-                  i === 1 ? "-translate-x-3 -translate-y-2" : "translate-x-3 translate-y-2"
-                }`}
-              />
-              <img
-                src={step.image}
-                alt={step.alt}
-                className="relative w-44 h-44 sm:w-48 sm:h-48 rounded-full object-cover shadow-lg"
-                style={{ objectPosition: step.position }}
-                loading="lazy"
-              />
-              <span className="btn-primary rounded-full absolute -bottom-2 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-md">
-                {i + 1}
-              </span>
-            </div>
-            <h3 className="text-xl sm:text-2xl font-semibold text-stone-800 mb-2">{step.title}</h3>
-            <p className="text-lg text-stone-600 leading-relaxed max-w-sm">{step.body}</p>
-          </motion.li>
-        ))}
-      </ol>
-
-      <motion.div {...reveal} className="mt-12 sm:mt-16 flex flex-col sm:flex-row items-center justify-center gap-3">
-        <Link
-          to="/caregivers"
-          className="btn-primary rounded-full inline-flex items-center justify-center px-8 py-4 rounded-full text-lg"
+      <motion.div {...reveal} className="mt-10 sm:mt-12 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a
+          href={INTRODUCE_YOURSELF_HREF}
+          className="btn-primary rounded-full inline-flex items-center justify-center px-8 py-4 text-lg"
           data-testid="caregiver-apply-btn"
         >
-          Learn more and apply
-        </Link>
+          Introduce Yourself
+        </a>
         <a
           href={CONTACT_PHONE_HREF}
           className="btn-outline inline-flex items-center justify-center px-8 py-4 rounded-full text-lg font-semibold"

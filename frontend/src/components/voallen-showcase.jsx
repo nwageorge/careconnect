@@ -59,11 +59,11 @@ export const SectionHead = ({ eyebrow, title, aside, children, className = "" })
 // Sits right under the hero, in the place the reference uses for client logos.
 // These are Voallen's own commitments, not partner logos.
 const trustItems = [
-  { icon: ShieldCheck, label: "Background-checked companions" },
-  { icon: Camera, label: "Photos after every visit" },
+  { icon: ShieldCheck, label: "One consistent companion" },
+  { icon: Camera, label: "A personal update after every visit" },
   { icon: HeartHandshake, label: "Non-medical companionship" },
   { icon: Home, label: "Homes and care communities" },
-  { icon: MapPin, label: "Philadelphia, PA" },
+  { icon: MapPin, label: "Bensalem & Bucks County" },
 ];
 
 export const TrustStrip = () => (
@@ -102,12 +102,12 @@ export const AboutSplit = () => (
           Warm company for older adults, with proof of care for the family.
         </p>
         <p className="text-[17px] text-stone-500 leading-relaxed mb-4 max-w-lg">
-          Voallen arranges companionship visits across Philadelphia: at home, in assisted living and in care communities.
+          Voallen offers companionship visits throughout Bensalem, Bucks County, and surrounding areas: at home, in assisted living, or in a nursing home.
           The same friendly companion comes back each time, so visits feel like time with a friend, not a service.
         </p>
         <p className="text-[17px] text-stone-500 leading-relaxed mb-8 max-w-lg">
-          After every visit you get a short note, the time and a few photos, so you always know how your loved one is doing,
-          wherever you are.
+          After every visit, authorized family members receive a personal update, so you always know how your loved one is
+          doing, wherever you are.
         </p>
         <PillLink to="/about" tone="ink">Read more</PillLink>
       </motion.div>
@@ -163,7 +163,7 @@ export const ApproachBento = () => (
       <motion.div {...reveal} className="md:col-span-2 op-card p-6 sm:p-8 flex flex-col justify-end min-h-[260px] md:min-h-[400px] order-last md:order-none">
         <span className="block w-12 h-[3px] rounded-full bg-[var(--olive)] mb-4" aria-hidden="true" />
         <h3 className="text-2xl sm:text-[28px] font-semibold text-stone-900 mb-1.5">Proof after every visit</h3>
-        <p className="text-[15px] text-stone-500">A note, the time and a few photos land on your phone when the visit ends.</p>
+        <p className="text-[15px] text-stone-500">A personal update reaches authorized family members when the visit ends.</p>
       </motion.div>
       <ImageTile
         src="/voallen/photo-album.jpg"
@@ -230,7 +230,7 @@ const plans = [
     price: null,
     per: null,
     blurb: "For birthdays, special days or a regular check-in.",
-    features: ["One companion, matched to them", "Visit note and photos", "Easy to reschedule"],
+    features: ["One companion, matched to them", "A personal update after every visit", "Easy to reschedule"],
   },
   {
     name: "Weekly",
@@ -241,7 +241,7 @@ const plans = [
     featured: true,
     badge: "Most chosen",
     blurb: "The rhythm most families start with.",
-    features: ["The same companion each week", "Visit note and photos", "Activities planned around them", "Video calls with family"],
+    features: ["The same companion each week", "A personal update after every visit", "Activities planned around them", "Video calls with family"],
   },
   {
     name: "Several a week",
@@ -250,7 +250,7 @@ const plans = [
     price: null,
     per: null,
     blurb: "For more company, or extra support through a hard season.",
-    features: ["A small team of familiar faces", "Visit note and photos", "Hospice companionship available"],
+    features: ["One consistent companion", "A personal update after every visit", "Hospice companionship available"],
   },
 ];
 

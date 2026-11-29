@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { ChevronRight, Search, Menu, X, ArrowRight } from "lucide-react";
+import { ChevronRight, Menu, X, ArrowRight } from "lucide-react";
 import { useAuth } from "@/App";
 import { VoallenLogo } from "@/components/voallen-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -15,9 +15,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 export const SITE_NAV = [
   { href: "/visits", label: "Visits" },
   { href: "/how-it-works", label: "How It Works" },
-  { href: "/agencies", label: "Find Care" },
   { href: "/stories", label: "Stories" },
-  { href: "/caregivers", label: "Caregivers" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -98,9 +96,6 @@ export const SiteHeader = ({ overlay = false }) => {
 
         {/* Desktop actions */}
         <div className="hidden sm:flex items-center gap-2 xl:gap-3 shrink-0">
-          <Link to="/agencies" aria-label="Search caregivers" className={`p-2 rounded-full transition-colors ${iconBtn}`}>
-            <Search className="w-[18px] h-[18px]" />
-          </Link>
           <ThemeToggle className={iconBtn} />
           {user ? (
             <>
